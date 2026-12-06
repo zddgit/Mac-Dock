@@ -33,6 +33,12 @@ namespace MacDock
             g.DrawImage(b, new Rectangle(rc.X - Pad, rc.Y - Pad, b.Width, b.Height), 0, 0, b.Width, b.Height, GraphicsUnit.Pixel);
         }
 
+        // The memory guard: the rings are cheap to draw again the next time a tile is painted.
+        public static void Release()
+        {
+            foreach (Bitmap old in shadows.Values) old.Dispose();
+            shadows.Clear();
+        }
         // Shadow only outside the tile (so it never muddies the glass), built from faint widening rings.
         public static void Paint(Graphics g, Rectangle rc, float radius)
         {

@@ -64,7 +64,7 @@ namespace MacDock
             catch (Exception ex) { Program.Log(ex); }
         }
 
-        // Called from the minimize hook, before the window is gone. The capture runs on a worker so a hung app can't stall the dock.
+        // Called from the minimize hook, before the window is gone. The capture runs on a worker so a hung app cannot stall the dock.
         public static void Capture(IntPtr hwnd) { Capture(hwnd, false); }
         static void Capture(IntPtr hwnd, bool quiet)
         {
@@ -75,18 +75,23 @@ namespace MacDock
                     RECT r; if (!GetWindowRect(hwnd, out r)) return;
                     int w = r.Right - r.Left, h = r.Bottom - r.Top;
                     if (w < 40 || h < 40 || w > 10000 || h > 10000) { if (!quiet) Program.Log("MINDOCK capture: window already minimized, keeping the last snapshot"); return; }
-                    var full = new Bitmap(w, h, PixelFormat.Format32bppArgb);
-                    using (Graphics g = Graphics.FromImage(full))
+                    Bitmap small;
+                    lock (scratch) // the buffer and the copy through it are shared between captures
                     {
-                        IntPtr dc = g.GetHdc();
-                        bool ok; try { ok = PrintWindow(hwnd, dc, 2 /*PW_RENDERFULLCONTENT*/); } finally { g.ReleaseHdc(dc); }
-                        if (!ok) { full.Dispose(); if (!quiet) Program.Log("MINDOCK capture: PrintWindow failed"); return; }
+                        Bitmap full = Scratch(w, h);
+                        using (Graphics g = Graphics.FromImage(full))
+                        {
+                            g.Clear(Color.Transparent);
+                            IntPtr dc = g.GetHdc();
+                            bool ok; try { ok = PrintWindow(hwnd, dc, 2 /*PW_RENDERFULLCONTENT*/); } finally { g.ReleaseHdc(dc); }
+                            if (!ok) { if (!quiet) Program.Log("MINDOCK capture: PrintWindow failed"); return; }
+                        }
+                        if (Blank(full)) { if (!quiet) Program.Log("MINDOCK capture: blank frame"); return; } // already minimized: Windows gave an empty frame
+                        float s = Math.Min(160f / w, 160f / h);
+                        small = new Bitmap(Math.Max(1, (int)(w * s)), Math.Max(1, (int)(h * s)), PixelFormat.Format32bppPArgb);
+                        using (Graphics g = Graphics.FromImage(small)) { g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.DrawImage(full, 0, 0, small.Width, small.Height); }
                     }
-                    if (Blank(full)) { full.Dispose(); if (!quiet) Program.Log("MINDOCK capture: blank frame"); return; } // already minimized: Windows gave an empty frame
-                    float s = Math.Min(160f / w, 160f / h);
-                    var small = new Bitmap(Math.Max(1, (int)(w * s)), Math.Max(1, (int)(h * s)), PixelFormat.Format32bppPArgb);
-                    using (Graphics g = Graphics.FromImage(small)) { g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.DrawImage(full, 0, 0, small.Width, small.Height); }
-                    full.Dispose(); if (!quiet) Program.Log("MINDOCK capture ok " + w + "x" + h);
+                    if (!quiet) Program.Log("MINDOCK capture ok " + w + "x" + h);
                     lock (shots)
                     {
                         Bitmap old; if (shots.TryGetValue(hwnd, out old)) old.Dispose(); else if (quiet) Program.Log("MINDOCK snapshot of front window " + hwnd + " " + w + "x" + h);
@@ -98,6 +103,30 @@ namespace MacDock
                 }
                 catch { }
             });
+        }
+
+        // The capture runs again every time another window comes to the front, and a full-screen window is a 32 MB
+        // picture that used to be allocated and dropped each time. The one buffer is painted over instead,
+        // so the process no longer keeps a fresh 32 MB block per front-window change.
+        static readonly Dictionary<long, Bitmap> scratch = new Dictionary<long, Bitmap>();
+
+        // The memory guard: a full-screen capture buffer is only needed while a capture is running.
+        public static void ReleaseScratch()
+        {
+            lock (scratch)
+            {
+                foreach (Bitmap b in scratch.Values) b.Dispose();
+                scratch.Clear();
+            }
+        }
+        static Bitmap Scratch(int w, int h)
+        {
+            long key = ((long)w << 32) | (uint)h;
+            Bitmap b;
+            if (scratch.TryGetValue(key, out b)) return b;
+            if (scratch.Count >= 1) { foreach (Bitmap old in scratch.Values) old.Dispose(); scratch.Clear(); }
+            scratch[key] = b = new Bitmap(w, h, PixelFormat.Format32bppArgb);
+            return b;
         }
 
         [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();

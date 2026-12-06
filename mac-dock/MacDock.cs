@@ -215,7 +215,7 @@ namespace MacDock
                 Application.EnableVisualStyles();
                 Log("START pid=" + Process.GetCurrentProcess().Id + " parent=" + ParentName() + " args=" + string.Join(" ", args));
                 AppDomain.CurrentDomain.ProcessExit += (s, e) => { Log("EXIT (ProcessExit) QuitRequested=" + QuitRequested + " " + Environment.StackTrace); RunHealth.CleanExit(); StageManager.RestoreOnExit(); TaskbarControl.Restore(); };
-                RunHealth.Start();
+                RunHealth.Start(); MemGuard.Start();
                 SettingsStore.Start(); // protect damaged settings and back the others up before anything reads them
                 AppDomain.CurrentDomain.UnhandledException += (s, e) => Log("UNHANDLED (terminating=" + e.IsTerminating + ") " + e.ExceptionObject);
                 System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (s, e) => Log("UNOBSERVED " + e.Exception);
@@ -4131,3 +4131,4 @@ Program.Mark = "RebuildItems:layout"; items = list; Program.Slow("RebuildItems.A
         }
     }
 }
+

@@ -104,6 +104,15 @@ namespace MacDock
         }
 
         // The rim of a w x h shape with one spare pixel around it. All four quarters are alike, so one is computed.
+        // The memory guard: rims are cheap to draw again the next time one is needed.
+        public static void Release()
+        {
+            lock (cache)
+            {
+                foreach (Bitmap b in cache.Values) b.Dispose();
+                cache.Clear(); cached = 0;
+            }
+        }
         static unsafe Bitmap Paint(int w, int h, float radius, float scale, bool light, bool outer)
         {
             double[] depth = light ? LightDepth : DarkDepth, white = light ? LightWhite : DarkWhite, turn = light ? LightTurn : DarkTurn;

@@ -2577,6 +2577,13 @@ namespace MacDock
             }
         }
 
+        // The memory guard: drops the hidden copy kept for an instant open, and the grid picture it cached.
+        public static void ReleaseSpare()
+        {
+            MissionControl sp = spare; spare = null;
+            if (sp != null && !sp.IsDisposed) { try { sp.Close(); } catch { } }
+            if (sGrid != null) { sGrid.Dispose(); sGrid = null; sGridStamp = 0; sGridIcons = null; }
+        }
         protected override void Dispose(bool disposing)
         {
             if (disposing)

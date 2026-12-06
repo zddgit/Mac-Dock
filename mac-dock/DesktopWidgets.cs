@@ -113,7 +113,6 @@ namespace MacDock
                     var cost = System.Diagnostics.Stopwatch.StartNew();
                     FanGpu.Warm(3);
                     DeskGallery.Warm();
-                    DeskDim.Warm();
                     Program.Log("Desktop widgets: gallery and stack editor warmed in " + cost.ElapsedMilliseconds + " ms");
                 }
                 catch (Exception ex) { Program.Log("Desktop widgets warm-up: " + ex.Message); }

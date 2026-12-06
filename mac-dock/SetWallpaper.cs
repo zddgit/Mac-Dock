@@ -187,10 +187,38 @@ namespace MacDock
             lock (thumbs) if (thumbs.TryGetValue(p.File, out b)) return b;
             string file = WpStore.Preview(p);
             if (!File.Exists(file)) return null; // no preview yet
-            try { using (var src = new Bitmap(file)) b = new Bitmap(src); }
+            try { using (var src = new Bitmap(file)) b = Shrink(src, 640); }
             catch (Exception ex) { Program.Log(ex); return null; }
             lock (thumbs) thumbs[p.File] = b;
             return b;
+        }
+
+        // The cells draw at 328x206 (times DPI) but the shipped preview can be a full-screen photograph: keeping it at its
+        // own size held tens of megabytes per picture for the whole session, so every cached preview is a small copy.
+        static Bitmap Shrink(Bitmap src, int max)
+        {
+            int w = src.Width, h = src.Height;
+            float s = Math.Min(1f, max / (float)Math.Max(w, h));
+            var b = new Bitmap(Math.Max(1, (int)(w * s)), Math.Max(1, (int)(h * s)), System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+            using (Graphics g = Graphics.FromImage(b))
+            {
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                g.DrawImage(src, 0, 0, b.Width, b.Height);
+            }
+            return b;
+        }
+
+        // The memory guard: the previews are only kept so the Wallpaper page opens instantly. Never while the window
+        // is open, because it draws them.
+        public static void ReleasePictures()
+        {
+            if (instance != null && !instance.IsDisposed) return;
+            lock (thumbs)
+            {
+                foreach (Bitmap b in thumbs.Values) b.Dispose();
+                thumbs.Clear();
+            }
         }
 
         // A set's preview: dawn, midday, late afternoon and night side by side.
