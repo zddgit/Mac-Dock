@@ -745,7 +745,7 @@ namespace MacDock
             if (Visible) HoverPrivacy(local);
             if (popup != null && hover >= 0 && hover != openMenu) OpenMenu(hover); // slide between menus like macOS
 
-            string key = string.Join("|", DateTime.Now.ToString("ddd d MMM h:mm tt"), appName, hoverTitle, openMenu,
+            string key = string.Join("|", ClockText(), appName, hoverTitle, openMenu,
                 SystemInfo.Cpu, SystemInfo.Ram, SetCfg.GetBool("stats-cpu", true), SetCfg.GetBool("stats-ram", true), SystemInfo.BatteryPercent, SystemInfo.Charging, SystemInfo.OnAc,
                 SystemInfo.Net, ScreenCapture.RecKey, ExtraStatsKey(), Feed.Unread, volumePercent, TrayIcons.BarOn ? TrayIcons.Cached.Count : -1, TrayIcons.Arrow, TrayIcons.Collapsible, TrayIcons.Collapsed, BtState, StatusKey(), PrivacyText(), weatherKey);
             if (key != lastKey && (Visible || barMode == BarMode.Always))
@@ -890,11 +890,11 @@ namespace MacDock
             var blocks = new Dictionary<string, Action>();
             blocks["clock"] = () =>
             {
-            string clock = DateTime.Now.ToString("ddd d MMM  h:mm tt");
+            string clock = ClockText();
             float clockW = Typography.MeasureTabular(g, clock, regular);
             right -= clockW;
             Typography.DrawTabular(g, clock, regular, white, right, 0, BaseHeight - 1);
-            float dateW = Typography.MeasureTabular(g, DateTime.Now.ToString("ddd d MMM  "), regular);
+            float dateW = Typography.MeasureTabular(g, ClockDateText(), regular);
             Action openDate = () =>
             {
                 if (!ClockOpensWindows) { TogglePanel("clock"); return; }
@@ -1279,6 +1279,11 @@ namespace MacDock
         }
 
         // ---------- clicks ----------
+
+        // The bar date: Chinese reads month before day (12月6日), English keeps day-first (6 Dec).
+        static bool ZhDate { get { return System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh"; } }
+        internal static string ClockText() { return DateTime.Now.ToString(ZhDate ? "ddd M\u6708d\u65e5  h:mm tt" : "ddd d MMM  h:mm tt"); }
+        static string ClockDateText() { return DateTime.Now.ToString(ZhDate ? "ddd M\u6708d\u65e5  " : "ddd d MMM  "); }
 
         bool avatarHooked;
         bool clockWasOpen;
