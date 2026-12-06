@@ -581,7 +581,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             if (Handoff) return; // a new instance takes over; keep it hidden and keep the state file
             hidden = false;
 
-            foreach (IntPtr h in TrayWindows()) NativeMethods.ShowWindowAsync(h, SW_SHOWNA);
+            Unghost();
 
             IntPtr tray = FindWindow("Shell_TrayWnd", null);
             if (tray != IntPtr.Zero)
@@ -615,10 +615,36 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             return d;
         }
 
+        const int GWL_EXSTYLE = -20;
+        const int WS_EX_LAYERED = 0x00080000, WS_EX_TRANSPARENT = 0x00000020;
+        const uint LWA_ALPHA = 2;
+
+        [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int index);
+        [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int index, int value);
+        [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr h, uint key, byte alpha, uint flags);
+        [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int cmd);
+
+        // Ghosting, not SW_HIDE: the taskbar stays laid out and focusable (Win+B, the tray flyout and UIA keep
+        // working) but is invisible and click-through, so hovering the bottom edge cannot bring it back.
         static void HideWindows()
         {
             foreach (IntPtr h in TrayWindows())
-                if (NativeMethods.IsWindowVisible(h)) NativeMethods.ShowWindowAsync(h, SW_HIDE);
+            {
+                int ex = GetWindowLong(h, GWL_EXSTYLE);
+                SetWindowLong(h, GWL_EXSTYLE, ex | WS_EX_LAYERED | WS_EX_TRANSPARENT);
+                SetLayeredWindowAttributes(h, 0, 0, LWA_ALPHA);
+                ShowWindow(h, SW_SHOWNA);
+            }
+        }
+
+        static void Unghost()
+        {
+            foreach (IntPtr h in TrayWindows())
+            {
+                int ex = GetWindowLong(h, GWL_EXSTYLE);
+                if ((ex & (WS_EX_LAYERED | WS_EX_TRANSPARENT)) != 0) SetWindowLong(h, GWL_EXSTYLE, ex & ~(WS_EX_LAYERED | WS_EX_TRANSPARENT));
+                ShowWindow(h, SW_SHOWNA);
+            }
         }
 
         static List<IntPtr> TrayWindows()

@@ -1218,14 +1218,12 @@ namespace MacDock
         void ToggleTrayOverflow()
         {
             ClosePanel();
-            trayOpen = !trayOpen;
-            if (trayOpen)
-            {
-                WinUtil.Combo(WinUtil.VK_LWIN, (byte)'B');
-                System.Threading.Tasks.Task.Delay(220).ContinueWith(t => WinUtil.Combo(0x0D));
-            }
-            else WinUtil.Combo(0x1B); // Esc closes the flyout
-            Redraw();
+            RectangleF tr;
+            Point at = iconRects.TryGetValue("tray", out tr)
+                ? new Point(Left + (int)(tr.Left + tr.Width / 2), Top + BarHeight + 6)
+                : new Point(Cursor.Position.X, Top + BarHeight + 6);
+            trayOpen = !trayOpen; Redraw();
+            TrayIcons.ToggleOverflow(at);
         }
 
         void AddHit(string id, float x, float w, Action click)

@@ -1,4 +1,4 @@
-﻿// Windows notification-area (system tray) icons in the menu bar.
+// Windows notification-area (system tray) icons in the menu bar.
 //
 // Windows 11's tray is XAML, so the old ToolbarWindow32 buttons no longer exist. Instead the tray buttons
 // (SystemTray.NormalButton) are read through UI Automation: the visible ones from the taskbar, the hidden ones from
@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Automation;
@@ -156,22 +157,117 @@ namespace MacDock
             return list;
         }
 
-        // Opens the overflow flyout (Win+B, Enter, like clicking the ^) and returns it, or null.
+        // Opens the overflow flyout the way muelle does: Win+B focuses the taskbar's ^ button, Space opens the
+        // flyout (Enter does not work on Windows 10), and only once the taskbar really has the focus, so the keys
+        // never reach whatever app the user was working in.
         static AutomationElement OpenFlyout()
         {
-            AutomationElement fly = Top("TopLevelWindowForOverflowXamlIsland");
+            AutomationElement fly = OverflowElement();
             if (fly != null && Buttons(fly).Count > 0) return fly;
-            keybd_event(0x5B, 0, 0, UIntPtr.Zero); keybd_event((byte)'B', 0, 0, UIntPtr.Zero);
-            keybd_event((byte)'B', 0, 2, UIntPtr.Zero); keybd_event(0x5B, 0, 2, UIntPtr.Zero);
-            Thread.Sleep(250);
-            Press(0x0D);
-            for (int i = 0; i < 20; i++)
+            WinB();
+            int t0 = Environment.TickCount;
+            while (!IsTaskbar(Win32.GetForegroundWindow()))
+            {
+                if (Environment.TickCount - t0 > 800) return null;
+                Thread.Sleep(10);
+            }
+            Thread.Sleep(Math.Max(0, 250 - (Environment.TickCount - t0)));
+            Press(0x20);
+            for (int i = 0; i < 14; i++)
             {
                 Thread.Sleep(100);
-                fly = Top("TopLevelWindowForOverflowXamlIsland");
+                fly = OverflowElement();
                 if (fly != null && Buttons(fly).Count > 0) return fly;
             }
             return null;
+        }
+
+        // ---------- Explorer's own overflow, anchored to MacDock's bar ----------
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string cls, string title);
+        [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr h, uint flags);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+        [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+        [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
+        [StructLayout(LayoutKind.Sequential)] struct RECT { public int L, T, R, B; }
+
+        static AutomationElement OverflowElement()
+        {
+            AutomationElement fly = Top("TopLevelWindowForOverflowXamlIsland");
+            return fly ?? Top("NotifyIconOverflowWindow");
+        }
+
+        static IntPtr VisibleOverflow()
+        {
+            IntPtr h = FindWindow("TopLevelWindowForOverflowXamlIsland", null);
+            if (h == IntPtr.Zero) h = FindWindow("NotifyIconOverflowWindow", null);
+            return h != IntPtr.Zero && IsWindowVisible(h) ? h : IntPtr.Zero;
+        }
+
+        // Win+B focuses the tray button itself, not always Shell_TrayWnd.
+        static bool IsTaskbar(IntPtr h)
+        {
+            if (h == IntPtr.Zero) return false;
+            IntPtr root = GetAncestor(h, 2);
+            var cls = new StringBuilder(64); GetClassName(root, cls, cls.Capacity);
+            string c = cls.ToString();
+            return c == "Shell_TrayWnd" || c == "Shell_SecondaryTrayWnd";
+        }
+
+        static void WinB()
+        {
+            keybd_event(0x5B, 0, 0, UIntPtr.Zero); keybd_event((byte)'B', 0, 0, UIntPtr.Zero);
+            keybd_event((byte)'B', 0, 2, UIntPtr.Zero); keybd_event(0x5B, 0, 2, UIntPtr.Zero);
+        }
+
+        // The bar's ^: opens (or closes) Explorer's own hidden-icons flyout and keeps it under the button.
+        public static void ToggleOverflow(Point anchor)
+        {
+            Log("native tray: toggle anchor=" + anchor);
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                lock (busy)
+                {
+                    try
+                    {
+                        IntPtr open = VisibleOverflow();
+                        if (open != IntPtr.Zero) { WinUtil.Focus(open); Thread.Sleep(80); Press(0x1B); Log("native tray: closed"); return; }
+                        WinB();
+                        int t0 = Environment.TickCount;
+                        while (!IsTaskbar(Win32.GetForegroundWindow()))
+                        {
+                            if (Environment.TickCount - t0 > 800) { Log("native tray: taskbar never took focus"); return; }
+                            Thread.Sleep(10);
+                        }
+                        Thread.Sleep(Math.Max(0, 250 - (Environment.TickCount - t0)));
+                        Press(0x20);
+                        int until = Environment.TickCount + 1200;
+                        bool placed = false;
+                        while (Environment.TickCount < until)
+                        {
+                            IntPtr h = VisibleOverflow();
+                            if (h != IntPtr.Zero)
+                            {
+                                KeepUnder(h, anchor);
+                                if (!placed) { placed = true; Log("native tray: opened"); }
+                            }
+                            Thread.Sleep(10);
+                        }
+                    }
+                    catch (Exception ex) { Log("native tray: " + ex.Message); }
+                }
+            });
+        }
+
+        static void KeepUnder(IntPtr h, Point anchor)
+        {
+            RECT r; if (!GetWindowRect(h, out r)) return;
+            int w = r.R - r.L;
+            int sw = System.Windows.Forms.Screen.PrimaryScreen.Bounds.Width;
+            int left = Math.Max(6, Math.Min(anchor.X - w / 2, sw - 6 - w));
+            int top = anchor.Y + 6;
+            if (r.L == left && r.T == top) return;
+            SetWindowPos(h, IntPtr.Zero, left, top, 0, 0, 0x1 | 0x4 | 0x10 | 0x4000);
         }
 
         static Bitmap Snapshot(AutomationElement button, AutomationElement host)
@@ -395,7 +491,7 @@ namespace MacDock
         [DllImport("user32")] static extern IntPtr GetWindow(IntPtr h, uint cmd);
         delegate bool EnumProcCb(IntPtr h, IntPtr l);
 
-        static void Log(string s) { try { File.AppendAllText(Path.Combine(Dir, "click.log"), DateTime.Now.ToString("HH:mm:ss ") + s + "\r\n"); } catch { } }
+        static void Log(string s) { try { Directory.CreateDirectory(Dir); File.AppendAllText(Path.Combine(Dir, "click.log"), DateTime.Now.ToString("HH:mm:ss ") + s + "\r\n"); } catch { } }
 
         // Visible, titled, non-tool top-level windows of other processes.
         static List<IntPtr> TopWindows()
