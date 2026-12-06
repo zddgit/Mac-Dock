@@ -241,9 +241,31 @@ namespace MacDock
             // Ctrl, Alt and Esc are only asked about while there is a stand-in to take away.
             if (o.Hovering && CloseKeys()) { o.Unhover(); backAt = Environment.TickCount + 600; }
             else if (backAt != 0 && unchecked(Environment.TickCount - backAt) >= 0) { backAt = 0; PointerMoved(); }
+            // A click on the minimise button can land before any pointer-move event has been reported (a quick move, or a
+            // window that just came to the front): the press itself puts Calm and the stand-in in place while the button is
+            // still down, so the window never vanishes for a frame before the picture appears.
+            bool left = Down(0x01);
+            if (left && !leftWas) PressedNow();
+            leftWas = left;
         }
 
         static int backAt;
+        static bool leftWas;
+
+        // The pointer is on a window's minimise button with the left button down: the same stand-in a hover would raise,
+        // raised now rather than when the pointer's next move event happens to arrive.
+        static void PressedNow()
+        {
+            POINT p;
+            if (!GetCursorPos(out p)) return;
+            foreach (var seen in seenAt)
+            {
+                if (!OnMinimizeButton(seen.Key, seen.Value, p)) continue;
+                if (GetAncestor(WindowFromPoint(p), 2) != seen.Key) continue;
+                HoldOver(seen.Key);
+                return;
+            }
+        }
 
         // Not while a window's system menu is open: Alt+Space, N minimizes.
         static bool CloseKeys() { return !menuOpen && (Down(0x11) || Down(0x12) || Down(0x1B)); }
@@ -1123,6 +1145,9 @@ namespace MacDock
                 if (ts.cx > 0 && ts.cy > 0 && dx >= 0 && dx <= 48 && dy >= 0 && dy <= 48)
                     restRect = new Rectangle(restRect.X + dx / 2, restRect.Y, ts.cx, ts.cy);
             }
+            // Where the stand-in already is and where the flight will play from: a difference between the two is a
+            // visible resize at the hand-over, which reads as a bounce at the start of a minimise.
+            if (armedRect != restRect) Program.Log("GENIE geom armed=" + armedRect + " rest=" + restRect + " thumb=" + ts.cx + "x" + ts.cy + " zoomed=" + IsZoomed(src)); // a hand-over whose rect moves is a visible jump
             // Only what is on screen can be copied from it.
             rest = Rectangle.Intersect(restRect, screen);
             if (rest.Width < 40 || rest.Height < 40) return false;
