@@ -47,7 +47,7 @@ namespace MacDock
             {
                 // The message must still reach the user.
                 Program.Log(ex);
-                return MessageBox.Show(text, title, buttons, icon, def, options);
+                return MessageBox.Show(Tr.S(text), Tr.S(title), buttons, icon, def, options);
             }
         }
 

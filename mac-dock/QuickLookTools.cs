@@ -771,7 +771,7 @@ namespace MacDock
                     g.DrawImage(shots[i], c.X + (c.Width - w) / 2, c.Y + P(12) + (P(80) - h) / 2, w, h);
                 }
                 string name = Typography.Safe(Path.GetFileName(files[i]));
-                TextRenderer.DrawText(g, name, Typography.FontFor(Typography.Secondary(), name), new Rectangle(c.X + P(8), c.Y + P(96), c.Width - P(16), P(28)), ink, TextFormatFlags.HorizontalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                Tr.DrawText(g, name, Typography.FontFor(Typography.Secondary(), name), new Rectangle(c.X + P(8), c.Y + P(96), c.Width - P(16), P(28)), ink, TextFormatFlags.HorizontalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
             }
         }
 

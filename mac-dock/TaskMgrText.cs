@@ -49,7 +49,7 @@ namespace MacDock
                         var held = new Held { Dc = mem };
                         // filled with the row's colour so ClearType blends against it
                         using (var back = Graphics.FromHdc(mem)) using (var b = new SolidBrush(it.Back)) back.FillRectangle(b, 0, 0, w, h);
-                        TextRenderer.DrawText(held, it.Text, f, new Rectangle(0, 0, w, h), it.Fore, it.Flags);
+                        Tr.DrawText(held, it.Text, f, new Rectangle(0, 0, w, h), it.Fore, it.Flags);
                         made[key] = bmp;
                     }
                     BitBlt(dc, it.R.X - origin.X, it.R.Y - origin.Y, w, h, mem, 0, 0, 0x00CC0020);

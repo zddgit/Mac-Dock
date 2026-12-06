@@ -1442,6 +1442,8 @@ namespace MacDock
                     m.Add(MenuEntry.Sep());
                     m.Add(MenuEntry.Item("Lock Screen", "Win+L", Saver.Lock));
                     m.Add(MenuEntry.Item("Log Out...", null, Confirm("Sign out of Windows now?", () => Process.Start("shutdown", "/l"))));
+                    m.Add(MenuEntry.Sep());
+                    m.Add(MenuEntry.Item("Quit MacDock", null, () => SetUi.ForceStop())); // graceful path: no relaunch, taskbar handed back
                     break;
 
                 case AppMenu:

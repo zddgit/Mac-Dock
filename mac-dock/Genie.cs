@@ -393,7 +393,13 @@ namespace MacDock
                         overlay.Reveal();
                         if (Minimizing(hwnd, seen, unchecked(heard - (int)time))) return;
                     }
-                    else if (on) Program.Log("GENIE no warning, minimized without the effect");
+                    else if (on)
+                    {
+                        Program.Log("GENIE no warning, minimized without the effect");
+                        // No effect will come to take the stand-in down (it stays while the window is iconic, by design),
+                        // so drop it here or its last frame stays over the whole screen.
+                        overlay.Disarm();
+                    }
                 }
                 SyncSystemAnimation(on);
                 if (ev == EVENT_SYSTEM_FOREGROUND) { if (on) { Ready(hwnd); CalmAll(); PointerMoved(); } else { if (calmed.Count > 0) Uncalm(); if (overlay != null) overlay.Disarm(); } return; }
@@ -881,6 +887,9 @@ namespace MacDock
         bool ahead;             // a frame is being drawn, or is ready, ahead of time
         double paintT; int paintBuffer; Picture painted; Exception paintError;
         volatile bool closing;
+        volatile int busySince; // TickCount when the effect became visible: the guard thread hides it if the end never comes
+        int stuckSince;         // first Cancel() while a frame is still being drawn (the frame loop never answered)
+        int goneAt;             // the stand-in has been over a minimized window since this tick
 
         void Paint()
         {
@@ -929,6 +938,7 @@ namespace MacDock
             gpu = GenieGpu.Create(screen);
             new System.Threading.Thread(Paint) { IsBackground = true, Name = "genie-draw", Priority = System.Threading.ThreadPriority.AboveNormal }.Start();
             watchdog.Tick += (s, e) => Cancel();
+            new System.Threading.Thread(Guard) { IsBackground = true, Name = "genie-guard" }.Start();
         }
 
         protected override CreateParams CreateParams
@@ -1209,7 +1219,7 @@ namespace MacDock
             }
             catch (Exception ex) { Program.Log(ex); try { gpu.Hide(); } catch { } return false; }
             source = IntPtr.Zero; snap = null; keepSnap = false; minimizing = false; onGpu = false;
-            running = true; phase = 20; popCovered = covered; popMs = ms; popSolid = solid; popShrink = !open; popHidden = covered == null; zoomChange = done; zoomChanged = false;
+            running = true; phase = 20; busySince = Environment.TickCount; popCovered = covered; popMs = ms; popSolid = solid; popShrink = !open; popHidden = covered == null; zoomChange = done; zoomChanged = false;
             clock.Restart();
             vsync.Wake();
             watchdog.Stop();
@@ -1255,7 +1265,7 @@ namespace MacDock
             try { gpu.Still(s.Bits[0], s, screen, from, dock != null && dock.IsHandleCreated ? dock.Handle : new IntPtr(-1)); }
             catch (Exception ex) { Program.Log(ex); s.Dispose(); return false; }
             source = hwnd; snap = s; keepSnap = false; minimizing = false; onGpu = false;
-            running = true; phase = 10; zoomChange = change; zoomFrom = from; zoomChanged = false; glideTo = target;
+            running = true; phase = 10; busySince = Environment.TickCount; zoomChange = change; zoomFrom = from; zoomChanged = false; glideTo = target;
             glideStart = -1; fadeStart = -1;
             clock.Restart();
             vsync.Wake();
@@ -1486,6 +1496,49 @@ namespace MacDock
             if (cancelAsked) { cancelAsked = false; Cancel(); }
         }
 
+        // Last resort: a compositor or driver wait can leave the overlay (a frozen picture of the minimized window) on
+        // screen forever with no exception anywhere. This thread hides every piece of it and restores the real window,
+        // whatever the frame loop is doing: clicks already pass through, only the picture stays.
+        void Guard()
+        {
+            while (!IsDisposed)
+            {
+                System.Threading.Thread.Sleep(500);
+                int from = busySince;
+                if (from != 0 && unchecked(Environment.TickCount - from) > 2500) { HardEnd("guard"); continue; }
+                // A minimize that never became an effect: the stand-in (shown while the window was iconic) must not stay.
+                if (!running && hovering && armed != IntPtr.Zero && IsIconic(armed))
+                {
+                    if (goneAt == 0) goneAt = Environment.TickCount;
+                    else if (unchecked(Environment.TickCount - goneAt) > 1500) { DropStand(); goneAt = 0; }
+                }
+                else goneAt = 0;
+            }
+        }
+
+        void HardEnd(string why)
+        {
+            try
+            {
+                Program.Log("GENIE forced end (" + why + ") in phase " + phase + " after " + since.ElapsedMilliseconds + " ms");
+                busySince = 0; stuckSince = 0; cancelAsked = false; ahead = false;
+     phase = 0;
+                try { watchdog.Stop(); } catch { }
+                if (layer != null && !layer.IsDisposed) ShowWindow(layer.Handle, 0);
+                try { DropStand(); } catch { }
+                try { if (!IsDisposed) Cloak(true); } catch { }
+                try { gpu.Hide(); } catch { }
+                IntPtr w = source;
+                if (w != IntPtr.Zero) try { SetShown(w, true); } catch { }
+                Action pending = zoomChange; zoomChange = null;
+                DockForm d = DockForm.Instance;
+                if (pending != null && d != null && d.IsHandleCreated) d.BeginInvoke(pending);
+                Genie.Rebuild();
+            }
+            catch (Exception ex) { Program.Log(ex); }
+            // snap stays allocated: a stuck frame worker may still be reading it
+        }
+
         static Snap TakeCached(IntPtr hwnd, Rectangle r)
         {
             lock (cache)
@@ -1532,7 +1585,15 @@ namespace MacDock
 
         public void Cancel()
         {
-            if (Drawing) { cancelAsked = true; return; }
+            if (Drawing)
+            {
+                // A frame that never returns must not keep the overlay on screen: after two asks, hide it hard.
+                if (stuckSince == 0) stuckSince = Environment.TickCount;
+                else if (unchecked(Environment.TickCount - stuckSince) > 1200) { HardEnd("frame stuck"); return; }
+                cancelAsked = true;
+                return;
+            }
+            stuckSince = 0;
             if (phase >= 10)
             {
                 // never leave the window hidden, whatever stopped this
@@ -1542,7 +1603,8 @@ namespace MacDock
                 SetShown(source, true);
                 watchdog.Stop(); vsync.Sleep();
                 try { gpu.Hide(); } catch (Exception ex) { Program.Log(ex); }
-                running = false; phase = 0;
+     phase = 0;
+                busySince = 0;
                 Snap z = snap; snap = null; if (z != null) z.Dispose();
                 return;
             }
@@ -1563,7 +1625,7 @@ namespace MacDock
                 try { gpu.Hide(); } catch (Exception ex) { Program.Log(ex); }
             }
             else if (running && frames == 0) Program.Log("GENIE ended before the first frame, phase " + phase + ", after " + since.ElapsedMilliseconds + " ms");
-            running = false;
+
             phase = 0;
             RestoreReal();
             if (frames > 0)

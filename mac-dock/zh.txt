@@ -1,0 +1,2560 @@
+# MacDock zh: English<TAB>Chinese ("\t" is accepted as the separator too).
+# ---- batch A: menu bar, dock, panels ----
+Night Light	夜灯
+None found	未找到
+Not available	不可用
+add to Dock	添加到程序坞
+All Apps	所有应用
+Auto-hide Dock	自动隐藏程序坞
+Close Window	关闭窗口
+Edit Widgets...	编辑小组件…
+Lock Screen	锁定屏幕
+Looking for displays...	正在查找显示器…
+MacDock Settings...	MacDock 设置…
+Not available on this PC	此电脑不支持
+Power source	电源
+Saver off	屏保关闭
+Saver on	屏保开启
+Screen Mirroring	屏幕镜像
+Show Dock	显示程序坞
+Sign out of Windows now?	现在退出 Windows？
+Standard user	标准用户
+About This PC	关于本机
+AC power	交流电源
+Account Settings...	账户设置…
+Account type	账户类型
+Activity Monitor	活动监视器
+Actual Size	实际大小
+Add an app or file to the Dock	将应用或文件添加到程序坞
+Add App or File to Dock...	添加应用或文件到程序坞…
+Add Folder to Dock...	添加文件夹到程序坞…
+Add Separator After	在其后添加分隔符
+Add Website to Dock...	添加网站到程序坞…
+Add website to the Dock	将网站添加到程序坞
+App or File...	应用或文件…
+Autosave incoming files	自动保存接收的文件
+Battery Settings...	电池设置…
+Bluetooth Settings...	蓝牙设置…
+bring forward	前置
+Capture screen	截屏
+Check for Updates...	检查更新…
+Choose a folder to add to the Dock	选择要添加到程序坞的文件夹
+Clear selected files	清除所选文件
+Close all windows	关闭所有窗口
+Connect to a wireless display...	连接到无线显示器…
+Dark Mode	深色模式
+Display mode	显示模式
+Display Settings...	显示设置…
+Dock Positions Are Locked	程序坞位置已锁定
+Edit Dock Items...	编辑程序坞项目…
+Empty Recycle Bin	清空回收站
+Enter Full Screen	进入全屏
+Find macOS Icons for Dock Apps...	为程序坞应用查找 macOS 图标…
+Folder Color	文件夹颜色
+Force Close	强制退出
+Fully charged	已充满
+Group Apps Are in Dock	分组应用位于程序坞
+Hide Others	隐藏其他
+Hide Start Icon	隐藏开始图标
+Keep Group Apps in Dock	将分组应用保留在程序坞
+Keep in Dock	保留在程序坞
+Location access is off	定位访问已关闭
+Lock Icon Positions	锁定图标位置
+Lock Position	锁定位置
+Log Out...	退出登录…
+Looking for devices...	正在查找设备…
+Low Power Mode	低电量模式
+MacDock Settings	MacDock 设置
+Minimize windows into the Dock	将窗口最小化到程序坞
+Mission Control	调度中心
+multiple windows only	仅多窗口时
+My devices	我的设备
+Nearby devices	附近的设备
+New Window	新建窗口
+Night Light Settings...	夜灯设置…
+No audio device	无音频设备
+No displays found	未找到显示器
+No open windows	没有打开的窗口
+None detected	未检测到
+None paired	未配对
+Not charging	未充电
+Not connected	未连接
+Not Playing	未在播放
+Not responding	未响应
+On battery	使用电池
+On click	单击时
+Only show previews for apps with multiple windows	仅显示多窗口应用的预览
+Open in Explorer	在资源管理器中打开
+Open LocalSend on iPhone, iPad or Mac	在 iPhone、iPad 或 Mac 上打开 LocalSend
+Open Settings	打开设置
+Open Windows Settings	打开 Windows 设置
+Opens Settings	打开设置
+Pairing...	正在配对…
+PC screen only	仅电脑屏幕
+Power Adapter	电源适配器
+Quit MacDock	退出 MacDock
+Recycle Bin	回收站
+Remove from Dock	从程序坞中移除
+Remove Separator	移除分隔符
+Reset Name	重置名称
+Restart this PC now?	现在重启此电脑？
+Restore All Status Bar Icons	恢复所有状态栏图标
+Saver armed	屏保已就绪
+Scan for devices	扫描设备
+Second screen only	仅第二屏幕
+Select All	全选
+Show All	显示全部
+Show Start Icon	显示开始图标
+Show previews: On click	显示预览：单击时
+Shut down this PC now?	现在关闭此电脑？
+Shut Down...	关机…
+Sign Out...	退出登录…
+Sound Settings...	声音设置…
+System Settings...	系统设置…
+Task Manager...	任务管理器…
+This device	此设备
+Time remaining	剩余时间
+Time to full	充满所需时间
+turn on at	于此时开启
+Unlock Icon Positions	解锁图标位置
+Unlock Position	解锁位置
+User Account Control	用户账户控制
+View As	显示为
+Website address:	网站地址：
+when unplugged	拔下电源时
+Wi-Fi Settings...	Wi-Fi 设置…
+Windows Help	Windows 帮助
+Zoom In	放大
+Zoom Out	缩小
+Hide 	隐藏
+Show 	显示
+Quit 	退出
+Stop 	停止
+New Tab	新建标签页
+# ---- common ----
+OK	好
+Cancel	取消
+Done	完成
+Settings	设置
+Search	搜索
+Save	保存
+Delete	删除
+Remove	移除
+Add	添加
+Close	关闭
+Open	打开
+Edit	编辑
+On	开
+Off	关
+Always	始终
+Never	从不
+Automatic	自动
+Manual	手动
+Reset	重置
+Apply	应用
+Back	返回
+Next	下一步
+Continue	继续
+Finish	完成
+Yes	是
+No	否
+Enable	启用
+Disable	禁用
+Enabled	已启用
+Disabled	已禁用
+Default	默认
+Custom	自定义
+More	更多
+Less	更少
+None	无
+All	全部
+Today	今天
+Yesterday	昨天
+Tomorrow	明天
+Now	现在
+Help	帮助
+About	关于
+Version	版本
+Update	更新
+Updates	更新
+Download	下载
+Upload	上传
+Send	发送
+Receive	接收
+Retry	重试
+Stay	留在此页
+Dismiss	忽略
+Loading...	正在加载…
+Scanning...	正在扫描…
+Connecting...	正在连接…
+Please wait...	请稍候…
+# ---- batch B: settings window ----
+Online Gallery	在线图库
+Power mode	电源模式
+Aerial Videos	航拍视频
+Dark mode	深色模式
+Emoji & Symbols	表情符号
+File Explorer	文件资源管理器
+Lock screen	锁屏
+Night light	夜灯
+Window Previews	窗口预览
+Blur style	模糊样式
+Couldn't save	无法保存
+Download Location	下载位置
+Screen Recording	屏幕录制
+A backup is a .zip of your Dock settings and icons.	备份是程序坞设置和图标的 .zip 压缩包。
+About MacDock	关于 MacDock
+Add app or file to Dock...	添加应用或文件到程序坞…
+Add folder to Dock...	添加文件夹到程序坞…
+Add website to Dock...	添加网站到程序坞…
+AI assistants	AI 助手
+Airplane mode	飞行模式
+All at once	全部同时
+Animate Control Center icons	为控制中心图标添加动画
+Animate menus and panels	为菜单和面板添加动画
+App icon style	应用图标样式
+App Notifications	应用通知
+App Permissions	应用权限
+Apple-style emoji in MacDock	MacDock 内使用 Apple 风格表情
+Applications panel	应用程序面板
+Apps and system	应用与系统
+Arrows next to network speed	网速旁的箭头
+Auto Change	自动切换
+Auto-hide slides the dock away while an app is in front.	有应用在前台时自动隐藏程序坞。
+Automatically hide the status bar	自动隐藏状态栏
+Avatar pictures	头像图片
+Back up MacDock settings	备份 MacDock 设置
+Back up settings...	备份设置…
+Backup & Restore	备份与恢复
+Battery level	电池电量
+Battery Saver now	立即开启节电模式
+Best performance	最佳性能
+Best power efficiency	最佳能效
+Bluetooth Devices	蓝牙设备
+Brightness pop-up	亮度弹窗
+Buttons and folders	按钮与文件夹
+Calculator key opens Calculator	计算器键打开计算器
+Cancel downloads	取消下载
+Capture full screen	全屏截图
+Capture selection	选区截图
+Capture tiles	截图磁贴
+Capture window	窗口截图
+Choose a custom colour...	选择自定义颜色…
+Choose a wallpaper...	选择壁纸…
+Choose an icon pack	选择图标包
+Choose folder…	选择文件夹…
+Choose photo...	选择照片…
+Choose tray icons	选择托盘图标
+Choose which capture tiles appear in Control Center.	选择控制中心中显示的截图磁贴。
+Choose Widgets	选择小组件
+Clear widgets need the Live blur style.	透明小组件需要「实时模糊」样式。
+Click a shortcut, then press keys with Win, Ctrl, Alt or Shift.	点击一个快捷键，然后按下包含 Win、Ctrl、Alt 或 Shift 的组合键。
+Clicking the date opens	点击日期打开
+Clicking the time opens	点击时间打开
+Clock and Account	时钟与账户
+Clock and calendar	时钟与日历
+Configuration file	配置文件
+Could not change the icon style.	无法更改图标样式。
+Could not change the tint.	无法更改色调。
+Could not change the widget style.	无法更改小组件样式。
+Could not save the blur style.	无法保存模糊样式。
+Could not save the graphics choice.	无法保存显卡选项。
+Couldn't change Airplane mode.	无法更改飞行模式。
+Couldn't change Battery Saver.	无法更改节电模式。
+Couldn't change how windows are shown.	无法更改窗口显示方式。
+Couldn't change the Battery Saver level.	无法更改节电阈值。
+Couldn't change the Launchpad style.	无法更改启动台样式。
+Couldn't change the minimize effect.	无法更改最小化效果。
+Couldn't change the network display.	无法更改网络显示。
+Couldn't change the power mode.	无法更改电源模式。
+Couldn't change the reserved space.	无法更改预留空间。
+Couldn't change the spacing.	无法更改间距。
+Couldn't change what the date and time opens.	无法更改日期和时间的点击行为。
+Couldn't change what the time opens.	无法更改时间的点击行为。
+Couldn't change when previews appear.	无法更改预览触发方式。
+Couldn't move that item.	无法移动该项目。
+CPU usage	CPU 占用
+Create Emoji...	创建表情…
+Create Memoji...	创建拟我表情…
+Custom icon pack	自定义图标包
+Custom…	自定义…
+Dark mode also switches Windows apps.	深色模式会同时切换 Windows 应用。
+Date and time	日期与时间
+Device name	设备名称
+Disk usage	磁盘占用
+Display and spacing	显示与间距
+Display name	显示名称
+Dock keyboard focus	程序坞键盘焦点
+Download all	全部下载
+Download and upload	下载与上传
+Download only	仅下载
+Drag icons on the menu bar, or set positions here.	可拖动菜单栏图标，或在此设置位置。
+Edit Dock items...	编辑程序坞项目…
+Effect speed	动画速度
+External monitor brightness	外接显示器亮度
+Extra spacing adds room after every item.	额外间距在每个项目后增加空隙。
+Extra spacing between items	项目间的额外间距
+File Share	文件共享
+Find macOS icons for Dock apps...	为程序坞应用查找 macOS 图标…
+Fold tray icons into a small handle	将托盘图标折叠为小把手
+Folder options	文件夹选项
+Follow us	关注我们
+Force stop MacDock	强制停止 MacDock
+Full bar height	完整状态栏高度
+Full screen	全屏
+Genie effect	精灵效果
+Glass rim	玻璃描边
+Graphics processor	图形处理器
+Hidden folders	隐藏文件夹
+Hide the Windows taskbar while MacDock runs	运行 MacDock 时隐藏 Windows 任务栏
+Hold to talk	按住说话
+Horizontal padding	水平内边距
+Hotspot, VPN and IP	热点、VPN 与 IP
+Icon and widget style	图标与小组件样式
+Icon style	图标样式
+Install icon pack from .zip...	从 .zip 安装图标包…
+Install icon pack from folder...	从文件夹安装图标包…
+Installed Apps	已安装应用
+Installed icons	已安装图标
+Item Order	项目顺序
+Keep them folded	保持折叠
+Launcher settings	启动器设置
+Launchpad button in the Dock	程序坞中的启动台按钮
+Launchpad shortcut	启动台快捷键
+Launchpad style	启动台样式
+Link all displays	链接所有显示器
+Load previews	加载预览
+Loading previews...	正在加载预览…
+Loading…	正在加载…
+MacDock Apps	MacDock 应用
+MacDock calendar	MacDock 日历
+macOS icon downloads	macOS 图标下载
+macosicons.com API key	macosicons.com API 密钥
+Magnification amount	放大倍数
+Main display	主显示器
+Match Windows appearance	跟随 Windows 外观
+Minimize effect	最小化效果
+Network & Bluetooth	网络与蓝牙
+Network speed	网络速度
+Network speed shows	网络速度显示
+Next to the original	在原图标旁
+Night sky	夜空
+No audio output device found.	未找到音频输出设备。
+No results	无结果
+No settings match your search. Press Esc to clear.	没有匹配的设置。按 Esc 清除。
+No tray icons yet. Press Scan tray icons.	暂无托盘图标。请点击「扫描托盘图标」。
+Not chosen	未选择
+Off: MacDock shows your Windows account picture.	关闭：MacDock 显示你的 Windows 账户头像。
+Off: menus and panels use a plain fade.	关闭：菜单和面板使用普通淡入淡出。
+On hover	悬停时
+On: apps show their own icons instead of MacDock's.	开启：应用显示自己的图标，而非 MacDock 图标。
+One at a time	逐个显示
+Open custom pack folder	打开自定义图标包文件夹
+Open File Share	打开文件共享
+Open folder fans on click instead of hover	单击而非悬停时展开文件夹扇形
+Open icons folder	打开图标文件夹
+Open MacDock at login	登录时自动打开 MacDock
+Open now	立即打开
+Open This PC	打开此电脑
+Output volume	输出音量
+Pair in Windows	在 Windows 中配对
+PC Manager	电脑管家
+Photo Stills	照片静帧
+Photographers and licences	摄影师与许可
+Photos and Video	照片与视频
+Pinned items	固定的项目
+Plugged in	已接通电源
+Press F5 in open Explorer windows to update them.	在已打开的资源管理器窗口中按 F5 刷新。
+Previews show an app's open windows from its Dock icon.	预览可从程序坞图标显示应用的已打开窗口。
+Quick Look	快速预览
+Quick note	快速笔记
+Read-only: this PC hides the Battery Saver level.	只读：此电脑隐藏了节电阈值设置。
+Readouts and order	读数与顺序
+Record window	录制窗口
+Region and Internet Data	区域与互联网数据
+Related settings	相关设置
+Remove custom pack	移除自定义图标包
+Reset Control Center to default	将控制中心重置为默认
+Reset order	重置顺序
+Reset padding	重置内边距
+Reset to Windows name	恢复 Windows 名称
+Restart MacDock now	立即重启 MacDock
+Restore from backup...	从备份恢复…
+Restore MacDock settings	恢复 MacDock 设置
+Reverse scroll direction on sliders	滑块滚动方向反转
+Same as the date	与日期相同
+Screen and sleep	屏幕与睡眠
+Screen Mirroring tile	屏幕镜像磁贴
+Screen record tile	录屏磁贴
+Screenshot tile	截图磁贴
+Scroll to adjust brightness and volume	滚动调节亮度与音量
+Search results	搜索结果
+Send and receive with phones and computers	与手机和电脑互传文件
+# ---- batch B2: settings window, page 2 ----
+Segoe Fluent Icons	Segoe Fluent 图标
+Segoe MDL2 Assets	Segoe MDL2 资源
+Open from Launchpad or search. Shared with widgets and the Island.	从启动台或搜索打开。与小组件和灵动岛共用。
+Searching…	正在搜索…
+Settings backup: 	设置备份：
+Settings, pins and icons are saved in MacDock's data folder.	设置、固定项和图标保存在 MacDock 数据文件夹中。
+Show a slider per display	每个显示器显示一个滑块
+Show camera, microphone and location use	显示摄像头、麦克风与定位使用状态
+Show desktop items	显示桌面项目
+Show file name extensions	显示文件扩展名
+Show hidden files and folders	显示隐藏的文件和文件夹
+Show in the menu bar	在菜单栏中显示
+Show Launchpad button in Dock	在程序坞中显示启动台按钮
+Show previews	显示预览
+Show recent apps on the left	在左侧显示最近使用的应用
+Show Start icon in Dock	在程序坞中显示开始图标
+Show status bar	显示状态栏
+Show the tray arrow	显示托盘箭头
+Show tray icons in the menu bar	在菜单栏中显示托盘图标
+Show window previews	显示窗口预览
+Show windows from an application	显示应用的窗口
+Size and magnification	大小与放大
+Sleep - on battery	睡眠 - 使用电池
+Sleep - plugged in	睡眠 - 接通电源
+Sound Devices	声音设备
+Space reserved under the menu bar	菜单栏下方预留空间
+Speech Engine	语音引擎
+Stage Manager	台前调度
+Start with Windows	开机启动
+Status bar	状态栏
+Stills: Featured	静帧：精选
+Stop or restart	停止或重启
+Suggest emoji while typing	输入时推荐表情
+System Readouts	系统读数
+System Settings	系统设置
+System Status	系统状态
+System type	系统类型
+Tapback Memojis, MIT License, © 2024 Wes Wimell.	Tapback Memojis，MIT 许可，© 2024 Wes Wimell。
+Task Manager	任务管理器
+The first choice is your Windows account picture.	第一个选项是你的 Windows 账户头像。
+The preview follows your pointer.	预览跟随指针。
+the recording shortcut	录制快捷键
+The same events as the Calendar widgets and the Island.	与日历小组件和灵动岛相同的事件。
+The same reminders and alerts as the Island and the Reminders widget.	与灵动岛和提醒事项小组件相同的提醒与警报。
+The taskbar is restored when MacDock quits.	退出 MacDock 时会恢复任务栏。
+This PC	此电脑
+Time of Day	时段
+Tint colour	色调
+Touchpad Gestures	触控板手势
+Transparency effects	透明效果
+Tray Icons	托盘图标
+Tray icons shown in the menu bar	菜单栏中显示的托盘图标
+turn on automatically at	自动开启于
+Turn on Battery Saver automatically	自动开启节电模式
+Turn on Genie effect to preview it.	开启精灵效果以预览。
+Turn screen off	关闭屏幕
+Turn screen off - on battery	关闭屏幕 - 使用电池
+Turn screen off - plugged in	关闭屏幕 - 接通电源
+Turns Wi-Fi and Bluetooth off together.	同时关闭 Wi-Fi 和蓝牙。
+Upload only	仅上传
+Use Activity Monitor	使用活动监视器
+Use GPU rendering	使用 GPU 渲染
+Use macOS-style icons	使用 macOS 风格图标
+Use original app icons	使用应用原始图标
+Vertical padding	垂直内边距
+Very fast	非常快
+Weather as text with the readouts	以文字显示天气读数
+Welcome tour...	欢迎导览…
+What's New...	新功能…
+Wi-Fi Networks	Wi-Fi 网络
+Widget style	小组件样式
+Windows calendar	Windows 日历
+Windows refused the Night light change.	Windows 拒绝了夜灯更改。
+Windows taskbar	Windows 任务栏
+Windows tray icons	Windows 托盘图标
+With auto-hide, point at the top edge to show the bar.	开启自动隐藏时，将指针移到屏幕顶端以显示状态栏。
+Aerial video wallpapers	航拍视频壁纸
+After capture	截图/录制后
+AI Apps card in the Dynamic Island	灵动岛中的 AI 应用卡片
+All off	全部关闭
+All on	全部开启
+Also from Dock stacks and search	同样来自程序坞堆栈和搜索
+Auto delete	自动删除
+Battery ring	电池环
+Browse the gallery	浏览图库
+Calls and SMS. No app: allow Message access on the phone.	通话与短信。未安装应用：请在手机上允许读取信息。
+Charging ring when plugged in	接通电源时显示充电环
+Choose a video file...	选择视频文件…
+Choose a video folder...	选择视频文件夹…
+Choose a video for the screensaver	为屏保选择视频
+Choose a wallpaper	选择壁纸
+Choose AI assistants	选择 AI 助手
+Choose photo folder...	选择照片文件夹…
+Choose the folder of photos to show	选择要显示的照片文件夹
+Choose where MacDock saves 	选择 MacDock 保存位置
+Choose…	选择…
+Click a picture to include or remove that screen.	点击图片以添加或移除对应屏幕。
+Click a widget to expand it	点击小组件以展开
+Clock colour	时钟颜色
+Convert file card	文件转换卡片
+Copy recording to clipboard	将录制复制到剪贴板
+Couldn't change the appearance.	无法更改外观。
+Couldn't change the picture style.	无法更改图片样式。
+Countdown before recording	录制前倒计时
+Custom address…	自定义地址…
+Data refresh	数据刷新
+Default assistant	默认助手
+Delete Download	删除下载
+Delete old screenshots and recordings	删除旧的截图和录制
+Downloading the 4K picture...	正在下载 4K 图片…
+Drag one widget onto another to stack them	将一个小组件拖到另一个上以堆叠
+Drag sideways or use the arrow keys to change screens.	左右拖动或使用方向键切换屏幕。
+Dynamic Island	灵动岛
+Dynamic Island look for expanded widgets	展开小组件使用灵动岛外观
+Edit desktop widgets	编辑桌面小组件
+Enable Aerial videos	启用航拍视频
+Enable Aerial videos first.	请先启用航拍视频。
+Enable the online gallery	启用在线图库
+Enable the online gallery first.	请先启用在线图库。
+Esc cancels recording	Esc 取消录制
+Exact pixel size	精确像素尺寸
+Expanding and stacks	展开与堆叠
+Floating thumbnail	浮动缩略图
+# ---- batch C: Dynamic Island and Control Center ----
+Now Playing	正在播放
+Christmas Day	圣诞节
+Desktop & Dock	桌面与程序坞
+New Year's Day	元旦
+Display & Brightness	显示与亮度
+Good Friday	耶稣受难日
+Turn on	开启
+AI Apps	AI 应用
+Do Not Disturb	勿扰模式
+Easter Monday	复活节星期一
+Edit Controls	编辑控件
+Reduce size	减小尺寸
+Accessibility Shortcuts	辅助功能快捷键
+All Controls	所有控件
+Boxing Day	节礼日
+Clear all	全部清除
+Clipboard is busy	剪贴板正忙
+Disconnected unexpectedly	意外断开连接
+Labour Day	劳动节
+Live activity	实时活动
+Live Captions	实时字幕
+No recent files	没有最近的文件
+Rapid Charge	快速充电
+Recent files	最近的文件
+Screen Time	屏幕使用时间
+Share sheet: 	共享面板：
+Sound output	声音输出
+Sunrise and sunset	日出日落
+Time progress	时间进度
+Timer done	计时结束
+Timers and laps	计时器与计圈
+VPN on	VPN 已开启
+Widget rows	小组件行
+Add app...	添加应用…
+Artist name	艺术家
+Ascension Day	耶稣升天节
+Battery Saver	节电模式
+Bluetooth settings	蓝牙设置
+Caps Lock	大写锁定
+Charging  	正在充电
+Clipboard only	仅剪贴板
+Convert images	转换图像
+Copy failed	复制失败
+Copy text	复制文本
+Counting app use…	正在统计应用使用…
+Daily quote	每日一言
+Delay 	延迟
+Device pop-ups	设备弹窗
+Drop images or PDFs here	将图片或 PDF 拖放到此处
+Favourites: 	收藏：
+First quarter	上弦月
+Focus and habit rings	专注与习惯环
+Full moon	满月
+Game Boost	游戏加速
+GPU Engine	GPU 引擎
+Hidden until hover	悬停前隐藏
+Hide Widgets	隐藏小组件
+Home network	家庭网络
+Independence Day	独立日
+Island card 	灵动岛卡片
+Lap 	计圈
+Last played	最近播放
+Last quarter	下弦月
+New moon	新月
+No delay	无延迟
+No photos in your Pictures folder	「图片」文件夹中没有照片
+No reminders	没有提醒
+No wallpaper picture	没有壁纸图片
+Not set up	未设置
+Nothing is playing	没有正在播放的内容
+On-Screen Keyboard	屏幕键盘
+Open Task Manager	打开任务管理器
+Photo memories	照片回忆
+Play music	播放音乐
+Power settings	电源设置
+Recent screenshots	最近的截图
+Recently played	最近播放
+Reminders off	提醒已关闭
+Reminders: 	提醒：
+Repeat area	重复区域
+Safe to remove	可以安全移除
+Save file	保存文件
+Sharing isn't available	共享不可用
+Sound settings…	声音设置…
+Stand up	起立活动
+Stood up	已起立
+Unit converter	单位换算
+Use LocalSend instead	改用 LocalSend
+Voice Access	语音访问
+Whit Monday	圣灵降临节星期一
+Word of the day	每日一词
+1 day before	提前 1 天
+1 file	1 个文件
+1 h	1 小时
+1 hour before	提前 1 小时
+1 small up	小步上升
+15 minutes before	提前 15 分钟
+# ---- batch D: Launchpad, Mission Control, Spotlight, onboarding ----
+Information & Reading	信息与阅读
+Productivity & Finance	效率与财务
+Send with LocalSend	使用 LocalSend 发送
+Shopping & Food	购物与美食
+Animation effects	动画效果
+Custom order	自定义顺序
+Folder is empty	文件夹为空
+Loading apps...	正在加载应用…
+New Folder	新建文件夹
+Welcome to MacDock	欢迎使用 MacDock
+What's New in MacDock	MacDock 新功能
+60 time-of-day sets and 258 aerial clips.	60 个时段壁纸和 258 段航拍视频。
+A macOS-style Dock, menu bar and Launchpad for Windows.	为 Windows 打造的 macOS 风格程序坞、菜单栏和启动台。
+A soft light that follows the pointer.	跟随指针的柔光。
+A wallpaper style and a lock transition.	一种壁纸风格与锁屏过渡效果。
+All Apps, Hidden, and a smoother grow.	所有应用、隐藏项，以及更平滑的展开。
+Choose a device	选择设备
+Click a window to bring it forward. Type to search your apps.	点击窗口以将其前置。输入以搜索应用。
+Copy Name	复制名称
+Dissolve Folder	解散文件夹
+Dock & Top Row	程序坞与顶栏
+Get Started	开始使用
+Hide App	隐藏应用
+Hide Folder	隐藏文件夹
+Hover and press	悬停与按下
+Hover animation	悬停动画
+Icon preload	图标预加载
+Mac-style alerts for every app type.	适用于各类应用的 macOS 风格提醒。
+More in Finder	在资源管理器中打开更多
+Move to Folder	移动到文件夹
+Move to Recycle Bin	移到回收站
+Newest first	最新优先
+Newest installed first	最新安装优先
+Oldest first	最早优先
+Oldest installed first	最早安装优先
+One timer for the Island and widgets.	灵动岛和小组件共用一个计时器。
+Open Calculator	打开计算器
+Open Folder	打开文件夹
+Open LocalSend on the other device	在另一台设备上打开 LocalSend
+Pin to Top Row	固定到顶栏
+QR Share	扫码分享
+Remove from Folder	从文件夹中移除
+Searching for nearby devices	正在搜索附近的设备
+Show folders in Launchpad	在启动台中显示文件夹
+Show in Folder	在文件夹中显示
+Sort by	排序方式
+Take a quick look around. This takes under a minute.	快速了解一下，不到一分钟即可完成。
+This app is brought to you by 	本应用由以下提供：
+Unpin from Top Row	从顶栏取消固定
+Version 	版本 
+View content as	查看方式
+What you get	你将获得
+What's new	新功能
+Launchpad 	启动台 
+Faster, with list, grid and stack views.	更快速，支持列表、网格和堆叠视图。
+# ---- batch C3: island cards, clipboard, focus, capture ----
+A Focus mode chooses which pop-ups appear.	专注模式决定显示哪些弹窗。
+A line of copied text that is long enough to trim	一段足够长、需要截断的复制文本
+A very long name that has to end in an ellipsis before the value	一个非常长的名称，需要在数值前以省略号结尾
+Abu Dhabi	阿布扎比
+Accessibility Settings...	辅助功能设置…
+active time today	今日活跃时间
+Activities and sharing	活动与共享
+Add an app	添加应用
+Add countdown	添加倒计时
+Add Files	添加文件
+Add Widgets	添加小组件
+After this focus session	本次专注结束后
+All cards	所有卡片
+All day	全天
+All Saints' Day	诸圣节
+Allow internet features	允许互联网功能
+Ambedkar Jayanti	安贝德卡诞辰
+Analog clock and world clock cities	模拟时钟与世界时钟城市
+Anzac Day	澳新军团日
+App styles	应用样式
+Appears when it has something to show	有内容时才显示
+Approximate, from your time zone	按你的时区估算
+Apps allowed on the island	允许在灵动岛显示的应用
+Apps appear here after their first notification.	应用在收到第一条通知后会显示在这里。
+Apps, files, maths and units	应用、文件、算式与单位
+Armistice Day	停战纪念日
+Artwork and playback controls	封面与播放控制
+As is	保持原样
+Ask	询问
+Assumption Day	圣母升天节
+at 5	5 点
+at 5pm	下午 5 点
+At time of event	事件发生时
+Audio output	音频输出
+Audio output switched	已切换音频输出
+Australia Day	澳大利亚日
+Backup SSD	备份固态硬盘
+Bastille Day	巴士底日
+Battery	电池
+Battery 	电池
+Battery fully charged	电池已充满
+Battery Saver starts when you unplug	拔掉电源后开启节电模式
+Bluetooth connect and disconnect	蓝牙连接与断开
+Bluetooth pairing requests	蓝牙配对请求
+Break	休息
+Break 	休息
+Break length	休息时长
+Break over	休息结束
+Buenos Aires	布宜诺斯艾利斯
+Calculator and converter	计算器与换算器
+Calendar colour	日历颜色
+Calendar could not be loaded	无法加载日历
+Calendar link or .ics file	日历链接或 .ics 文件
+Can't start	无法启动
+Canada Day	加拿大日
+Cape Town	开普敦
+Caps Lock and Num Lock alerts	Caps Lock 与 Num Lock 提示
+Capture the screen, a window or an area	截取屏幕、窗口或区域
+Card colours	卡片颜色
+Card order	卡片顺序
+Card order and hidden cards	卡片顺序与隐藏卡片
+Change a picture's format	更改图片格式
+Change wallpaper	更换壁纸
+Charge modes need a Lenovo PC	充电模式仅支持联想电脑
+Charging and battery	充电与电池
+Check this code matches the device	确认此代码与设备一致
+Choose an app	选择应用
+Click an app to change its glow colour or remove it.	点击应用可更改其光晕颜色或将其移除。
+Click to copy  ·  drag out	点击复制 · 拖出
+Click to type a note	点击输入笔记
+Clipboard	剪贴板
+Clipboard 	剪贴板
+Clipboard history is off	剪贴板历史已关闭
+Clock card in the Smart Stack	智能堆栈中的时钟卡片
+Code	代码
+Code 	代码
+Color picker	取色器
+Colour one card	为单张卡片着色
+Columbus Day	哥伦布日
+Conservation and rapid charge	养护充电与快速充电
+Conservation mode limits charging to protect the battery.	养护模式会限制充电以保护电池。
+Controls are off	控制项已关闭
+Convert common units	换算常用单位
+Copied	已复制
+Copied 	已复制
+Copied to clipboard	已复制到剪贴板
+Copy path	复制路径
+Copy text from the screen	从屏幕复制文本
+Copying files	正在复制文件
+Could not move the card.	无法移动卡片。
+Could not save the number of rows.	无法保存行数。
+Couldn't read the text	无法识别文字
+Couldn't share those files	无法共享这些文件
+CPU and memory live	CPU 与内存实时数据
+CPU, memory and disk	CPU、内存与磁盘
+Currency and translation need Island Internet switches.	货币换算与翻译需要打开灵动岛的联网开关。
+Daily water goal	每日饮水目标
+Day, week and year so far	今日、本周与今年累计
+Days until your date	距离目标日期的天数
+Default music app	默认音乐应用
+Delete Event	删除事件
+Device battery levels	设备电量
+Display Settings…	显示设置…
+Do Not Disturb pop-up	勿扰模式弹窗
+Downloading file	正在下载文件
+Downloads and activities	下载与活动
+Drag a card out of the island to pin it	把卡片拖出灵动岛即可固定
+Drag a control to place it in Control Center or Menu Bar…	拖动控件以放置到控制中心或菜单栏…
+Drag files here	将文件拖到这里
+Drag held files onto File Share and other tiles	将暂存的文件拖到文件共享等磁贴上
+Drives can't be zipped	驱动器无法打包
+Drop to add	放开以添加
+Early May bank holiday	五月初银行假日
+Easter Saturday	复活节星期六
+Edit Event	编辑事件
+Edit mode	编辑模式
+Eject	推出
+Eject 	推出
+End activity	结束活动
+Enter PIN	输入 PIN
+Enter the PIN for the device	输入设备的 PIN
+Every day	每天
+Every month	每月
+Every week	每周
+Every year	每年
+Exact size…	精确尺寸…
+exclude from history	从历史中排除
+External storage connected or removed	外部存储已连接或移除
+Feel and idle shape	观感与待机形态
+File Share is off	文件共享已关闭
+File Share stopped	文件共享已停止
+File Share: no menu bar	文件共享：无菜单栏
+Files you opened lately	最近打开的文件
+first frame	首帧
+First test notification	第一条测试通知
+Fit to size	适应尺寸
+Focus	专注
+Focus 	专注
+Focus and habits	专注与习惯
+Focus and health	专注与健康
+Focus done	专注完成
+Focus is off	专注已关闭
+Focus length	专注时长
+Focus mode	专注模式
+Focus modes	专注模式
+Focus session	专注时段
+Focus settings	专注设置
+Focus Settings…	专注设置…
+Focus, water and stand-up rings	专注、饮水与起立环
+Follow wallpaper	跟随壁纸
+# ---- batch C4: island/CC page 2 ----
+Follow Windows	跟随 Windows
+Follows your Windows notification and Focus settings.	跟随你的 Windows 通知与专注设置。
+For 1 hour	持续 1 小时
+Free space on your drives	各驱动器可用空间
+Full moon in 	距满月还有 
+Full moon now	现在满月
+Gandhi Jayanti	甘地诞辰
+General and size	常规与大小
+German Unity Day	德国统一日
+Getting exchange rates…	正在获取汇率…
+Getting prices…	正在获取价格…
+Glass logged	已记录饮水
+Glow for chosen apps	所选应用的光晕
+Goal	目标
+Goal reached	目标达成
+good morning	早上好
+good night	晚安
+GPU in system glance	系统概览中的 GPU
+Group notifications by app	按应用分组通知
+Hearing Devices...	助听设备…
+High CPU load	CPU 占用过高
+High CPU load alert	CPU 高负载提醒
+Holiday  ·  All day	节假日 · 全天
+Hong Kong	香港
+Hour  	小时
+how are you	你好吗
+how much is this	这个多少钱
+Idle shape	待机形态
+in 10 min	10 分钟后
+in use	使用中
+Initials avatar fallback	姓名首字母头像回退
+Internet features	互联网功能
+Keep original size	保持原始大小
+Keyboard layout changed	键盘布局已更改
+Keyboard shortcuts	键盘快捷键
+King's Birthday	国王诞辰
+Kuala Lumpur	吉隆坡
+La Liga	西甲
+Label on the selected tab	所选标签上的文字
+Labor Day	劳动节
+Largest file size	最大文件
+last 7 days  ·  daily average 	最近 7 天 · 日均 
+Last used	最近使用
+Lenovo power driver not available	联想电源驱动不可用
+Lenovo shortcuts	联想快捷键
+Link displays	链接显示器
+Live activities	实时活动
+Location or video link	地点或视频链接
+Long-press the top of the island for quick actions	长按灵动岛顶部可弹出快捷操作
+Looking for outputs…	正在查找输出设备…
+Los Angeles	洛杉矶
+Low battery on devices	设备电量低
+Lowers background activity on battery	使用电池时降低后台活动
+Lyrics are unavailable right now	暂时无法获取歌词
+MacDock Captures	MacDock 截图
+MacDock island card	MacDock 灵动岛卡片
+MacDock island entry	MacDock 灵动岛入口
+Make pictures smaller	缩小图片
+Make pictures smaller	缩小图片
+Manual live activity card	手动实时活动卡片
+Martin Luther King Jr. Day	马丁·路德·金纪念日
+May Day	五一节
+Media 	媒体
+Meet - 	会议 - 
+Meet – 	会议 – 
+Memorial Day	阵亡将士纪念日
+Memory from 	内存来自 
+Memory, storage and cleanup	内存、存储与清理
+Mexico City	墨西哥城
+Mic and camera in-use dots	麦克风与摄像头使用指示
+Microphone muted and unmuted	麦克风静音与取消静音
+Mono Audio Settings...	单声道音频设置…
+Month calendar	月历
+Moon phase	月相
+More pop-ups	更多弹窗
+MOST MEMORY	内存占用最高
+Mute mic	静音麦克风
+Name a new countdown	为新倒计时命名
+Natural direction	自然方向
+Needs a Lenovo PC	需要联想电脑
+New Delhi	新德里
+New Event	新建事件
+New reminder, e.g. call Sam at 5pm	新提醒，例如：下午 5 点给 Sam 打电话
+New song in Now Playing	正在播放中的新歌曲
+New Year	新年
+New York	纽约
+Next day	次日
+Next in 	接下来 
+Next meeting is off	下一场会议提醒已关闭
+Next meeting with Join button	带「加入」按钮的下一场会议
+Night Light Warmth	夜灯色温
+No assistants	没有助手
+No batteries reported	未报告电量
+No battery devices	没有电池设备
+No Bluetooth battery devices connected	没有已连接的蓝牙电池设备
+No calendar added yet	尚未添加日历
+No captures yet	还没有截图
+No device is reporting a battery level	没有设备报告电量
+No events	没有事件
+No laps yet	还没有计圈
+No lyrics found for 	未找到歌词：
+No more events this month	本月没有更多事件
+No notifications	没有通知
+No OCR language installed	未安装 OCR 语言包
+No output devices	没有输出设备
+No sunrise or sunset today	今天没有日出或日落
+No text found	未找到文字
+No upcoming meetings	没有即将开始的会议
+Not installed	未安装
+Not supported	不支持
+Note saved	笔记已保存
+Note, calculator, screenshot and record	笔记、计算器、截图与录屏
+Note, or “call Sam in 20 min”	笔记，或「20 分钟后提醒 Sam」
+Nothing copied yet	还没有复制内容
+Nothing counted	没有任何计数
+Nothing to show right now	暂时没有可显示的内容
+Notifications are off	通知已关闭
+Now Playing is off	正在播放已关闭
+Now Playing on top	正在播放置顶
+Num Lock	数字锁定
+Offline phrasebook	离线短语手册
+Only images and PDFs can be dropped here	只能在这里放置图片和 PDF
+Open AirDrop folder	打开隔空投送文件夹
+Open AirDrop on your iPhone	在 iPhone 上打开隔空投送
+Open app	打开应用
+Open drive: 	打开驱动器：
+Open on	打开于
+Open on Alerts	在提醒中打开
+Open the Focus tab for the timer and trackers.	打开「专注」标签页查看计时器和追踪器。
+Opens a page on your Wi-Fi only	仅通过你的 Wi-Fi 打开页面
+Opens when you press play and nothing is playing.	在没有播放内容时按下播放键会打开。
+or tap to pick files	或点按选择文件
+Partly Cloudy	局部多云
+Paste a secret iCal address or the path to an .ics file.	粘贴私密 iCal 地址或 .ics 文件路径。
+Path copied	路径已复制
+PDF pages	PDF 页面
+Per day	每天
+Per hour	每小时
+Phrasebook  ·  offline	短语手册 · 离线
+Pick color	选取颜色
+Pick…	选取…
+Pill with time	带时间的胶囊
+Pinned apps	固定应用
+Pinned apps and recent files	固定应用与最近文件
+Pinned apps and recent files are off	固定应用与最近文件已关闭
+Pomodoro timer	番茄钟
+Pop-up when the charge mode changes	充电模式变化时弹窗
+Pops open for new devices, low batteries and audio changes.	有新设备、电量低或音频切换时自动弹出。
+Premier League	英超
+Presidents' Day	总统日
+Preview recent files	预览最近文件
+Previous day	前一天
+Prime Video	Prime Video
+Pulse when tapped	点按时脉冲
+Quick action: 	快捷操作：
+Quick actions	快捷操作
+Quick note button	快速笔记按钮
+Quick notes and reminders	快速笔记与提醒
+Quick reply	快速回复
+# ---- batch C5: island/CC page 3 ----
+Rates by ExchangeRate-API, 	汇率来源：ExchangeRate-API，
+Reading apps…	正在读取应用…
+Reading…	正在读取…
+Ready to focus?	准备好专注了吗？
+Recent screenshots card	最近截图卡片
+Reduce image size	缩小图片尺寸
+Remembrance Day	阵亡将士纪念日
+Reminder set for 	提醒已设于 
+Reminder test	提醒测试
+Reminders and timers	提醒与计时器
+Reminds every 	每以下时间提醒：
+Rename tile	重命名磁贴
+Reopen this page while connected to a network.	连上网络后重新打开此页面。
+Republic Day	共和国日
+Reset tabs	重置标签页
+Reset to Default	重置为默认
+Return copies the answer	回车复制结果
+Return saves  ·  add “at 5pm” for a reminder	回车保存 · 输入「下午 5 点」可创建提醒
+Running now	正在运行
+Same as image	与图片相同
+Same day	同一天
+San Francisco	旧金山
+Sao Paulo	圣保罗
+Save to	保存到
+Saved and copied	已保存并复制
+Scan with a phone camera on the same Wi-Fi	用同一 Wi-Fi 下的手机相机扫描
+Screen capture	屏幕截图
+Screen Record	录屏
+Screen recording started and stopped	录屏已开始和结束
+Screen Time is off in Settings	设置中已关闭屏幕使用时间
+Screenshot actions	截图操作
+Screenshot saved by Windows	截图已由 Windows 保存
+Search and translate	搜索与翻译
+Search Controls	搜索控件
+Search widgets	搜索小组件
+Second Christmas Day	圣诞次日
+Second test notification	第二条测试通知
+Send files	发送文件
+Send files...	发送文件…
+Send with AirDrop	使用隔空投送发送
+Share from MacDock	从 MacDock 共享
+Shelf and clipboard	暂存架与剪贴板
+Show app notifications in	应用通知显示于
+Show apps	显示应用
+Show Dynamic Island	显示灵动岛
+Show holidays	显示节假日
+Show less	收起
+Show lyrics in the expanded card	在展开卡片中显示歌词
+Show lyrics in the playing pill	在播放胶囊中显示歌词
+Show sender photos	显示发件人头像
+Show the tab bar	显示标签栏
+Show which app uses mic, camera or screen	显示使用麦克风、摄像头或屏幕的应用
+Since 	自 
+Smart Rotate	智能轮换
+Smart Stack	智能堆栈
+Smart Stack card order	智能堆栈卡片顺序
+Smart Stack layout	智能堆栈布局
+Smart Stack widget	智能堆栈小组件
+Snow Showers	阵雪
+Sports scores	比分
+Spring bank holiday	春季银行假日
+Stack depth animation	堆叠深度动画
+Stand up	起立活动
+Stand up  after focus	专注后提醒起立
+Stand up  off	起立提醒已关闭
+Stand up in 	距起立提醒还有 
+Stand up is off	起立提醒已关闭
+Stand-in song	替身歌曲
+Stand-up reminder every	起立提醒间隔
+Stand-up reminders	起立提醒
+Start Timer	开始计时
+Starts when the PC is on battery	使用电池时开始
+Still in use	仍在使用
+Stop recording	停止录制
+Stop Sharing	停止共享
+Storage category breakdown	存储分类明细
+Storage eject failed: 	弹出存储失败：
+Stretch for a minute	伸展一分钟
+Summer bank holiday	夏季银行假日
+Sunrise, sunset and daylight	日出、日落与日照
+Swipe a notification right to snooze its app for 1 hour	向右轻扫通知可将该应用暂停 1 小时
+Swipe me away	滑动关闭
+System activity rings	系统活动环
+System disk	系统盘
+Tab bar	标签栏
+Tap again to delete	再次点按以删除
+Tap again to delete every repeat	再次点按以删除所有重复项
+Tap the calendar card for the month view.	点按日历卡片查看月视图。
+Tap to ask	点按提问
+Team meeting	团队会议
+Text copied	文字已复制
+thank you	谢谢
+The PC did not accept that change	电脑未接受该更改
+This month at a glance	本月一览
+This PC and connected devices	本机与已连接设备
+This quarter	本季度
+This screen fits 	此屏幕可容纳 
+This week	本周
+Tile size	磁贴大小
+Time for water	该喝水了
+time in tokyo	东京时间
+Time zones in the calculator	计算器中的时区
+Timer and reminder sounds	计时器与提醒声音
+Timer and stopwatch	计时器与秒表
+Timers and laps card	计时器与计圈卡片
+Timers are off	计时器已关闭
+Timers, downloads and charging	计时器、下载与充电
+To 	至 
+Today and this week, top apps	今日与本周使用最多的应用
+Today over your wallpaper	今日壁纸叠加
+tomorrow 9am	明天上午 9 点
+Tonight's moon	今晚的月亮
+Top-right banner	右上角横幅
+Track a score, ride or delivery	跟踪比分、出行或配送
+Translate and currency	翻译与货币
+Translate and currency  ·  online	翻译与货币 · 在线
+Translate and currency card	翻译与货币卡片
+Translating…	正在翻译…
+Truth and Reconciliation Day	真相与和解日
+Try Again	重试
+Turn On AirDrop Engine	开启隔空投送引擎
+Type this code on the device	在设备上输入此代码
+Type to search	输入以搜索
+Type, copy and clear your note	输入、复制和清空笔记
+unexpected reply	意外回复
+United Kingdom	英国
+United States	美国
+Unlink Displays	取消链接显示器
+Until then the card counts down to New Year.	在此之前，卡片会倒计时至新年。
+Until this evening	直到今晚
+Until tomorrow morning	直到明早
+USB device	USB 设备
+USB device plugged in or out	USB 设备已插入或拔出
+USB drive	USB 驱动器
+Use the Dock's apps	使用程序坞中的应用
+Utilization Percentage	使用率
+Veterans Day	退伍军人节
+Victoria Day	维多利亚日
+Victory Day	胜利日
+Video call	视频通话
+Volume pop-up	音量弹窗
+Volume, brightness and keys	音量、亮度与按键
+VPN off	VPN 已关闭
+VPN on and off	VPN 开关
+Waning crescent	残月
+Waning gibbous	亏凸月
+Wants to pair with this PC	请求与此电脑配对
+Washington DC	华盛顿特区
+Watchlist 	自选列表
+Waxing crescent	蛾眉月
+Waxing gibbous	盈凸月
+Weather and clocks	天气与时钟
+Weather and info	天气与信息
+Weather and world clocks	天气与世界时钟
+Weather is off	天气已关闭
+Web Player	网页播放器
+Weekly summary	每周总结
+What’s New	新功能
+where is the toilet	洗手间在哪里
+Which row each card is on	每张卡片所在的行
+while this card is open.	在此卡片打开期间。
+who is using it	谁在使用
+Wi-Fi connected and disconnected	Wi-Fi 已连接和断开
+Wi-Fi settings	Wi-Fi 设置
+Wi-Fi, speeds and Bluetooth	Wi-Fi、网速与蓝牙
+Windows notification settings	Windows 通知设置
+Working on 	正在处理 
+Working…	正在处理…
+You can unplug	可以拔掉电源
+Your latest notes and reminders	最近的笔记与提醒
+Your latest sums	最近的算式结果
+Your next events	接下来的事件
+YouTube Music	YouTube Music
+Zip failed	压缩失败
+# ---- batch E: notes, calculator, calendar, reminders, weather ----
+City not found	未找到城市
+Current location	当前位置
+Delete “	删除「
+Edit…	编辑…
+New Note	新建备忘录
+No additional text	没有额外文字
+No Notes	没有备忘录
+Show Details	显示详细信息
+Add List	添加列表
+All its repeats are deleted too.	其所有重复项也会被删除。
+All Notes	所有备忘录
+Calculator currency	计算器货币换算
+Calculator key	计算器快捷键
+Calculator key is taken by another app	计算器快捷键已被其他应用占用
+CHANCE OF RAIN	降雨概率
+Change Location…	更改位置…
+Check the dates	请检查日期
+Could not reach Open-Meteo	无法连接 Open-Meteo
+Date and Time…	日期与时间…
+Delete Immediately	立即删除
+Delete List	删除列表
+Delete this note forever?	永久删除这条备忘录？
+Due This Weekend	本周末到期
+Due Today	今天到期
+Due Tomorrow	明天到期
+Edit Reminder	编辑提醒
+FEELS LIKE	体感温度
+Fetch weather	获取天气
+Forecasts come from Open-Meteo and need internet features.	天气预报来自 Open-Meteo，需要开启互联网功能。
+Hide Completed	隐藏已完成
+Hide Details	收起详细信息
+Its reminders move to Reminders.	其提醒事项会移至「提醒事项」。
+Loading weather…	正在加载天气…
+Move To	移动到
+Move to…	移到…
+My Lists	我的列表
+New List	新建列表
+New Reminder, e.g. “Call Sam tomorrow 5pm”	新提醒，例如「明天下午 5 点给 Sam 打电话」
+Next goal	下一目标
+No city found.	未找到城市。
+No Completed Reminders	没有已完成的提醒
+No sums yet	还没有算式结果
+Note deleted	备忘录已删除
+Notes…	备忘录…
+On This PC	此电脑上
+Past Due	已逾期
+Pin Note	固定备忘录
+Place name: 	地名：
+Previous 30 Days	过去 30 天
+Previous 7 Days	过去 7 天
+Quick Notes	快速笔记
+Recently Deleted	最近删除
+Refresh location and weather	刷新位置与天气
+Remove Due Date	移除到期日期
+Remove Flag	移除标记
+Rename Folder	重命名文件夹
+Rename Folder…	重命名文件夹…
+Share…	共享…
+Show Completed	显示已完成
+Show weather in the idle island	在待机灵动岛显示天气
+Sticky Notes	便签
+This cannot be undone.	此操作无法撤销。
+tomorrow 5pm	明天下午 5 点
+Turn on internet features and Fetch weather to search.	请开启互联网功能并点击「获取天气」后再搜索。
+Turn on weather in Settings	在设置中开启天气
+Type to write	输入以书写
+Unpin Note	取消固定备忘录
+Until 	直到 
+Use automatic location	使用自动定位
+UV INDEX	紫外线指数
+Weather card in the island	灵动岛中的天气卡片
+Write them like 2026-12-31 18:00.	请按 2026-12-31 18:00 的格式填写。
+# ---- batch F1: quick look, recording, capture, dictation, emoji ----
+Couldn't delete that file	无法删除该文件
+Create Emoji	创建表情
+Coming soon	即将推出
+Couldn't use that capture	无法使用该截图
+Create Memoji	创建拟我表情
+Not found	未找到
+Saving…	正在保存…
+Screen Recordings	屏幕录制
+skin tone	肤色
+Wikimedia is busy: try again in a minute	Wikimedia 繁忙：请稍后重试
+Add speech recognition in Windows language settings	在 Windows 语言设置中添加语音识别
+Add Text	添加文本
+Add to Favorites	添加到收藏
+Adjust first: Off	先调整：关
+Adjust first: On	先调整：开
+After 1 day	1 天后
+After 1 hour	1 小时后
+After 30 days	30 天后
+After 7 days	7 天后
+Animals & Nature	动物与自然
+Auto delete in 	自动删除于 
+Basic accuracy. Nothing to download.	基础精度。无需下载。
+Better with hard words. Slower.	较难词汇更准确。速度较慢。
+Can't save there: folder unchanged	无法保存到该位置：文件夹未更改
+Can't save to 	无法保存到 
+Choose a photo	选择照片
+Choose where MacDock saves recordings	选择 MacDock 保存录制的位置
+Choose Whisper model...	选择 Whisper 模型…
+Click a window to record it  ·  Esc cancels	点击窗口开始录制 · Esc 取消
+Copy file	复制文件
+Copy image	复制图片
+Copy to Clipboard	复制到剪贴板
+Couldn't copy that	无法复制
+Couldn't open the folder	无法打开文件夹
+Couldn't open the recordings folder	无法打开录制文件夹
+Couldn't print that	无法打印
+Couldn't save a copy	无法保存副本
+Couldn't save the trimmed copy	无法保存裁剪副本
+Couldn't save the trimmed video	无法保存裁剪后的视频
+Couldn't search this PDF	无法搜索此 PDF
+Couldn't show Open with	无法显示「打开方式」
+Crop photo	裁剪照片
+Default Microphone	默认麦克风
+Dictation languages: 	听写语言：
+Dictation microphone: 	听写麦克风：
+Discard your markup?	放弃标注？
+Display 	显示器
+Download Whisper	下载 Whisper
+Drag to select an area  ·  Esc cancels	拖动选择区域 · Esc 取消
+DXGI device	DXGI 设备
+Edge made no picture	Edge 未能生成画面
+Enable Dictation?	启用听写？
+Esc is taken by another app: it won't cancel this recording	Esc 已被其他应用占用：它将无法取消本次录制
+Find…	查找…
+Float on Top	置顶浮动
+Food & Drink	食物与饮品
+From the official downloads, only when you click.	来自官方下载源，仅在点击时才下载。
+Get Info	显示简介
+GIF search failed	GIF 搜索失败
+GIF too large	GIF 过大
+GIFs couldn't be loaded	无法加载 GIF
+Go to Page	跳转到页面
+Go to Page…	跳转到页面…
+Import from file...	从文件导入…
+Index Sheet	索引页
+It has not been saved to a copy.	尚未保存为副本。
+Last region	上次区域
+Light. Recommended for correction.	轻量。推荐用于修正。
+MacDock capture	MacDock 截图
+MacDock recording picker	MacDock 录制选择器
+MacDock screenshot picker	MacDock 截图选择器
+Markup can save PDFs of up to 29 pages	标注最多可保存 29 页的 PDF
+Menu bar icon	菜单栏图标
+Microphone access is off	麦克风访问已关闭
+Microphone not available	麦克风不可用
+Model files	模型文件
+Move to the Recycle Bin?	移到回收站？
+Moved to the Recycle Bin	已移到回收站
+Needs a model	需要模型
+no device	无设备
+no microphone	无麦克风
+no speech model	无语音模型
+Not Now	以后再说
+Nothing was recorded	没有录制到内容
+Online is more accurate and sends your speech to Microsoft.	在线识别更准确，但会把语音发送给 Microsoft。
+Online recognition is on: speech is sent to Microsoft.	在线识别已开启：语音会发送给 Microsoft。
+only at the end	仅在结束时
+Open models folder	打开模型文件夹
+Open with	打开方式
+Options  ⌄	选项 ⌄
+Other Location…	其他位置…
+Page Thumbnails	页面缩略图
+Playback Speed	播放速度
+Press Return or Record, or drag a new area  ·  Esc cancels	按回车或「录制」，或拖动新区域 · Esc 取消
+Print “	打印「
+Print…	打印…
+Real-time, other accents. CPU.	实时，支持其他口音。CPU。
+Record a window	录制窗口
+Record entire screen	录制整个屏幕
+Record selected area	录制选定区域
+Record System Audio	录制系统声音
+Recorder 	录制器
+Recorder audio	录制音频
+Recording cancelled	录制已取消
+Recording folder 	录制文件夹
+Recording saved	录制已保存
+Remember Last Selection	记住上次选择
+Remove from Favorites	从收藏中移除
+Right-click an emoji to add it here	右键点击表情可添加到这里
+Rotate Left	向左旋转
+Rotate Right	向右旋转
+Run on	运行于
+Save Copy	保存副本
+Save Trimmed Copy	保存裁剪副本
+Screen Recording 	屏幕录制
+Screenshot 	截图
+Screenshot folder: 	截图文件夹：
+Sent to the printer	已发送到打印机
+show as emoji	显示为表情
+Show Floating Thumbnail	显示浮动缩略图
+Show Mouse Clicks	显示鼠标点击
+Show Mouse Pointer	显示鼠标指针
+Sign inside the box	在框内签名
+Slower to appear, much more CPU. MIT.	出现较慢，CPU 占用高。MIT。
+Smileys & People	表情与人物
+Speech is recognised on this PC.	语音在本机识别。
+# ---- batch F2 ----
+Start recording	开始录制
+System audio	系统声音
+System default	系统默认
+That file couldn't be opened as a picture.	无法将该文件作为图片打开。
+That file is no longer there	该文件已不存在
+That folder is blocked: screenshot saved in MacDock's folder	该文件夹被阻止：截图已保存到 MacDock 文件夹
+The downloaded file did not match the published one	下载的文件与发布版本不匹配
+the speech model could not be opened	无法打开语音模型
+The video encoder didn't finish the file	视频编码器未能完成文件
+The waveform is still loading	波形仍在加载
+This file can't be played.	无法播放此文件。
+This PDF can't be previewed.	无法预览此 PDF。
+This SVG can't be previewed.	无法预览此 SVG。
+This video can't be opened	无法打开此视频
+This video can't be played.	无法播放此视频。
+Train Windows to your voice...	训练 Windows 识别你的声音…
+Transcoding took too long	转码耗时过长
+Travel & Places	旅行与地点
+Trim…	裁剪…
+Unpacking took too long	解压耗时过长
+Use online recognition	使用在线识别
+Use photo	使用照片
+Train? done
+Use online recognition done
+Which should I pick? Zipformer: words as you speak, least CPU.	该选哪个？Zipformer：边说边出字，CPU 占用最低。
+Whisper model	Whisper 模型
+Whisper on GPU	GPU 上的 Whisper
+Whisper only	仅 Whisper
+Whisper speed	Whisper 速度
+Wikimedia Commons	Wikimedia Commons
+Window capture	窗口截图
+Windows built-in	Windows 内置
+Windows can't decode this image.	Windows 无法解码此图片。
+Windows didn't answer in time	Windows 未及时响应
+Windows has no text recognition language installed	Windows 未安装文字识别语言
+Windows recognition	Windows 识别
+Windows sent no picture of that screen or window	Windows 没有提供该屏幕或窗口的画面
+Windows speech setup could not be opened.	无法打开 Windows 语音设置。
+WinRT device	WinRT 设备
+# ---- batch G1: PC Manager, phone, task manager, system pages ----
+Dedicated Usage	专用用量
+GPU Adapter Memory	GPU 适配器内存
+Memory 	内存
+Code Cache	代码缓存
+GPU Process Memory	GPU 进程内存
+Temporary files	临时文件
+Add a game	添加游戏
+Cleaning…	正在清理…
+Default apps	默认应用
+Every 	每隔 
+Force Quit	强制退出
+Free Up	释放
+Free Up Memory	释放内存
+Freeing memory…	正在释放内存…
+Incoming call	来电
+Mono audio	单声道音频
+Move to Recycle Bin?	移到回收站？
+Nothing selected to clean.	没有选中要清理的内容。
+Old installers	旧安装程序
+Open PC Manager	打开电脑管家
+Reading drives…	正在读取驱动器…
+Received 	已接收 
+Restart needed	需要重启
+Sending 	正在发送 
+Sent 	已发送 
+Startup Apps	启动应用
+Storage Sense	存储感知
+Test phone	测试手机
+Text size	文字大小
+Top Apps	使用最多的应用
+Your call	你的来电
+Accent color	强调色
+Add or change layouts and languages	添加或更改布局和语言
+Add or manage printers	添加或管理打印机
+Add…	添加…
+AI app leftovers	AI 应用残留
+AI Leftovers	AI 残留
+AirDrop engine not installed yet	隔空投送引擎尚未安装
+AirDrop received	隔空投送已接收
+AirDrop sent	隔空投送已发送
+Alert and startup sounds	提醒与启动声音
+All devices	所有设备
+All startup apps	所有启动应用
+All users	所有用户
+An update finishes after a restart	更新将在重启后完成
+App volume	应用音量
+Are you sure you want to quit this process?	确定要终止此进程吗？
+Auto Boost	自动加速
+Automatically hide the taskbar	自动隐藏任务栏
+Background activity	后台活动
+Battery levels and pairing codes	电量与配对码
+Best performance power mode	最佳性能电源模式
+Boost and play?	加速并开始游戏？
+Boost automatically 	自动加速
+Boost games automatically	自动为游戏加速
+Boost games automatically?	自动为游戏加速？
+Boost this PC?	为这台电脑加速？
+Boosting…	正在加速…
+Browser caches	浏览器缓存
+Browser Protection	浏览器保护
+Bytes Read	读取字节数
+Bytes Written	写入字节数
+Cached images and web data. Messages and sign-in stay	缓存的图片与网页数据。消息和登录状态保留
+Cached web data and logs. Chats and sign-in stay	缓存的网页数据与日志。聊天和登录状态保留
+Cached web data. Messages and sign-in stay	缓存的网页数据。消息和登录状态保留
+Caches, crash reports and logs. Chats and sign-in stay	缓存、崩溃报告与日志。聊天和登录状态保留
+Calls only: allow Message access	仅通话：请允许读取信息
+Caption style	字幕样式
+Change default apps	更改默认应用
+Change region or language	更改区域或语言
+Check first	先检查
+Check for updates	检查更新
+Checking your PC…	正在检查你的电脑…
+Choose a drive. Nothing is changed or deleted here	选择驱动器。此处不会更改或删除任何内容
+Choose the faster graphics chip for each game	为每个游戏选择更快的显卡
+Choose where LocalSend saves received files	选择 LocalSend 保存接收文件的位置
+Chrome, Edge and Brave. Sign-ins and history stay	Chrome、Edge 和 Brave。登录状态和历史记录保留
+Clean temporary files	清理临时文件
+Cleans old temporary files and frees memory by itself	自动清理旧临时文件并释放内存
+Clear activity history	清除活动历史记录
+Clipboard and sharing	剪贴板与共享
+Clipboard history	剪贴板历史
+Codex leftovers	Codex 残留
+Color filters	颜色滤镜
+Color Management	颜色管理
+Color profile	颜色配置文件
+Connect this PC to the same Wi-Fi as the other device	将此电脑连接到与另一台设备相同的 Wi-Fi
+Connected devices	已连接设备
+Contrast themes	对比度主题
+Copy PID	复制 PID
+Couldn't start the scan.	无法开始扫描。
+Couldn't start the uninstaller.	无法启动卸载程序。
+CPU Load	CPU 负载
+Data usage by app	按应用统计流量
+Deep Cleanup	深度清理
+Defaults and background	默认项与后台
+Defender quick scan	Defender 快速扫描
+Delay until repeat	重复前延迟
+Deleted for good, not to the Recycle Bin	已永久删除（不进入回收站）
+Deleted for good. This can't be undone	已永久删除，无法撤销
+Delivery Optimization files	传递优化文件
+Desktop apps	桌面应用
+Device Share	设备共享
+Disconnected, retrying	已断开，正在重试
+Discord cache	Discord 缓存
+Do nothing	不执行任何操作
+Downloaded again by the next build, which will be slow	下次构建会重新下载，速度会变慢
+Downloaded again. Packages you installed by hand are lost	需重新下载。手动安装的包会丢失
+Downloaded model lists and caches. Tasks stay	已下载的模型列表与缓存。任务保留
+Downloaded packages. Projects fetch them again when needed	已下载的包。项目需要时会重新获取
+Driver installer leftovers	驱动安装程序残留
+Driver setup needs your approval	驱动安装需要你的批准
+Emoji panel	表情面板
+Empty Recycle Bin...	清空回收站…
+Enhance pointer precision	提高指针精确度
+Error reports and crash dumps	错误报告与崩溃转储
+Every hour	每小时
+Everyone for 10 Minutes	所有人 10 分钟
+Everything found	找到的全部内容
+Everything in it is deleted for good	其中的内容将被永久删除
+Filter keys	筛选键
+Finish in Steam, then press F5.	在 Steam 中完成后按 F5。
+Finishing…	正在完成…
+Focus sessions and automatic rules	专注时段与自动规则
+Force Quit…	强制退出…
+Game Bar	游戏栏
+Game Boost is off.	游戏加速已关闭。
+Game Boost is on: 	游戏加速已开启：
+Game Booster	游戏加速器
+Game Mode	游戏模式
+Games rebuild it on next start	游戏将在下次启动时重建
+GPU Load	GPU 负载
+GPU shader caches	GPU 着色器缓存
+Gradle and Cargo caches	Gradle 与 Cargo 缓存
+Graphics settings	图形设置
+Graphics shader cache	图形着色器缓存
+Health Check	健康检查
+Hibernate is turned off on this PC.	此电脑已关闭休眠。
+Holds back updates and background work while you play	游戏时暂缓更新与后台任务
+Hotspot and VPN	热点与 VPN
+Hotspot name and password	热点名称与密码
+HTML files	HTML 文件
+In Temp or tmp at the top of the drive, over a week old	位于驱动器根目录 Temp/tmp 中且超过一周
+In use. Check that you set it up	使用中。请确认已完成设置
+Input volume	输入音量
+Installed, not yet verified on this PC	已安装，尚未在此电脑验证
+Internet off	互联网关闭
+# ---- batch G2 ----
+Internet Settings	Internet 设置
+iPhone not found	未找到 iPhone
+Keep this display setting? It reverts in 15 seconds.	保留此显示设置？15 秒后将还原。
+Key repeat rate	按键重复速率
+Largest files on 	最大的文件位于 
+Last checked	上次检查
+Last installed	上次安装
+Last played 	最近播放
+Leftover temporary files	残留的临时文件
+Length required	需要长度
+Lines to scroll	滚动行数
+LocalSend server	LocalSend 服务器
+Lock after inactivity	闲置后锁定
+Looking for large files…	正在查找大文件…
+Looking for removable apps…	正在查找可卸载应用…
+Low risk	低风险
+MacDock Android calls	MacDock Android 通话
+MacDock Android SMS	MacDock Android 短信
+MacDock feed	MacDock 信息流
+MacDock gestures	MacDock 手势
+MacDock iPhone	MacDock iPhone
+MacDock LocalSend	MacDock LocalSend
+Maven and NuGet packages	Maven 与 NuGet 包
+Measured size of what this account can read	按此账户可读取的内容计算大小
+memory compression	内存压缩
+Memory Used	已用内存
+Message access	信息访问
+Message access was refused	信息访问被拒绝
+Metered connection	按流量计费的连接
+Mobile hotspot	移动热点
+Mouse pointer size and color	鼠标指针大小与颜色
+Move to Bin	移到回收站
+Moving…	正在移动…
+Multiple displays	多显示器
+My games	我的游戏
+Natural scrolling	自然滚动
+Nearby sharing	就近共享
+Needs a supported Wi-Fi card	需要支持的无线网卡
+Needs administrator. Not cleaned here	需要管理员权限，此处不会清理
+Needs attention	需要注意
+News and weather	新闻与天气
+Night light schedule	夜灯计划
+Night light strength	夜灯强度
+No AI app leftovers found	未发现 AI 应用残留
+No files yet: add some to send	还没有文件：添加一些以发送
+No free network port	没有空闲的网络端口
+No large files in your folders	文件夹中没有大文件
+No networks found	未找到网络
+No play recorded	没有播放记录
+None right now	目前没有
+Not enough space	空间不足
+Not on the removable list	不在可卸载列表中
+Not reachable, retrying	无法连接，正在重试
+Not removed	未移除
+Not set	未设置
+Not sorted	未排序
+Nothing to clean on 	没有可清理的内容：
+Nothing to clean right now	目前没有可清理的内容
+Nothing to suggest right now	目前没有建议
+Notification sounds	通知声音
+npm, pip, Yarn and NuGet caches	npm、pip、Yarn 与 NuGet 缓存
+NVIDIA and AMD setup files. Needed only to reinstall a driver	NVIDIA 与 AMD 安装文件。仅在重装驱动时需要
+NVIDIA, AMD, Intel and Steam. Games rebuild them on next start	NVIDIA、AMD、Intel 与 Steam。游戏将在下次启动时重建
+Offers in File Explorer	资源管理器中的推荐
+Old debug logs, shell snapshots and caches. Chats and memory stay	旧调试日志、终端快照与缓存。聊天和记忆保留
+Old installers in Downloads	「下载」中的旧安装程序
+Old installers. Models stay	旧安装程序。模型保留
+Old logs and caches. Sessions and sign-in stay	旧日志与缓存。会话和登录状态保留
+Old reports from apps that stopped	已停止应用的旧报告
+Older than 30 days. Moved to the Recycle Bin	超过 30 天。移到回收站
+Ollama update downloads	Ollama 更新下载
+On, out of date	已开启，已过期
+On. Stop to go back to your usual power mode	已开启。停止后恢复常规电源模式
+Only those Windows lets you remove	仅限 Windows 允许移除的项目
+Open Game Bar with the controller button	用手柄按键打开游戏栏
+Open Steam	打开 Steam
+PASS 	通过 
+Paused until 	暂停至 
+PC Manager 	电脑管家
+PDF files	PDF 文件
+Pen and touch	笔与触控
+Pen and Windows Ink	笔与 Windows Ink
+Permanently delete everything in the Recycle Bin?	永久删除回收站中的所有内容？
+Permanently deletes 	永久删除 
+Phone Link	手机连接
+Phone not reachable	手机无法连接
+Physical Memory	物理内存
+Pick its .exe or shortcut. Play boosts first, then starts it	选择其 .exe 或快捷方式。开始游戏时先加速再启动
+Pinch to zoom	双指缩放
+Pointer size and color	指针大小与颜色
+Pointer speed	指针速度
+Pointer trails	指针轨迹
+Pop-up Manager	弹窗管理器
+Primary button	主按钮
+Printers and scanners	打印机与扫描仪
+Process Name	进程名称
+Proxy server	代理服务器
+Proxy settings	代理设置
+Quiet MacDock	静默 MacDock
+Quit “	退出「
+Quit…	退出…
+Reading security status…	正在读取安全状态…
+receive for 10 minutes	接收 10 分钟
+Receiving 	正在接收 
+Recommended cleanup	建议清理
+Recommended to keep  ·  	建议保留 · 
+Recommended to remove	建议移除
+Refresh rate	刷新率
+Remove from Menu Bar	从菜单栏移除
+Removed 	已移除 
+Removes old temporary files and frees idle memory	清理旧临时文件并释放空闲内存
+Removing apps…	正在移除应用…
+Review 	查看 
+Saved networks	已保存的网络
+Saving to 	保存到 
+Scan a drive for more	扫描驱动器查找更多
+Scan again	重新扫描
+Scanning…  	正在扫描…
+Scans run in Windows Security	扫描在 Windows 安全中心中运行
+Search for new devices	搜索新设备
+Searching for 30 seconds...	正在搜索 30 秒…
+Security & Updates	安全与更新
+Seeing and hearing	视觉与听觉
+Select a process first.	请先选择一个进程。
+Send to 	发送到 
+Setup files and disc images over 30 days old. Check before ticking	超过 30 天的安装文件和光盘映像。勾选前请确认
+Shared Usage	共享用量
+Show hidden files	显示隐藏文件
+Show in Explorer	在资源管理器中显示
+Show on the lock screen	在锁屏界面显示
+Show these controls	显示这些控件
+Shut down	关机
+Sign-in options	登录选项
+Size unknown	大小未知
+Slack cache	Slack 缓存
+SmartScreen for apps and files	应用和文件的 SmartScreen
+Snap layouts on the maximize button	最大化按钮上的贴靠布局
+Snap windows	贴靠窗口
+Sound options	声音选项
+Sound panel	声音面板
+Space Map	空间分布图
+Spatial sound, effects and enhancements	空间音效、效果与增强
+# ---- batch G3 ----
+Start Game Boost?	启动游戏加速？
+Start menu folders	开始菜单文件夹
+Starts shortly	即将开始
+Starts when you sign in	登录后启动
+Startup folder	启动文件夹
+Startup folder, all users	启动文件夹（所有用户）
+Steam couldn't be opened.	无法打开 Steam。
+Steam games not played for 2 months	两个月未玩的 Steam 游戏
+Sticky keys	粘滞键
+Stopped after 3 minutes	3 分钟后已停止
+Storage 	存储空间
+Store apps and entries for all users are changed there	所有用户的应用商店应用与条目都将在那里更改
+Suggest what to snap next	建议下一个贴靠的窗口
+Suggested content in Settings	设置中的推荐内容
+Suggestions in Start	开始菜单中的建议
+System Volume Information	系统卷信息
+Tap to click	轻点以单击
+Taskbar alignment	任务栏对齐方式
+Taskbar and desktop	任务栏与桌面
+Teams cache	Teams 缓存
+Temp folders	临时文件夹
+Temporary files, caches and the Recycle Bin	临时文件、缓存与回收站
+That game is no longer there.	该游戏已不存在。
+The AirDrop radio service is not answering	隔空投送无线服务无响应
+These are the results so far	目前的结果如下
+These pop-ups stop until you turn them on again here.	这些弹窗会保持关闭，直到你在此重新开启。
+Third-party firewall	第三方防火墙
+This is not a process.	这不是一个进程。
+Thumbnail cache	缩略图缓存
+Tips and suggestions	提示与建议
+Touchpad speed	触控板速度
+Turn display off - plugged in	关闭显示器 - 接通电源
+Turn Off	关闭
+Turn off “	关闭「
+Turn on Storage Sense	开启存储感知
+Two-finger scroll	双指滚动
+Uninstall 	卸载 
+Uninstall “	卸载「
+Unknown caller	未知来电
+Update downloads older than a week	超过一周的更新下载
+USB drives	USB 驱动器
+Use a proxy server	使用代理服务器
+Use MacDock Task Manager	使用 MacDock 任务管理器
+Use the high-performance GPU?	使用高性能 GPU？
+Using the most memory	占用内存最多
+Virtual desktops	虚拟桌面
+Virus and threat protection	病毒与威胁防护
+Virus scan	病毒扫描
+Visual alerts for sounds	声音的视觉提示
+Voice typing	语音输入
+VS Code cache	VS Code 缓存
+Waiting for the other device	等待另一台设备
+Weather off	天气已关闭
+Welcome screens after updates	更新后的欢迎界面
+What to remove	要移除的内容
+When a listed or full-screen game runs, until it closes	列表中或全屏游戏运行时，直到游戏关闭
+When I close the lid	合上盖子时
+When I press the power button	按下电源按钮时
+Windows and 3 tabs	Windows 和 3 个标签页
+Windows and 5 tabs	Windows 和 5 个标签页
+Windows and all tabs	Windows 和所有标签页
+Windows and multitasking	Windows 与多任务
+Windows build	Windows 版本
+Windows couldn't change HDR.	Windows 无法更改 HDR。
+Windows couldn't change the hotspot.	Windows 无法更改热点。
+Windows Game Mode	Windows 游戏模式
+Windows is still removing it	Windows 仍在移除
+Windows lets only you choose these	这些选项仅由你选择
+Windows only	仅 Windows
+Windows rebuilds it when needed	Windows 会在需要时重建
+Windows Settings	Windows 设置
+Windows startup settings	Windows 启动设置
+Windows suggestions and ads	Windows 建议与广告
+Windows then cleans temporary files by itself	之后 Windows 会自动清理临时文件
+Windows Update	Windows 更新
+Windows Update cache	Windows 更新缓存
+Windows' automatic cleanup	Windows 自动清理
+Your account	你的账户
+Your account only. All users would need an administrator	仅限你的账户。所有用户需要管理员权限
+Your call: tick only what you can do without	由你决定：只勾选可以放弃的内容
+Your temp folder, files older than a day	你的临时文件夹中超过一天的文件
+# ---- batch H1: desktop widgets ----
+Widget 	小组件
+Media and fun	媒体与娱乐
+Allow internet features in Settings	在设置中允许互联网功能
+Switch it on below	在下方开启
+All done	全部完成
+Choose folder	选择文件夹
+Custom Screenshot	自定义截图
+Find My	查找
+Gold Rate	黄金价格
+Island Card	灵动岛卡片
+Mutual Funds	基金
+No coming events	没有即将到来的事件
+Open Screenshots Folder	打开截图文件夹
+Running for	已运行
+Up next	接下来
+world clock	世界时钟
+year progress	年度进度
+A coloured note on the desktop.	桌面上的彩色便签。
+A new tip for MacDock and Windows.	MacDock 与 Windows 的新技巧。
+A slideshow of a folder.	文件夹幻灯片。
+A watchlist.	自选列表。
+Air Quality and UV	空气质量与紫外线
+Album art, progress and controls for what is playing.	正在播放内容的封面、进度与控制。
+An analog clock.	模拟时钟。
+Any Dynamic Island card, drawn by the Island itself.	灵动岛自行绘制的任意卡片。
+Bluetooth Battery	蓝牙电量
+Click a recent file to preview it.	点击最近文件进行预览。
+Click a size to add it.	点击尺寸以添加。
+Conditions and forecast for your place.	你所在位置的天气与预报。
+CPU, memory, network and disk.	CPU、内存、网络与磁盘。
+Dice and Coin	骰子与硬币
+Digital Clock	数字时钟
+Disk read 	磁盘读取 
+Drag widgets to move them.	拖动小组件以移动。
+Edit Widgets	编辑小组件
+Eye Break	护眼休息
+Focus Timer	专注计时器
+Headlines for your region. Off until you turn it on.	你所在地区的头条新闻。开启前不显示。
+How long apps were in front, counted on this PC.	应用在前台的时长（本机统计）。
+Keep Awake	保持唤醒
+Link Tile	链接磁贴
+Links to smart-home pages.	智能家居页面链接。
+Live and recent scores. Off until you turn it on.	实时与近期比分。开启前不显示。
+Local time	本地时间
+Local, summer time	本地夏令时
+Magic 8-ball	魔术 8 球
+Memory, storage and cleanup.	内存、存储与清理。
+Mic and Camera	麦克风与摄像头
+Network, Disk	网络、磁盘
+Next Meeting	下一场会议
+No notes yet	还没有笔记
+Note, screenshot, recording, Siri, timers and reminders.	笔记、截图、录制、Siri、计时器与提醒。
+Nothing playing	没有播放内容
+One note a day.	每日一则笔记。
+Opens Phone Link for calls and messages.	打开「手机连接」进行通话和信息。
+Opens Xbox or Steam.	打开 Xbox 或 Steam。
+Opens your mail app.	打开你的邮件应用。
+Password Generator	密码生成器
+Photo Frame	相框
+Prices from the internet. Off until you turn it on.	来自互联网的价格。开启前不显示。
+Processor, memory and network.	处理器、内存与网络。
+QR Generator	二维码生成器
+Quick Switches	快捷开关
+Remove Stack	移除堆栈
+Remove Widget	移除小组件
+Repeat Last Region	重复上次区域
+Right-click to resize or remove.	右键点击可调整大小或移除。
+Saved places and searches.	已保存的地点和搜索。
+Screen Ruler	屏幕标尺
+Show on Show Desktop	在「显示桌面」中显示
+Speed Test	测速
+Speeds and free space.	网速与可用空间。
+Sun and Moon	太阳与月亮
+That process has already ended.	该进程已结束。
+The time in large digits.	大数字显示的时间。
+The time in your cities.	你城市的时间。
+This month at a glance.	本月一览。
+This PC and its battery.	本机与电池。
+This PC and its Bluetooth devices.	本机与蓝牙设备。
+Time is up	时间到
+Time left	剩余时间
+Timer and stopwatch.	计时器与秒表。
+To watch	待观看
+What is playing, with controls.	正在播放的内容（含控制）。
+What is playing, with skip back and ahead.	正在播放的内容（含快退快进）。
+Wi-Fi, Bluetooth and Focus.	Wi-Fi、蓝牙与专注。
+Your coming events.	即将到来的事件。
+Your Edge or Chrome bookmarks.	Edge 或 Chrome 书签。
+Your epub and pdf folder, with progress.	你的 epub 与 pdf 文件夹（含进度）。
+Your favourites, with call and mail.	你的收藏（含通话与邮件）。
+Your pinned apps, one click away.	一键打开固定的应用。
+A calm mind finds the shorter path.	心静，路自短。
+A clear no protects a better yes.	明确的拒绝守护更好的答应。
+A good night's sleep solves half of it.	睡个好觉，问题已解一半。
+A plan is a map, not a cage.	计划是地图，不是牢笼。
+A short line and a new word each day, built in.	每天一句短语、一个新词，内置其中。
+A short walk clears a long worry.	散一小段步，解一大段忧。
+A small local to-do list. Click a task to mark it done.	本地小待办清单。点击任务即可标记完成。
+Active hours	活动时间
+Active time on this PC	本机活跃时间
+Add a link	添加链接
+Add a title	添加标题
+Add fund	添加基金
+Add the web pages of your smart-home devices	添加智能家居设备的网页
+Add Widget	添加小组件
+Allow it in Settings	在设置中允许
+Analog clock tile. Click for the digital time and world clocks.	模拟时钟磁贴。点击查看数字时间和世界时钟。
+Answer too large or too slow	回答过大或过慢
+Ask again	再次询问
+Battery level ring with charging state. Shows AC on desktops.	带充电状态的电池环。台式机显示交流电。
+Be early with thanks and slow with blame.	感谢要趁早，责备要迟缓。
+Be the person who follows up.	做一个言出必行的人。
+Begin where your feet are.	从脚下的地方开始。
+Better not	还是算了
+Break now	现在休息
+Brightness slider and Night Light switch.	亮度滑块与夜灯开关。
+Camera settings	摄像头设置
+Cancel timer	取消计时
+Change feed	更换信息源
+Change the angle before changing the goal.	先换视角，再换目标。
+Change zone 	更改时区 
+Choose a card	选择卡片
+Choose useful over impressive.	选有用，而非惊艳。
+Clarity is a gift to your future self.	清晰是送给未来自己的礼物。
+Clear done	清除已完成
+Click a city to show or hide it. The first ones show on the widget.	点击城市可显示或隐藏。前几个会显示在小组件上。
+Click to add a film or show	点击添加电影或剧集
+Click to add a fund	点击添加基金
+Click to add or import contacts	点击添加或导入联系人
+Click to add smart-home links	点击添加智能家居链接
+Click to add units and amounts	点击添加单位与金额
+Click to pin apps	点击固定应用
+Click to search a place	点击搜索地点
+Click to write	点击书写
+Could not reach CoinGecko	无法连接 CoinGecko
+Could not read that feed	无法读取该信息源
+Could not read that folder	无法读取该文件夹
+Counting is off	统计已关闭
+Counting is off in Settings	设置中已关闭统计
+Courage often sounds like asking for help.	勇气常常听起来像是在求助。
+Crypto - delayed prices	加密货币 - 延迟报价
+Crypto Ticker	加密货币行情
+Curiosity is the cheapest fuel there is.	好奇心是最廉价的燃料。
+Current value	当前值
+Day length	白昼长度
+Day of the year	一年中的第几天
+Deleted. Undo	已删除。撤销
+Done is a feeling worth chasing.	完成，是值得追求的感觉。
+Done today beats perfect someday.	今天完成胜过某天完美。
+Doubt shrinks when you begin.	开始，疑虑就会缩小。
+Drink some water and look far away.	喝点水，望望远处。
+Drink water	喝水
+Drives and Trash	驱动器与回收站
+Edit 1	编辑 1
+Edit 2	编辑 2
+Edit 3	编辑 3
+Edit Stack	编辑堆栈
+Edit Stack...	编辑堆栈…
+Emoji - click to copy	表情 - 点击复制
+Emoji Picker	表情选择器
+Empty note	空笔记
+End “	结束「
+End Process	结束进程
+Energy follows attention.	精力跟随注意力。
+Enter a time such as 07:30 or 7:30 pm.	输入时间，如 07:30 或 下午 7:30。
+Every expert has a drawer of failures.	每位专家都有一抽屉的失败。
+Finish one thing before feeding another.	做完一件，再做下一件。
+Fix the cause and the symptoms retire.	治本，症状自退。
+Flip coin	抛硬币
+Focus is choosing what can wait.	专注就是选择什么可以等待。
+Folder Stack	文件夹堆栈
+Folder with your books	存放书籍的文件夹
+For sure	确定
+Gentle and steady wins more than loud.	温和而坚定，胜过喧嚣。
+Go for it	去吧
+Good questions open locked doors.	好问题能打开上锁的门。
+Gratitude makes ordinary days louder.	感恩让平凡的日子更响亮。
+Habit name	习惯名称
+Habit Tracker	习惯追踪
+Habits are quiet architects.	习惯是无声的建筑师。
+Hard days count too.	艰难的日子也算数。
+Headlines - click to open	头条 - 点击打开
+History is off	历史记录已关闭
+Honest work ages well.	诚实的工作经得起时间。
+How much of the year, month and week has gone, as three rings.	以三个圆环显示今年、本月和本周已过多少。
+# ---- batch H2 ----
+India only	仅限印度
+Internet is off	互联网已关闭
+Invested 	已投入 
+Island look	灵动岛外观
+Journal 	日志
+Keep the promise you made to yourself.	信守对自己的承诺。
+Kindness takes seconds and lasts for years.	善意只需几秒，却能留存多年。
+Latency 	延迟
+Learning never asks your age.	学习从不问你年龄。
+Leave the place a little better.	把地方变得更好一点。
+Light work shared is lighter still.	分担的轻松工作更轻松。
+Link speed	链接速度
+Listen twice before you answer once.	先听两遍，再答一次。
+Live NAV is off	实时净值已关闭
+Look at something 20 feet away	看看 6 米外的东西
+MacDock AI Apps	MacDock AI 应用
+MacDock can't end itself.	MacDock 无法结束自身。
+MacDock Task Manager	MacDock 任务管理器
+Make it work, then make it kind to use.	先让它能用，再让它好用。
+Make room for wonder.	为好奇心留一点空间。
+Meeting Planner	会议规划
+Microphone settings	麦克风设置
+Mistakes are tuition, so collect the lesson.	错误是学费，记得收取教训。
+My layout	我的布局
+Name, address	姓名、地址
+Name, phone, email	姓名、电话、邮箱
+NAV not set	未设置净值
+Needs the internet	需要互联网
+Network name, signal strength and link speed.	网络名称、信号强度与链接速度。
+Never updated	从未更新
+New reminder	新提醒
+Next break	下次休息
+Next tip	下一条提示
+Next Widget	下一个小组件
+No address yet	还没有地址
+No alarms	没有闹钟
+No answer	没有回答
+No app is using them	没有应用在使用
+No batteries	没有电池设备
+No battery	没有电池
+No bookmarks found	未找到书签
+No calendar found yet	尚未找到日历
+No cities	没有城市
+No coming events in the next two weeks	未来两周没有即将到来的事件
+No connected device reports it	没有已连接设备报告
+No contacts yet	还没有联系人
+No dates yet	还没有日期
+No entries yet	还没有条目
+No files	没有文件
+No label	无标签
+No location yet	还没有位置
+No output device	没有输出设备
+No photos found	未找到照片
+No pictures	没有图片
+No pictures in that folder	该文件夹中没有图片
+No pictures in this folder	此文件夹中没有图片
+No places yet	还没有地点
+No shared working hours	没有共同工作时段
+No snippets yet	还没有片段
+No text there	那里没有文字
+Not adjustable	不可调整
+Nothing counted on this day	这一天没有统计
+Nothing in the next 48 hours	未来 48 小时没有内容
+Nothing listed	列表为空
+Nothing playing yet	还没有播放内容
+Nothing to do	没有待办事项
+Nothing written today	今天还没有写
+Notice what already goes well.	留意已经顺利的事。
+Notification settings	通知设置
+On for 1 Hour	开启 1 小时
+On for 30 Minutes	开启 30 分钟
+On until 	开启至 
+On until Tomorrow	开启至明天
+One click opens MacDock's app search.	一键打开 MacDock 应用搜索。
+One page a day fills a shelf.	每天一页，也能填满书架。
+One tidy corner can calm a whole room.	一个整洁的角落能平静整个房间。
+Open AI Apps	打开 AI 应用
+Open Recycle Bin	打开回收站
+Open today	打开今天
+Opens another app.	打开另一个应用。
+Opens the map in your browser	在浏览器中打开地图
+per second	每秒
+Photo Frame folder	相框文件夹
+Pictures to show	要显示的图片
+Pin an app or file	固定应用或文件
+Place or address	地点或地址
+Play a podcast in any app	在任意应用中播放播客
+Play a podcast in any app or browser	在任意应用或浏览器中播放播客
+Power & battery settings	电源与电池设置
+Power Menu	电源菜单
+Practice turns effort into ease.	练习让努力变轻松。
+Press Generate	按「生成」
+Progress likes company.	进步喜欢有伴。
+Put books in your Books folder	把书放进「书籍」文件夹
+Put epub or pdf files in your Books folder	把 epub 或 pdf 文件放进「书籍」文件夹
+Put this PC to sleep?	让这台电脑睡眠？
+Quick Actions: Island timers are off	快捷操作：灵动岛计时器已关闭
+Quick Actions: Siri is off or the Island is not running	快捷操作：Siri 已关闭或灵动岛未运行
+Quote and Word of the Day	每日一言与每日一词
+Quote of the day	每日一言
+Reading list	阅读列表
+Reading processes…	正在读取进程…
+Recent copies from the Island clipboard. Click one to copy it again.	灵动岛剪贴板中的最近复制内容。点击可再次复制。
+Record screen	录制屏幕
+Reminders done	提醒已完成
+Remove Widget from Dock	从程序坞移除小组件
+Rest is part of the work.	休息也是工作的一部分。
+Roll a d6 or d20, flip a coin or ask the Magic 8-ball.	掷 d6 或 d20、抛硬币，或问问魔术 8 球。
+Roll d20	掷 d20
+Roll d6	掷 d6
+Save current windows	保存当前窗口
+Save PNG	保存 PNG
+Saved layouts	已保存的布局
+Saved place	已保存的地点
+Screen time today	今日屏幕使用时间
+Search a place	搜索地点
+Search city	搜索城市
+Search Launcher	搜索启动器
+Secure System	安全系统
+Select area	选择区域
+Select Area After 	之后选择区域 
+Share what you learn while it is fresh.	趁新鲜，分享你学到的。
+Show Desktop	显示桌面
+Show or hide ruler	显示或隐藏标尺
+Show Widgets	显示小组件
+Simple is a finish line, not a shortcut.	简单是终点，不是捷径。
+Slow progress is still progress.	缓慢的进步也是进步。
+Small steps cross wide rivers.	小步也能过大河。
+Snap the front window	贴靠前台窗口
+Snippets - click to copy	片段 - 点击复制
+Snooze 9 min	稍后提醒 9 分钟
+Stack editor 	堆栈编辑器
+Start small, but start today.	从小处开始，就从今天开始。
+Start with a date such as 2027-01-15, then a name.	先输入日期（如 2027-01-15），再输入名称。
+Stays on this PC.	仅保存在此电脑。
+Sticky note	便签
+Stopwatch and Timer	秒表与计时器
+Sums, percentages, units and currencies, using the Island calculator.	使用灵动岛计算器进行求和、百分比、单位与货币换算。
+Symbols, comma separated	符号（逗号分隔）
+System 	系统
+System Monitor	系统监视器
+Take the break before you need it.	在需要休息之前先休息。
+Take This Widget Out	移除此小组件
+Task List	任务列表
+Test failed. Check the connection.	测试失败。请检查连接。
+Text Snippets	文本片段
+The best time to back up is before.	备份的最佳时机是提前。
+The first draft only has to exist.	初稿只需要存在。
+The newest files in Downloads or Desktop. Click one to open it.	「下载」或桌面中的最新文件。点击即可打开。
+This PC  ·  here now	此电脑 · 此刻
+This process is protected.	此进程受保护。
+Three daily habits with check-ins and streaks.	每日三个习惯，含打卡与连续记录。
+Time zone	时区
+Timer finished	计时结束
+Timer length in minutes	计时时长（分钟）
+Times are in this PC's time zone	时间为此电脑的时区
+Today is written	今天已记录
+Today's active time and top apps, counted on this PC only.	今日活跃时长与常用应用（仅在本机统计）。
+Today's date as a tile. Click for the month.	今日日期磁贴。点击查看整月。
+Today's patience is tomorrow's peace.	今天的耐心是明天的平静。
+Tomorrow starts with how you close today.	明天始于你如何结束今天。
+Top apps by memory	按内存排序的应用
+Trust grows from kept small promises.	信任来自守住的每个小承诺。
+Try the obvious thing first.	先试试最显而易见的办法。
+Turn on internet features and Fetch weather first	请先开启互联网功能并获取天气
+Turn on Island weather	开启灵动岛天气
+Turn on location access to see Wi-Fi	开启定位访问以查看 Wi-Fi
+Unhealthy for some	对部分人群不健康
+Unknown coin	未知币种
+Unstack All	取消全部堆叠
+Until switched off	直到关闭
+Use °C	使用 °C
+Use °F	使用 °F
+Uses the internet when switched on.	开启后使用互联网。
+Very unhealthy	非常不健康
+Wallpaper Changer	壁纸更换
+Wallpaper folder	壁纸文件夹
+What is playing, with album art and play, pause and skip buttons.	正在播放的内容（含封面与播放、暂停、跳过按钮）。
+What you repeat, you become.	你重复什么，就成为什么。
+Wi-Fi, Bluetooth, Night Light, Battery Saver and volume in one panel.	Wi-Fi、蓝牙、夜灯、节电模式与音量集中在一个面板。
+Widget Settings...	小组件设置…
+Widget Suggestions	小组件建议
+Window Layouts	窗口布局
+Write it down and free your head.	写下来，让脑袋休息。
+Write today	记录今天
+Yahoo Finance	Yahoo 财经
+# ---- batch I: onboarding, updater, uninstaller, wallpapers, mission ----
+Follow system	跟随系统
+Move App Folder to Bin	将应用文件夹移到回收站
+Remove Shortcut Only	仅移除快捷方式
+Uninstall Anyway	仍要卸载
+can't	无法
+Remove Leftover Entry	移除残留条目
+The connection stalled.	连接已停滞。
+The download ended early.	下载提前结束。
+The uninstall was cancelled.	卸载已取消。
+Uninstall a system component?	要卸载系统组件吗？
+All pictures	所有图片
+Another installation is running. Finish it, then retry.	另一个安装正在进行。请完成后重试。
+Any time	任意时间
+Change now	立即更改
+Change now button	「立即更改」按钮
+Change the wallpaper automatically	自动更换壁纸
+Checking for updates…	正在检查更新…
+Checking the folder...	正在检查文件夹…
+Choose a folder of pictures	选择图片文件夹
+Choose a full folder path.	请选择完整的文件夹路径。
+Choose folder...	选择文件夹…
+Chosen folder	已选文件夹
+Cities at dusk	暮色城市
+Click the picture again.	请再次点击图片。
+Close 	关闭 
+Couldn't download. Check the connection and press Resume.	无法下载。请检查连接后按「继续」。
+Default folder	默认文件夹
+Download a set under Time of day sets below to use this mode.	请在下方「时段壁纸集」中下载一套以使用此模式。
+Downloading MacDock 	正在下载 MacDock 
+Element not found	未找到元素
+featured pictures	精选图片
+In order	按顺序
+In use. Switch and delete all 4?	使用中。是否切换并删除全部 4 张？
+In use. Switch and delete?	使用中。是否切换并删除？
+Late afternoon	傍晚
+Light or dark picture follows the Windows theme.	图片明暗跟随 Windows 主题。
+MacDock can't tell which program 	无法确定程序：
+MacDock can't write to that folder.	无法写入该文件夹。
+MacDock Update	MacDock 更新
+More pictures	更多图片
+Move existing downloads here	将现有下载移动到这里
+Moved to the Recycle Bin: 	已移到回收站：
+Moving video wallpapers	正在移动视频壁纸
+My folder	我的文件夹
+Next Wallpaper	下一张壁纸
+Next Wallpaper menu	下一张壁纸菜单
+No clip downloaded yet.	尚未下载任何片段。
+No pictures found.	未找到图片。
+No program or uninstaller was found for 	未找到程序或卸载程序：
+Not reachable	无法连接
+Nothing downloaded from the online gallery yet.	尚未从在线图库下载任何内容。
+Nothing found	未找到任何内容
+Pause on battery and fullscreen	使用电池和全屏时暂停
+Photos from Wikimedia Commons. Off: never contacted.	图片来自 Wikimedia Commons。关闭：从不访问。
+Photos that change with the sun	随太阳变化的图片
+Picture style	图片样式
+Pictures saved from Wikimedia Commons	从 Wikimedia Commons 保存的图片
+Preview the day  	预览当天  
+Remove Shortcut	移除快捷方式
+Setting the wallpaper...	正在设置壁纸…
+Sign-in and wake	登录与唤醒
+Software Update	软件更新
+Starts when a MacDock wallpaper is in use.	使用 MacDock 壁纸时开始。
+Storage limit of 	存储上限 
+Switch and Delete	切换并删除
+That address isn't allowed.	该地址不被允许。
+That didn't work. The folder may be offline.	操作失败。文件夹可能已离线。
+The administrator prompt was declined, so nothing was removed.	管理员提示被拒绝，未移除任何内容。
+The administrator prompt was declined.	管理员提示被拒绝。
+The administrator step did not finish.	管理员步骤未完成。
+The download location is offline. Reconnect it or choose another.	下载位置已离线。请重新连接或选择其他位置。
+The file isn't a picture.	该文件不是图片。
+The folder was not touched: 	文件夹未被改动：
+The package is still installed.	软件包仍处于安装状态。
+The uninstall entry for 	卸载条目：
+The uninstaller closed, but 	卸载程序已关闭，但
+The uninstaller could not start: 	无法启动卸载程序：
+The uninstaller exited with code 	卸载程序退出，代码
+This uninstalls 	这将卸载
+Time of day sets	时段壁纸集
+Unknown author	未知作者
+Unknown error.	未知错误。
+Update failed: 	更新失败：
+Use a MacDock wallpaper	使用 MacDock 壁纸
+Use the default folder	使用默认文件夹
+Wallpaper auto change is 	壁纸自动更换
+Wallpaper layer	壁纸图层
+Wallpaper layer removed	壁纸图层已移除
+Wallpaper preview failed: 	壁纸预览失败：
+Wallpaper previews loaded: 	壁纸预览已加载：
+# ---- batch S4: settings sidebar, system pages, short labels ----
+General	通用
+Appearance	外观
+Icons	图标
+Dock	程序坞
+Windows & Previews	窗口与预览
+Launchpad	启动台
+Widgets	小组件
+Wallpaper	壁纸
+Screensaver	屏保
+Menu Bar	菜单栏
+Control Center	控制中心
+Phone notifications	手机通知
+Screenshots & Recording	截图与录制
+Dictation	听写
+Shortcuts & Gestures	快捷键与手势
+Wallpaper & Screensaver	壁纸与屏保
+Menu Bar & Island	菜单栏与灵动岛
+Tools	工具
+MacDock App	MacDock 应用
+Devices	设备
+Notifications & Focus	通知与专注
+Display & Sound	显示与声音
+Personalization	个性化
+Accessibility	辅助功能
+Privacy & Security	隐私与安全
+Power & Battery	电源与电池
+Storage & System	存储与系统
+Keyboard, Mouse & Touchpad	键盘、鼠标与触控板
+Keyboard, Mouse & Tou...	键盘、鼠标与触控…
+Accounts	账户
+Time & Language	时间与语言
+Ethernet	以太网
+Bluetooth & devices	蓝牙与设备
+Printers & scanners	打印机与扫描仪
+Mouse	鼠标
+Touchpad	触控板
+Typing	输入
+AutoPlay	自动播放
+Notifications	通知
+Multitasking	多任务
+Background	背景
+Colors	颜色
+Themes	主题
+Taskbar	任务栏
+Privacy & security	隐私和安全
+Windows Security	Windows 安全中心
+Location	位置
+Camera	摄像头
+Microphone	麦克风
+Power & sleep	电源与睡眠
+Storage	存储
+About	关于
+Installed apps	已安装的应用
+Startup apps	启动应用
+Your info	你的信息
+Email & accounts	电子邮件与账户
+Date & time	日期与时间
+Language & region	语言与区域
+Recovery	恢复
+Advanced	高级
+Bluetooth	蓝牙
+Brightness	亮度
+Calculator	计算器
+Credits	鸣谢
+Emoji	表情
+Hidden	隐藏
+Minimizing	最小化
+More...	更多…
+Motion	动态效果
+Sleep	睡眠
+WiFi	Wi-Fi
+Alerts	提醒
+Apps	应用
+Balanced	均衡
+Calendar	日历
+Center	居中
+Charging	充电
+Classic	经典
+Clock	时钟
+Connect	连接
+Controls	控件
+Display	显示器
+Faces	表盘
+Fade	淡入淡出
+Fast	快速
+Files	文件
+Fill	填充
+Fit	适应
+Genie	精灵
+Gestures	手势
+Glass	玻璃
+Illustrations	插画
+Internet	互联网
+Layout	布局
+Loading	正在加载
+Magnification	放大
+Memoji	拟我表情
+Monogram	字母组合
+Mute	静音
+Name	名称
+Normal	标准
+Padding	内边距
+Performance	性能
+Photo	照片
+Picture	图片
+Pop-ups	弹窗
+Power	电源
+Processors	处理器
+Profile	个人资料
+Restart...	重启…
+Scale	缩放
+Size	大小
+Slow	慢速
+Sound	声音
+Span	跨屏
+StandBy	待机显示
+Startup	启动项
+Stretch	拉伸
+System	系统
+Temperature	色温
+Theme	主题
+Tile	平铺
+Unhide	取消隐藏
+User	用户
+Visibility	可见性
+Windows	窗口
+Wireless	无线
+Turn off if you see flicker; restart to change processor.	如果出现闪烁请关闭；更换图形处理器需要重启。
+Integrated	集成显卡
+High performance	高性能
+Let Windows decide	由 Windows 决定
+# ---- batch S5: common single words missed by the extractor ----
+Copy	复制
+Paste	粘贴
+Quit	退出
+Show	显示
+Window	窗口
+Folder	文件夹
+Folders	文件夹
+Notes	备忘录
+Music	音乐
+Weather	天气
+Screenshot	截图
+Screenshots	截图
+Media	媒体
+Memory	内存
+Network	网络
+Volume	音量
+Downloads	下载
+Desktop	桌面
+Documents	文档
+Pictures	图片
+Videos	视频
+Photos	照片
+Book	书籍
+Books	书籍
+Play	播放
+Pause	暂停
+Stop	停止
+Next	下一个
+Previous	上一个
+Sort	排序
+Filter	筛选
+Duplicate	复制
+Rename	重命名
+Rotate	旋转
+Crop	裁剪
+Details	详细信息
+Options	选项
+Preferences	偏好设置
+Features	功能
+Actions	操作
+Activity	活动
+Account	账户
+Contact	联系人
+Contacts	联系人
+Event	事件
+Events	事件
+Alarm	闹钟
+Alarms	闹钟
+Timer	计时器
+Timers	计时器
+Task	任务
+Tasks	任务
+List	列表
+Lists	列表
+Sunny	晴
+Clear	清除
+Cloudy	多云
+Rain	雨
+Showers	阵雨
+Thunderstorm	雷雨
+Snow	雪
+Fog	雾
+Drizzle	毛毛雨
+Windy	大风
+Cold	寒冷
+Hot	炎热
+Mild	温和
+Dawn	黎明
+Dusk	黄昏
+Night	夜晚
+Midday	正午
+Morning	早晨
+Evening	傍晚
+Sunrise	日出
+Sunset	日落
+Moon	月亮
+Humidity	湿度
+Pressure	气压
+Visibility	能见度
+Wind	风速
+Light	浅色
+Dark	深色
+Auto	自动
+Blue	蓝色
+Purple	紫色
+Pink	粉色
+Red	红色
+Orange	橙色
+Yellow	黄色
+Green	绿色
+Teal	青色
+Gray	灰色
+Grey	灰色
+White	白色
+Black	黑色
+Bold	粗体
+Regular	常规
+Medium	中等
+Small	小
+Large	大
+# ---- batch S6: appearance page (fonts, glass) ----
+Font family	字体
+Selected font	所选字体
+San Francisco style (Inter, default)	旧金山风格（Inter，默认）
+System (Segoe UI)	系统（Segoe UI）
+Mono (Cascadia Mono)	等宽（Cascadia Mono）
+Serif (Georgia)	衬线（Georgia）
+Compact size (92%)	紧凑（92%）
+Large size (115%)	大字号（115%）
+Manage fonts	管理字体
+All installed fonts...	所有已安装字体…
+Import font file...	导入字体文件…
+Import font file	导入字体文件
+Apply font and text size	应用字体与文字大小
+Choose a font	选择字体
+Pick a font or size, then press Apply.	选择字体或大小，然后按「应用」。
+The quick brown fox  9:41	敏捷的棕色狐狸  9:41
+This font cannot be previewed.	无法预览此字体。
+MacDock restarts to apply the font everywhere.	MacDock 将重启以在各处应用该字体。
+Use font	使用字体
+Reset to default	恢复默认
+Custom glass	自定义玻璃
+Live blur	实时模糊
+Live blur moves with what is behind; Custom glass is still.	实时模糊会透出背后的动态内容；自定义玻璃是静态的。
+# ---- batch SS: screensaver page ----
+Preview	预览
+Start	开始
+Widget stacks	小组件堆叠
+a full screen app	全屏应用
+an app is keeping the display on	有应用正在保持屏幕常亮
+Analog round	圆形表盘
+Analog square	方形表盘
+Analog wide	宽幅表盘
+another window	另一个窗口
+Arabesque	阿拉伯花纹
+Clock and events	时钟与事件
+Clock and Screen Time	时钟与屏幕使用时间
+Clock and weather	时钟与天气
+Cupertino	库比蒂诺
+Date and calendar	日期与日历
+Date and events	日期与事件
+Date and weather	日期与天气
+Digital	数字
+displays changed	显示器已更改
+Drift	漂移
+First	第一个
+Float	浮动
+full screen game or presentation	全屏游戏或演示
+Hold on a widget stack to edit it.	按住小组件堆叠可进行编辑。
+Home screen to lock screen	主屏幕到锁屏
+Large numeral	大号数字
+Lock screen picture could not be set: 	无法设置锁屏图片：
+Lock screen picture: 	锁屏图片：
+Minimal	极简
+More settings	更多设置
+Mostly Clear	大部晴朗
+Mostly Cloudy	大部多云
+Next alarm line	下一条闹钟行
+No Events Today	今天没有事件
+not ready	未就绪
+Photos with time	带时间的照片
+pointer moved	指针已移动
+Press a key or move the pointer to leave.	按任意键或移动指针退出。
+Preview StandBy	预览待机显示
+Preview transition	预览过渡
+Rainbow	彩虹
+Red night mode	红色夜间模式
+Restore removed widgets	恢复已移除的小组件
+right click	右键单击
+Rolling digits	滚动数字
+Round clock and calendar	圆形时钟与日历
+Same picture on the Windows lock screen	在 Windows 锁屏上使用同一图片
+Show on every display	在所有显示器上显示
+Smart Rotate stacks	智能轮换堆叠
+Solar	太阳系
+Stacked	堆叠
+StandBy extras	待机显示附加项
+StandBy options	待机显示选项
+StandBy screens	待机屏幕
+Start after being idle for	闲置以下时间后启动
+Style	样式
+Sweeping second hand	扫秒式秒针
+The Wallpaper style plays your desktop's video or picture.	「壁纸」样式会播放桌面视频或图片。
+Thunderstorms	雷暴
+Wallpaper transition	壁纸过渡
+Weather on StandBy screens	待机屏幕上的天气
+Weather panel	天气面板
+Widget stacks restored	小组件堆叠已恢复
+Windows shows a still picture on its lock screen.	Windows 会在其锁屏上显示静态图片。
+World cities	世界城市
+World map	世界地图
+Your day is clear	今天天气晴朗
+Lock Screen in MacDock animates first; Win + L locks at once.	MacDock 中的锁屏会先播放动画；Win + L 则立即锁定。
+Clear sky	晴

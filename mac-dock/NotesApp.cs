@@ -512,7 +512,7 @@ namespace MacDock
             // the page
             if (editor == null && selected != null && selected.StartsWith("t:"))
             {
-                TextRenderer.DrawText(g, Typography.Safe(DataOf(selected) ?? ""), Typography.Body(), Rectangle.Inflate(PageArea, -P(30), -P(30)), soft, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+                Tr.DrawText(g, Typography.Safe(DataOf(selected) ?? ""), Typography.Body(), Rectangle.Inflate(PageArea, -P(30), -P(30)), soft, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
                 return;
             }
             if (editor == null) { Say(g, "Select a note, or press Ctrl+N.", Typography.Body(), soft, PageArea, TextFormatFlags.HorizontalCenter); return; }
@@ -533,7 +533,7 @@ namespace MacDock
             if (string.IsNullOrEmpty(s)) return;
             s = Typography.Safe(s);
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit; // GDI takes its smoothing from this
-            TextRenderer.DrawText(g, s, Typography.FontFor(f, s), r, c, extra | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.PreserveGraphicsClipping);
+            Tr.DrawText(g, s, Typography.FontFor(f, s), r, c, extra | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.PreserveGraphicsClipping);
         }
 
         void Toolbar(Graphics g, Color soft, Color line)

@@ -296,7 +296,7 @@ namespace MacDock
 
         static string Condition(int c)
         {
-            return c == 0 ? "Clear" : c == 1 ? "Mostly Clear" : c == 2 ? "Partly Cloudy" : c == 3 ? "Mostly Cloudy" : c <= 48 ? "Fog" : c <= 57 ? "Drizzle"
+            return c == 0 ? "Clear sky" : c == 1 ? "Mostly Clear" : c == 2 ? "Partly Cloudy" : c == 3 ? "Mostly Cloudy" : c <= 48 ? "Fog" : c <= 57 ? "Drizzle"
                  : c <= 67 ? "Rain" : c <= 77 ? "Snow" : c <= 82 ? "Showers" : c <= 86 ? "Snow Showers" : "Thunderstorms";
         }
     }

@@ -253,12 +253,28 @@ namespace MacDock
         {
             if (f == null || string.IsNullOrEmpty(s)) return f;
             s = EmojiFont.Without(s); // emoji drawn as pictures don't need a font that has them
+            if (Tr.HasCjk(s)) return Cjk(f, s);
             if (Covers(f.FontFamily.Name, s)) return f;
             if (!Covers("Segoe UI", s)) return f;
             lock (segoeTwin)
             {
                 Font t;
                 if (!segoeTwin.TryGetValue(f, out t)) segoeTwin[f] = t = new Font(SystemFamily("Segoe UI"), f.Size, f.Style, f.Unit);
+                return t;
+            }
+        }
+
+        static readonly Dictionary<Font, Font> cjkTwin = new Dictionary<Font, Font>();
+        // Chinese glyphs are absent from Inter and Segoe UI; keep the size and style, switch face.
+        public static Font Cjk(Font f, string s)
+        {
+            if (f == null || !Tr.HasCjk(s)) return f;
+            lock (cjkTwin)
+            {
+                Font t;
+                if (cjkTwin.TryGetValue(f, out t)) return t;
+                string fam = Installed("Microsoft YaHei UI") ? "Microsoft YaHei UI" : Installed("Microsoft YaHei") ? "Microsoft YaHei" : "SimSun";
+                cjkTwin[f] = t = new Font(SystemFamily(fam), f.Size, f.Style, f.Unit);
                 return t;
             }
         }
@@ -355,12 +371,12 @@ namespace MacDock
         // All GDI+ text goes through these. With the default hint it comes out jagged on the dock's buffers and see-through
         // windows; grayscale anti-aliasing works on any surface. A hint the caller chose is kept.
         static void Smooth(Graphics g, Font f) { if (g.TextRenderingHint == TextRenderingHint.SystemDefault) g.TextRenderingHint = f != null && f.SizeInPoints >= 14f ? TextRenderingHint.AntiAlias : TextRenderingHint.AntiAliasGridFit; } // large text: unhinted, so curves have no stair steps
-        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, float x, float y) { Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, new PointF(x, y), null)) g.DrawString(s, f, b, x, y); }
-        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, PointF p) { Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, p, null)) g.DrawString(s, f, b, p); }
-        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, RectangleF r) { Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, r, null)) g.DrawString(s, f, b, r); }
-        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, float x, float y, StringFormat sf) { Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, new PointF(x, y), sf)) g.DrawString(s, f, b, x, y, sf); }
-        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, PointF p, StringFormat sf) { Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, p, sf)) g.DrawString(s, f, b, p, sf); }
-        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, RectangleF r, StringFormat sf) { Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, r, sf)) g.DrawString(s, f, b, r, sf); }
+        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, float x, float y) { s = Tr.S(s); f = Cjk(f, s); Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, new PointF(x, y), null)) g.DrawString(s, f, b, x, y); }
+        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, PointF p) { s = Tr.S(s); f = Cjk(f, s); Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, p, null)) g.DrawString(s, f, b, p); }
+        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, RectangleF r) { s = Tr.S(s); f = Cjk(f, s); Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, r, null)) g.DrawString(s, f, b, r); }
+        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, float x, float y, StringFormat sf) { s = Tr.S(s); f = Cjk(f, s); Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, new PointF(x, y), sf)) g.DrawString(s, f, b, x, y, sf); }
+        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, PointF p, StringFormat sf) { s = Tr.S(s); f = Cjk(f, s); Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, p, sf)) g.DrawString(s, f, b, p, sf); }
+        public static void DrawStringAA(this Graphics g, string s, Font f, Brush b, RectangleF r, StringFormat sf) { s = Tr.S(s); f = Cjk(f, s); Smooth(g, f); if (!EmojiFont.Draw(g, s, f, b, r, sf)) g.DrawString(s, f, b, r, sf); }
 
         // Tight format: no extra padding, trimmed with an ellipsis, vertically centered.
         public static StringFormat Format(StringAlignment horizontal = StringAlignment.Near)

@@ -673,7 +673,7 @@ namespace MacDock
 
         void Say(Graphics g, string s, Rectangle r, Font f, Color c)
         {
-            TextRenderer.DrawText(g, Typography.Safe(s), f, r, c, TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+            Tr.DrawText(g, Typography.Safe(s), f, r, c, TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
         protected override void OnPaint(PaintEventArgs e)

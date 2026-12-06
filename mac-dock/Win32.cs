@@ -195,6 +195,7 @@ namespace MacDock
         [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr h);
         [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] static extern int GetWindowLong(IntPtr h, int index);
         [DllImport("shell32.dll")] static extern int SHQueryUserNotificationState(out int state);
+        [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h, int attr, out int value, int size);
 
         // A Direct3D exclusive-fullscreen app (a game): nothing of ours may be drawn over it.
         public static bool Exclusive()
@@ -209,7 +210,7 @@ namespace MacDock
 
         static bool Quns()
         {
-            try { int st; return SHQueryUserNotificationState(out st) == 0 && (st == 2 || st == 3 || st == 4); } // busy, D3D fullscreen, presentation
+            try { int st; return SHQueryUserNotificationState(out st) == 0 && (st == 3 || st == 4); } // D3D fullscreen, presentation (2 "busy" is not specific enough here)
             catch { return false; }
         }
 
@@ -233,7 +234,12 @@ namespace MacDock
                 var cls = new StringBuilder(64);
                 NativeMethods.GetClassName(fg, cls, cls.Capacity);
                 string c = cls.ToString();
-                if (c == "Progman" || c == "WorkerW" || c == "Shell_TrayWnd" || c == "Shell_SecondaryTrayWnd") AppInFront = false;
+                // A DWM-cloaked window is not on screen (the text-input host spans the whole monitor this way); taking it
+                // for a fullscreen app hid the dock and switched the genie off for good.
+                int cloaked;
+                bool cloakedHost = DwmGetWindowAttribute(fg, 14, out cloaked, 4) == 0 && cloaked != 0;
+                if (cloakedHost) AppInFront = false;
+                else if (c == "Progman" || c == "WorkerW" || c == "Shell_TrayWnd" || c == "Shell_SecondaryTrayWnd") AppInFront = false;
                 else if (!NativeMethods.IsWindowVisible(fg) || NativeMethods.IsIconic(fg)) AppInFront = false;
                 else
                 {

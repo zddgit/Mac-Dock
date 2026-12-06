@@ -99,7 +99,7 @@ namespace MacDock
 
         void Say(Graphics g, string text, Font f, Color c, Rectangle r)
         {
-            TextRenderer.DrawText(g, Typography.Safe(text), f, r, c, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
+            Tr.DrawText(g, Typography.Safe(text), f, r, c, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -111,7 +111,7 @@ namespace MacDock
             Color soft = Theme.Light ? Color.FromArgb(120, 120, 126) : Color.FromArgb(150, 150, 156);
             Color wash = Color.FromArgb(Theme.Light ? 20 : 32, Theme.Light ? Color.Black : Color.White);
             g.Clear(back);
-            TextRenderer.DrawText(g, month.ToString("MMMM yyyy"), Typography.Heading(), new Point(P(14), P(11)), ink);
+            Tr.DrawText(g, month.ToString("MMMM yyyy"), Typography.Heading(), new Point(P(14), P(11)), ink);
             foreach (var arrow in new[] { Prev, Next })
             {
                 if (arrow.Contains(mouse)) using (var b = new SolidBrush(wash)) g.FillEllipse(b, arrow);

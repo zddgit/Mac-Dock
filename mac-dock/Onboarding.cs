@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -217,11 +217,11 @@ namespace MacDock
                 y = top + extra / 2;
                 if (logo != null) { g.InterpolationMode = InterpolationMode.HighQualityBicubic; int ls = I(96 * u); g.DrawImage(logo, (W - ls) / 2, y, ls, ls); y += ls + I(16 * u); }
                 int hh = TH(p[0], title, W - I(48 * u), CC);
-                TextRenderer.DrawText(g, p[0], title, new Rectangle(I(24 * u), y, W - I(48 * u), hh), SetUi.Text, CC); y += hh + I(14 * u);
+                Tr.DrawText(g, p[0], title, new Rectangle(I(24 * u), y, W - I(48 * u), hh), SetUi.Text, CC); y += hh + I(14 * u);
                 hh = TH(p[1], body, W - I(120 * u), CC);
-                TextRenderer.DrawText(g, p[1], body, new Rectangle(I(60 * u), y, W - I(120 * u), hh), SetUi.Text, CC); y += hh + I(8 * u);
+                Tr.DrawText(g, p[1], body, new Rectangle(I(60 * u), y, W - I(120 * u), hh), SetUi.Text, CC); y += hh + I(8 * u);
                 hh = TH(p[2], body, W - I(120 * u), CC);
-                TextRenderer.DrawText(g, p[2], body, new Rectangle(I(60 * u), y, W - I(120 * u), hh), SetUi.Dim, CC);
+                Tr.DrawText(g, p[2], body, new Rectangle(I(60 * u), y, W - I(120 * u), hh), SetUi.Dim, CC);
             }
             else
             {
@@ -230,7 +230,7 @@ namespace MacDock
                 int used = nat + grow * n;
                 y = top + Math.Max(0, (avail - used) / 2);
                 int hh = TH(p[0], title, W - I(48 * u), CC);
-                TextRenderer.DrawText(g, p[0], title, new Rectangle(I(24 * u), y, W - I(48 * u), hh), SetUi.Text, CC); y += hh + I(16 * u);
+                Tr.DrawText(g, p[0], title, new Rectangle(I(24 * u), y, W - I(48 * u), hh), SetUi.Text, CC); y += hh + I(16 * u);
                 int pad = I(32 * u);
                 for (int i = 1; i < p.Length; i++)
                 {
@@ -247,8 +247,8 @@ namespace MacDock
                     int ty = card.Y + (cardHt - (h1 + I(4 * u) + h2)) / 2;
                     int dot = I(10 * u);
                     using (var b = new SolidBrush(SetUi.Accent)) g.FillEllipse(b, card.X + I(14 * u), ty + (h1 - dot) / 2, dot, dot);
-                    TextRenderer.DrawText(g, kv[0], head, new Rectangle(tx, ty, tw, h1), SetUi.Text, LF);
-                    TextRenderer.DrawText(g, kv[1], small, new Rectangle(tx, ty + h1 + I(4 * u), tw, h2), SetUi.Dim, LF);
+                    Tr.DrawText(g, kv[0], head, new Rectangle(tx, ty, tw, h1), SetUi.Text, LF);
+                    Tr.DrawText(g, kv[1], small, new Rectangle(tx, ty + h1 + I(4 * u), tw, h2), SetUi.Dim, LF);
                     y += cardHt + I(8 * u);
                 }
             }
@@ -262,23 +262,23 @@ namespace MacDock
             int cy = dotY - I(70 * s);
             if (page == pages.Length - 1)
             {
-                TextRenderer.DrawText(g, Credits.Line, sf, new Rectangle(m, cy, W - 2 * m, lh), SetUi.Dim, CC);
+                Tr.DrawText(g, Credits.Line, sf, new Rectangle(m, cy, W - 2 * m, lh), SetUi.Dim, CC);
                 string[][] L = Credits.Links;
                 int tot = 0; int[] ws = new int[L.Length]; int sp = I(22 * s);
                 for (int i = 0; i < L.Length; i++) { ws[i] = TextRenderer.MeasureText(L[i][0], sf).Width; tot += ws[i] + (i > 0 ? sp : 0); }
                 int x = (W - tot) / 2;
-                TextRenderer.DrawText(g, "Follow us", sf, new Rectangle(m, cy + I(24 * s), W - 2 * m, lh), SetUi.Dim, CC);
+                Tr.DrawText(g, "Follow us", sf, new Rectangle(m, cy + I(24 * s), W - 2 * m, lh), SetUi.Dim, CC);
                 for (int i = 0; i < L.Length; i++)
                 {
                     Rectangle r = new Rectangle(x, cy + I(48 * s), ws[i], lh);
                     string url = L[i][1];
                     hits.Add(Tuple.Create(r, (Action)(() => SetUi.OpenTarget(url))));
-                    TextRenderer.DrawText(g, L[i][0], sf, r, SetUi.Accent, TextFormatFlags.Left | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
+                    Tr.DrawText(g, L[i][0], sf, r, SetUi.Accent, TextFormatFlags.Left | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
                     if (r == hot) using (var pen = new Pen(SetUi.Accent)) g.DrawLine(pen, r.X, r.Bottom, r.Right, r.Bottom);
                     x += ws[i] + sp;
                 }
             }
-            else TextRenderer.DrawText(g, Credits.Line, sf, new Rectangle(m, cy + I(24 * s), W - 2 * m, lh), SetUi.Dim, CC);
+            else Tr.DrawText(g, Credits.Line, sf, new Rectangle(m, cy + I(24 * s), W - 2 * m, lh), SetUi.Dim, CC);
 
             int dx = (W - (pages.Length * dstep - (dstep - dsz))) / 2;
             for (int i = 0; i < pages.Length; i++)
@@ -294,7 +294,7 @@ namespace MacDock
             else if (!last)
             {
                 Rectangle skip = new Rectangle(m, btnY, I(60 * s), btnH);
-                TextRenderer.DrawText(g, "Skip", sf, skip, SetUi.Dim, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                Tr.DrawText(g, "Skip", sf, skip, SetUi.Dim, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
                 hits.Add(Tuple.Create(skip, (Action)Close));
             }
         }
@@ -308,7 +308,7 @@ namespace MacDock
                 using (var b = new SolidBrush(fill)) g.FillPath(b, gp);
                 if (!primary) using (var pen = new Pen(SetUi.PillLine)) g.DrawPath(pen, gp);
             }
-            TextRenderer.DrawText(g, text, f, r, primary ? Color.White : SetUi.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            Tr.DrawText(g, text, f, r, primary ? Color.White : SetUi.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
     }
 }

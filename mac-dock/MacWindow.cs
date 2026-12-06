@@ -87,7 +87,7 @@ namespace MacDock
             if (string.IsNullOrEmpty(s)) return;
             s = Typography.Safe(s);
             g.TextRenderingHint = f.SizeInPoints >= 14f ? System.Drawing.Text.TextRenderingHint.AntiAlias : System.Drawing.Text.TextRenderingHint.AntiAliasGridFit; // GDI takes its smoothing from this: grayscale, no colour fringes on see-through windows
-            TextRenderer.DrawText(g, s, Typography.FontFor(f, s), r, c, extra | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.PreserveGraphicsClipping);
+            Tr.DrawText(g, s, Typography.FontFor(f, s), r, c, extra | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.PreserveGraphicsClipping);
         }
 
         [StructLayout(LayoutKind.Sequential)] struct GRect { public int Left, Top, Right, Bottom; }

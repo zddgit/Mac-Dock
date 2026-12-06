@@ -1487,7 +1487,7 @@ namespace MacDock
                         using (Graphics bg = Graphics.FromImage(bmp))
                         {
                             bg.Clear(Color.Black);
-                            TextRenderer.DrawText(bg, glyph, font, new Rectangle(0, 0, 40, 40), Color.White, Color.Black, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                            Tr.DrawText(bg, glyph, font, new Rectangle(0, 0, 40, 40), Color.White, Color.Black, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
                         }
                         int minX = 40, minY = 40, maxX = -1, maxY = -1;
                         for (int y = 0; y < 40; y++)
@@ -1911,7 +1911,7 @@ namespace MacDock
         public SettingsForm()
         {
             Program.Mark = "SET apply-theme"; SetUi.Apply(SetUi.WantDark()); Program.Mark = "SET form-props";
-            Text = "MacDock Settings";
+            Text = Tr.S("MacDock Settings");
             FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = true; MinimizeBox = true;
             try { Icon = DockForm.LogoIcon(); ShowIcon = true; } catch { }
@@ -1970,11 +1970,11 @@ namespace MacDock
             search.BackColor = SetUi.SearchFill;
             search.ForeColor = SetUi.Dim;
             Program.Mark = "SET search-font"; search.Font = Typography.Body(); Program.Mark = "SET search-done";
-            search.Text = "Search";
+            search.Text = Tr.S("Search");
             search.SetBounds(36, 0, searchHost.Width - 66, search.Height);
             search.Top = (searchHost.Height - search.Height) / 2 + 1;
             search.GotFocus += (s, e) => { if (searchPlaceholder) { search.Text = ""; search.ForeColor = SetUi.Text; searchPlaceholder = false; } };
-            search.LostFocus += (s, e) => { if (search.Text.Length == 0) FlushSearch(); if (search.Text.Length == 0) { searchPlaceholder = true; search.Text = "Search"; search.ForeColor = SetUi.Dim; } };
+            search.LostFocus += (s, e) => { if (search.Text.Length == 0) FlushSearch(); if (search.Text.Length == 0) { searchPlaceholder = true; search.Text = Tr.S("Search"); search.ForeColor = SetUi.Dim; } };
             // Results rebuild once typing pauses for a moment (a timer message waits behind queued keystrokes), not per key.
             searchTimer.Tick += (s, e) => FlushSearch();
             search.TextChanged += (s, e) => { if (!searchPlaceholder && !resettingSearch) { searchHost.Invalidate(); searchTimer.Stop(); searchTimer.Start(); } };

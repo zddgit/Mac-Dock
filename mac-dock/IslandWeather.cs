@@ -105,7 +105,7 @@ namespace MacDock
 
         static string Condition(int c)
         {
-            if (c == 0) return "Clear";
+            if (c == 0) return "Clear sky";
             if (c <= 2) return "Partly Cloudy";
             if (c == 3) return "Cloudy";
             if (c <= 48) return "Fog";

@@ -275,7 +275,7 @@ namespace MacDock
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         void Cursor() { session.IsCursorCaptureEnabled = o.Cursor; }
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-        void Borderless() { session.IsBorderRequired = false; } // no yellow frame (Windows 11)
+        void Borderless() { var p = typeof(GraphicsCaptureSession).GetProperty("IsBorderRequired"); if (p != null) p.SetValue(session, false); } // no yellow frame (Windows 11; reflection keeps this compiling on Win10)
 
         IntPtr NewTexture()
         {

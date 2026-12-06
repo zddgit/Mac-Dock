@@ -22,7 +22,7 @@ namespace MacDock
             // TextRenderer takes its anti-aliasing from this hint.
             var old = g.TextRenderingHint;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
-            TextRenderer.DrawText(g, text, font, r, c, Fix(f) | TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform);
+            Tr.DrawText(g, text, font, r, c, Fix(f) | TextFormatFlags.PreserveGraphicsClipping | TextFormatFlags.PreserveGraphicsTranslateTransform);
             g.TextRenderingHint = old;
         }
         public static void DrawText(Graphics g, string text, Font font, Rectangle r, Color c, Color back, TextFormatFlags f) { DrawText(g, text, font, r, c, f); }

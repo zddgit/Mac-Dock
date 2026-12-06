@@ -335,7 +335,7 @@ namespace MacDock
                     Thread.Sleep(delayMs);
                     using (var b = new Bitmap(200, 40))
                     using (var g = Graphics.FromImage(b))
-                        foreach (Font f in fonts) { TextRenderer.DrawText(g, "Activity Monitor 0123456789 % — … ·", f, Point.Empty, Color.Black); f.Dispose(); }
+                        foreach (Font f in fonts) { Tr.DrawText(g, "Activity Monitor 0123456789 % — … ·", f, Point.Empty, Color.Black); f.Dispose(); }
                 }
                 catch (Exception ex) { Program.Log(ex); }
             }) { IsBackground = true, Priority = ThreadPriority.BelowNormal };
@@ -1230,7 +1230,7 @@ namespace MacDock
         void Draw(Graphics g, string s, Font f, Color c, RectangleF r, StringFormat sf)
         {
             Color solid = Over(BackColor, c);
-            TextRenderer.DrawText(g, s, f, Rectangle.Round(r), solid, TextFlags(s, sf));
+            Tr.DrawText(g, s, f, Rectangle.Round(r), solid, TextFlags(s, sf));
         }
 
         static TextFormatFlags TextFlags(string s, StringFormat sf)

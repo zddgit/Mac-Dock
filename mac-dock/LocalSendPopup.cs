@@ -177,10 +177,10 @@ namespace MacDock
 
             // header
             using (Font tf = Typography.Copy(13.5f, Weight.Semibold))
-                TextRenderer.DrawText(g, "Send with LocalSend", tf, new Rectangle(0, V(18), Width, V(28)), Txt, Panel, flagsC);
+                Tr.DrawText(g, "Send with LocalSend", tf, new Rectangle(0, V(18), Width, V(28)), Txt, Panel, flagsC);
             string what = files.Length == 1 ? Path.GetFileName(files[0].TrimEnd('\\')) : files.Length + (files.Any(Directory.Exists) ? " items" : " files");
             using (Font sf = Typography.Copy(10f))
-                TextRenderer.DrawText(g, what, sf, new Rectangle(V(24), V(48), Width - V(48), V(20)), Sub, Panel, flagsC);
+                Tr.DrawText(g, what, sf, new Rectangle(V(24), V(48), Width - V(48), V(20)), Sub, Panel, flagsC);
             bool anim3 = !sending && scanning;
             string st = sending ? message : (peers.Count == 0 ? "Searching for nearby devices" : (scanning ? "Scanning" : "Choose a device"));
             using (Font sf = Typography.Copy(10f))
@@ -194,7 +194,7 @@ namespace MacDock
                 if (i >= shown)
                 {
                     if (i == 0 && peers.Count == 0)
-                        using (Font sf = Typography.Copy(10f)) TextRenderer.DrawText(g, "Open LocalSend on the other device", sf, r, Sub, Panel, flagsC);
+                        using (Font sf = Typography.Copy(10f)) Tr.DrawText(g, "Open LocalSend on the other device", sf, r, Sub, Panel, flagsC);
                     continue;
                 }
                 LsPeer pr = peers[i];
@@ -206,11 +206,11 @@ namespace MacDock
                 Rectangle av = new Rectangle(r.Left + V(10), r.Top + (r.Height - d) / 2, d, d);
                 using (var br = new LinearGradientBrush(av, Color.FromArgb(120, 170, 255), Color.FromArgb(40, 100, 230), 90f)) g.FillEllipse(br, av);
                 string letter = string.IsNullOrEmpty(pr.Alias) ? "?" : pr.Alias.Substring(0, 1).ToUpperInvariant();
-                using (Font lf = Typography.Copy(11f, Weight.Semibold)) TextRenderer.DrawText(g, letter, lf, av, Color.White, Color.Transparent, flagsC);
+                using (Font lf = Typography.Copy(11f, Weight.Semibold)) Tr.DrawText(g, letter, lf, av, Color.White, Color.Transparent, flagsC);
                 int tx = av.Right + V(12);
-                using (Font nf = Typography.Copy(10.5f, Weight.Semibold)) TextRenderer.DrawText(g, pr.Alias, nf, new Rectangle(tx, r.Top + V(7), r.Right - tx - V(10), V(20)), nameC, rowBack, flagsL);
+                using (Font nf = Typography.Copy(10.5f, Weight.Semibold)) Tr.DrawText(g, pr.Alias, nf, new Rectangle(tx, r.Top + V(7), r.Right - tx - V(10), V(20)), nameC, rowBack, flagsL);
                 string sub = pr.Ip + (string.IsNullOrEmpty(pr.Model) ? "" : "  \u00B7  " + pr.Model);
-                using (Font sf = Typography.Copy(9.25f)) TextRenderer.DrawText(g, sub, sf, new Rectangle(tx, r.Top + V(26), r.Right - tx - V(10), V(18)), subC, rowBack, flagsL);
+                using (Font sf = Typography.Copy(9.25f)) Tr.DrawText(g, sub, sf, new Rectangle(tx, r.Top + V(26), r.Right - tx - V(10), V(18)), subC, rowBack, flagsL);
             }
 
             // footer buttons
@@ -229,7 +229,7 @@ namespace MacDock
                 c = Color.FromArgb(back.R + (int)((fore.R - back.R) * (0.45 + 0.55 * k)), back.G + (int)((fore.G - back.G) * (0.45 + 0.55 * k)), back.B + (int)((fore.B - back.B) * (0.45 + 0.55 * k)));
                 text += "...";
             }
-            TextRenderer.DrawText(g, text, f, r, c, back, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            Tr.DrawText(g, text, f, r, c, back, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
 
         void DrawPill(Graphics g, Rectangle r, string text, bool hot, bool primaryStyle)
