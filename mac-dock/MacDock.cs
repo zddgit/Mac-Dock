@@ -1179,7 +1179,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             readonly DockAccessible parent; readonly DockForm dock; readonly int index;
             public ItemAccessible(DockAccessible p, DockForm d, int i) { parent = p; dock = d; index = i; }
             Item It { get { return index < dock.items.Count ? dock.items[index] : null; } }
-            public override string Name { get { Item it = It; return it == null ? "" : ItemNames.Display(it.Target, it.Label) + (it.Handles.Count > 0 ? ", running" : ""); } set { } }
+            public override string Name { get { Item it = It; return it == null ? "" : NameOf(it) + (it.Handles.Count > 0 ? ", running" : ""); } set { } }
             public override AccessibleRole Role { get { return AccessibleRole.PushButton; } }
             public override AccessibleObject Parent { get { return parent; } }
             public override string DefaultAction { get { return "Open"; } }
@@ -1356,7 +1356,8 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             if (hoverIndex >= 0 && hoverIndex < items.Count)
             {
                 Item it = items[hoverIndex];
-                string shown = ItemNames.Display(it.Target, it.Label);
+                string shown = NameOf(it);
+                if (string.IsNullOrEmpty(shown)) return; // nothing to say: no empty pill
                 SizeF size = g.MeasureString(Typography.Safe(shown), Typography.FontFor(labelFont, Typography.Safe(shown)), 400, StringFormat.GenericTypographic);
                 float cx = it.Rect.Left + it.Rect.Width / 2f;
                 float w = size.Width + Px(20), h = Px(24);
@@ -1369,8 +1370,8 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
                     // Small arrow pointing at the icon, like the macOS dock tooltip.
                     g.FillPolygon(b, new[] { new PointF(cx - Px(6), y + h - 0.5f), new PointF(cx + Px(6), y + h - 0.5f), new PointF(cx, y + h + Px(6)) });
                 }
-                using (var tb = new SolidBrush(Color.White))
-                    g.DrawStringAA(Typography.Safe(shown), Typography.FontFor(labelFont, Typography.Safe(shown)), tb, new RectangleF(x, y, w, h), Typography.Format(StringAlignment.Center));
+                // GDI text: its font linking draws the translated (CJK) names; DrawStringAA with the typographic format left them blank.
+                Tr.DrawText(g, shown, labelFont, Rectangle.Round(new RectangleF(x, y, w, h)), Color.White, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
             }
         }
 
@@ -1391,6 +1392,31 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             float cx = r.Left + r.Width / 2, cy = r.Top + r.Height / 2 + bob, w = r.Width * 0.14f;
             using (var pen = new Pen(Color.FromArgb(245 * a / 255, 255, 255, 255), Math.Max(2f, r.Width * 0.055f)) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
                 g.DrawLines(pen, new[] { new PointF(cx - w, cy - w * 0.5f), new PointF(cx, cy + w * 0.5f), new PointF(cx + w, cy - w * 0.5f) });
+        }
+
+        // The tooltip name: the custom label or itemnames entry, else a readable name taken from the target.
+        static string NameOf(Item it)
+        {
+            string shown = ItemNames.Display(it.Target, it.Label);
+            if (!string.IsNullOrEmpty(shown)) return shown;
+            string t = it.Target ?? "";
+            string builtin = MacWindow.NameOf(t);
+            if (!string.IsNullOrEmpty(builtin)) return builtin;
+            try
+            {
+                if (t == "[start]") return "Start";
+                if (t.StartsWith("shell:") || t.StartsWith("::{")) return "This PC";
+                if (t.StartsWith("ms-settings", StringComparison.OrdinalIgnoreCase)) return "Settings";
+                if (System.IO.Directory.Exists(t)) return System.IO.Path.GetFileName(t.TrimEnd('\\', '/'));
+                if (System.IO.File.Exists(t))
+                {
+                    var vi = System.Diagnostics.FileVersionInfo.GetVersionInfo(t);
+                    if (!string.IsNullOrEmpty(vi.FileDescription)) return vi.FileDescription;
+                    if (!string.IsNullOrEmpty(vi.ProductName)) return vi.ProductName;
+                }
+                return System.IO.Path.GetFileNameWithoutExtension(t);
+            }
+            catch { return ""; }
         }
 
         void DrawIcon(Graphics g, Item it, RectangleF r)
