@@ -1283,7 +1283,7 @@ namespace MacDock
         // ---------- clicks ----------
 
         // The bar date: Chinese reads month before day (12月6日), English keeps day-first (6 Dec).
-        static bool ZhDate { get { return System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh"; } }
+        static bool ZhDate { get { return Tr.IsChinese; } }
         internal static string ClockText() { return DateTime.Now.ToString(ZhDate ? "ddd M\u6708d\u65e5  h:mm tt" : "ddd d MMM  h:mm tt"); }
         static string ClockDateText() { return DateTime.Now.ToString(ZhDate ? "ddd M\u6708d\u65e5  " : "ddd d MMM  "); }
 

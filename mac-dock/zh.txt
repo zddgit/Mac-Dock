@@ -2560,3 +2560,6 @@ Lock Screen in MacDock animates first; Win + L locks at once.	MacDock 中的锁�
 Clear sky	晴
 File	文件
 View	显示
+Language	语言
+English	英语
+Auto follows the Windows display language.	自动跟随 Windows 显示语言。

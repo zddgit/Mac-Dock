@@ -3343,12 +3343,26 @@ namespace MacDock
             FocusPendingHit();
         }
 
+        static int LangIndex() { string v = (SetCfg.Get("lang") ?? "auto").Trim().ToLowerInvariant(); return v == "en" ? 1 : v == "zh" ? 2 : 0; }
+        bool SetLang(int i)
+        {
+            SetCfg.Set("lang", i == 0 ? null : i == 1 ? "en" : "zh", false);
+            Tr.Reload();
+            var b = Application.OpenForms.OfType<TopBar>().FirstOrDefault();
+            if (b != null) b.Redraw();
+            return true;
+        }
+
         void FillPage(string key)
         {
             SetCard c;
             switch (key)
             {
                 case "general":
+                    Head("Language");
+                    c = NewCard();
+                    PickerRow(c, "Language", new[] { "Auto", "English", "\u7B80\u4F53\u4E2D\u6587" }, LangIndex(), SetLang, "Could not save the language.");
+                    Note("Auto follows the Windows display language.");
                     Head("Startup");
                     c = NewCard();
                     Toggle(c, "Open MacDock at login", SetUi.GetAutostart(), SetUi.SetAutostart);

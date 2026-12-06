@@ -21,6 +21,7 @@ namespace MacDock
     static class Tr
     {
         public static bool Enabled = true; // Settings > General can flip this later
+        static string lang; // resolved UI language: "zh" or "en" (null: not asked yet)
         static int state; // 0 = not loaded, 1 = loaded
         static readonly Dictionary<string, string> zh = new Dictionary<string, string>(StringComparer.Ordinal);
         static readonly List<KeyValuePair<Regex, string>> rules = new List<KeyValuePair<Regex, string>>();
@@ -73,10 +74,21 @@ namespace MacDock
             rules.Add(new KeyValuePair<Regex, string>(new Regex(pattern, RegexOptions.CultureInvariant), replacement));
         }
 
+        // The UI language: @lang in dock.txt (auto | en | zh); auto follows the Windows display language.
+        static string Resolve()
+        {
+            if (lang != null) return lang;
+            string v = (SetCfg.Get("lang") ?? "auto").Trim().ToLowerInvariant();
+            if (v != "zh" && v != "en") v = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? "zh" : "en";
+            return lang = v;
+        }
+        public static bool IsChinese { get { return Resolve() == "zh"; } }
+        public static void Reload() { lang = null; }
+
         // The translated label for s; original when there is no entry.
         public static string S(string s)
         {
-            if (!Enabled || string.IsNullOrEmpty(s) || s.Length < 2) return s;
+            if (!Enabled || string.IsNullOrEmpty(s) || s.Length < 2 || !IsChinese) return s;
             Load();
             string r;
             if (zh.TryGetValue(s, out r)) return r;

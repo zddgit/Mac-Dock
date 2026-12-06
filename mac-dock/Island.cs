@@ -858,7 +858,7 @@ namespace MacDock
         void DrawHeader(Graphics g, RectangleF pill, Brush white, Brush gray, StringFormat left, int alpha)
         {
             g.DrawStringAA(DateTime.Now.ToString("h:mm"), bigFont, white, new RectangleF(pill.Left + 22, pill.Top + 6 * Ds, 90 * Ds, 30 * Ds), left);
-            g.DrawStringAA(DateTime.Now.ToString(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? "ddd, M\u6708d\u65e5" : "ddd, d MMM"), nameFont, gray, new RectangleF(pill.Left + 24, pill.Top + 6 * Ds + 30 * Ds, 170 * Ds, 16 * Ds), left);
+            g.DrawStringAA(DateTime.Now.ToString(Tr.IsChinese ? "ddd, M\u6708d\u65e5" : "ddd, d MMM"), nameFont, gray, new RectangleF(pill.Left + 24, pill.Top + 6 * Ds + 30 * Ds, 170 * Ds, 16 * Ds), left);
 
             if (SystemInfo.HasBattery)
                 DrawHeaderBattery(g, pill.Right - 18, pill.Top, SystemInfo.BatteryPercent, SystemInfo.OnAc || SystemInfo.Charging, SystemInfo.Saver, alpha);
