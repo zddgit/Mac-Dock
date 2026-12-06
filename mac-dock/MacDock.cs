@@ -233,7 +233,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
 
  T("pre-dock"); var dock = new DockForm(); T("dock-ctor"); try { dock.Show(); Application.DoEvents(); } catch (Exception exs) { Log(exs); } T("dock-shown");
                 bool readyLogged = false;
-                dock.VisibleChanged += (s0, e0) => { if (dock.Visible && !readyLogged) { readyLogged = true; Log("READY dock visible " + (int)(DateTime.Now - Process.GetCurrentProcess().StartTime).TotalMilliseconds + " ms after process start"); } }; // once: the smart-hide shows and hides it all day
+                dock.VisibleChanged += (s0, e0) => { if (dock.Visible && !readyLogged) { readyLogged = true; Log("READY dock visible " + (int)(DateTime.Now - Process.GetCurrentProcess().StartTime).TotalMilliseconds + " ms after process start"); } }; // once: auto-hide shows and hides it all day
                 var quitEvt = new System.Threading.EventWaitHandle(false, System.Threading.EventResetMode.AutoReset, "MacDockQuitEvent");
                 new System.Threading.Thread(() =>
                 {
@@ -916,7 +916,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
 
         // Slides down out of sight while a fullscreen app is in front (0 = shown, 1 = hidden).
         Spring hideSpring = new Spring(0);
-        // True while the dock is hidden because it slid away (smart-hide, auto-hide, a fullscreen app or the Show Dock switch):
+        // True while the dock is hidden because it slid away (auto-hide, a fullscreen app or the Show Dock switch):
         // the 2 s watchdog must not bring it back, or it would show/hide twice a second.
         internal bool Away;
         int fullscreenTick;
@@ -1009,9 +1009,9 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
         // its top edge (the top bar does the same at the top). Otherwise the reservation is dropped.
         void UpdateReservation()
         {
-            // Smart-hide floats the dock over the window like macOS: no bottom strip is reserved, so a maximised app
+            // Auto-hide floats the dock over the window like macOS: no bottom strip is reserved, so a maximised app
             // already fills the screen and nothing has to be re-laid-out when the dock slides away.
-            if (!ShowDockOn || AutoHideOn || SetCfg.GetBool("smart-hide", true) || !IsHandleCreated) { ReleaseBottom(); return; }
+            if (!ShowDockOn || AutoHideOn || !IsHandleCreated) { ReleaseBottom(); return; }
             ReserveBottom();
         }
 
@@ -1569,8 +1569,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
 
             if (++fullscreenTick % 5 == 0) Fullscreen.Update(); // ~4 times a second is plenty
             if (fullscreenTick % 5 == 0) hideForApp = HideForFrontApp();
-            bool smartHide = SetCfg.GetBool("smart-hide", true); // hide while any normal app is in front (macOS-like)
-            bool autoAway = !ShowDockOn || ((AutoHideOn || hideForApp || smartHide) && AutoHideAway());
+            bool autoAway = !ShowDockOn || ((AutoHideOn || hideForApp) && AutoHideAway()); // auto-hide polls the cursor; off, it costs nothing
             bool away = Fullscreen.Active || autoAway || (TrayQuietNow && !Visible); // the tray took the focus, not the desktop
 
             if (!Visible)
