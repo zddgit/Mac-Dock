@@ -868,7 +868,7 @@ namespace MacDock
             {
                 Font titleFont = i == AppMenu ? bold : regular;
                 string shown = Tr.S(names[i]);
-                float w = i == LogoMenu ? 18 + px : (float)Math.Round(g.MeasureString(shown, Typography.FontFor(titleFont, shown), 1000, StringFormat.GenericTypographic).Width + 18 + px);
+                float w = i == LogoMenu ? 24 + px : (float)Math.Round(g.MeasureString(shown, Typography.FontFor(titleFont, shown), 1000, StringFormat.GenericTypographic).Width + 18 + px);
                 titleRects[i] = new RectangleF(x, 3, w, BarHeight - 7);
 
                 if (i == hoverTitle || i == openMenu)
@@ -878,7 +878,7 @@ namespace MacDock
                         g.FillPath(hb, hp);
                 }
 
-                if (i == LogoMenu) DrawWindowsLogo(g, x + 2 + px / 2f, 8, 14, white);
+                if (i == LogoMenu) DrawWindowsLogo(g, x + 2 + px / 2f, 12, 20, white);
                 else g.DrawStringAA(shown, titleFont, white,
                     new RectangleF(x + 9 + px / 2f, 0, w, BaseHeight - 1), format);
                 x += w + 2;
