@@ -92,7 +92,15 @@ namespace MacDock
         {
             if (!NativeMethods.IsWindow(h)) return;
             // A frozen app must never freeze the dock: restore it asynchronously and never tie our input queue to its thread.
-            if (NativeMethods.IsIconic(h)) NativeMethods.ShowWindowAsync(h, 9);
+            if (NativeMethods.IsIconic(h))
+            {
+                NativeMethods.ShowWindowAsync(h, 9);
+                for (int i = 0; i < 10 && NativeMethods.IsIconic(h); i++) System.Threading.Thread.Sleep(15);
+                // Tauri and other shell-hosted windows (Clash Verge) ignore SW_RESTORE; the taskbar's own restore
+                // command (WM_SYSCOMMAND / SC_RESTORE) works for them.
+                if (NativeMethods.IsIconic(h)) Win32.PostMessage(h, 0x0112, (IntPtr)0xF120, IntPtr.Zero);
+                for (int i = 0; i < 10 && NativeMethods.IsIconic(h); i++) System.Threading.Thread.Sleep(15);
+            }
             if (NativeMethods.IsHungAppWindow(h)) { NativeMethods.SetForegroundWindow(h); return; }
             // A synthetic Alt tap lets a background process take the foreground.
             NativeMethods.keybd_event(VK_MENU, 0, 0, UIntPtr.Zero);
