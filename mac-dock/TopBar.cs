@@ -910,28 +910,28 @@ namespace MacDock
             blocks["profile"] = () =>
             {
             // Profile avatar.
-            right -= 18;
-            var avatar = new RectangleF(right, 6, 18, 18);
+            right -= 27;
+            var avatar = new RectangleF(right, 8.5f, 27, 27);
 
             if (!avatarHooked) { avatarHooked = true; Avatars.Changed += () => { try { BeginInvoke((MethodInvoker)Redraw); } catch { } }; }
             Avatars.Draw(g, avatar);
-            AddHit("profile", right - 5, 28, () => TogglePanel("profile"));
+            AddHit("profile", right - 7, 40, () => TogglePanel("profile"));
             right -= 14;
             };
             blocks["bell"] = () =>
             {
             // Notification bell with an unread badge.
-            right -= 18;
-            DrawBell(g, right, 8, white);
+            right -= 27;
+            DrawBell(g, right, 11, white, 1.5f);
             if (Feed.Unread > 0)
             {
                 string count = Feed.Unread > 9 ? "9+" : Feed.Unread.ToString();
-                var badge = new RectangleF(right + 8, 3, 10, 10);
+                var badge = new RectangleF(right + 12, 4, 15, 15);
                 using (var red = new SolidBrush(Color.FromArgb(255, 69, 58)))
                     g.FillEllipse(red, badge);
                 g.DrawStringAA(count, badgeFont, Brushes.White, new RectangleF(badge.X - 2, badge.Y, badge.Width + 4, badge.Height + 1), centered);
             }
-            AddHit("bell", right - 6, 27, () => { ClosePanel(); if (BellClicked != null) BellClicked(); });
+            AddHit("bell", right - 7, 40, () => { ClosePanel(); if (BellClicked != null) BellClicked(); });
             right -= 14;
             };
             blocks["screenshot"] = () =>
@@ -941,11 +941,11 @@ namespace MacDock
                 right -= 24;
                 using (var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 2.2f))
                 {
-                    g.DrawRectangle(pen, right, 13, 19, 13);
-                    g.DrawRectangle(pen, right + 6, 10, 7, 4);
-                    g.DrawEllipse(pen, right + 5, 13, 6, 6);
+                    g.DrawRectangle(pen, right, 14, 24, 16.5f);
+                    g.DrawRectangle(pen, right + 7.5f, 10.5f, 9, 4.5f);
+                    g.DrawEllipse(pen, right + 7.5f, 17, 9, 9);
                 }
-                AddHit("screenshot", right - 6, 28, () => { ClosePanel(); ScreenCapture.Screenshot(); });
+                AddHit("screenshot", right - 7, 38, () => { ClosePanel(); ScreenCapture.Screenshot(); });
                 right -= 14;
             }
             };
@@ -958,10 +958,10 @@ namespace MacDock
                 using (var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 2.2f))
                 using (var red = new SolidBrush(Color.FromArgb(255, 69, 58)))
                 {
-                    g.DrawEllipse(pen, right, 10, 22, 22);
-                    g.FillEllipse(red, right + 5.5f, 16, 11, 11);
+                    g.DrawEllipse(pen, right, 10, 24, 24);
+                    g.FillEllipse(red, right + 6, 16, 12, 12);
                 }
-                AddHit("screenrecord", right - 8, 38, () => { ClosePanel(); ScreenCapture.ToggleRecord(); });
+                AddHit("screenrecord", right - 8, 40, () => { ClosePanel(); ScreenCapture.ToggleRecord(); });
                 right -= 14;
             }
             };
@@ -1254,18 +1254,19 @@ namespace MacDock
                     g.FillRectangle(brush, x + c * (pane + 2), y + r * (pane + 2), pane, pane);
         }
 
-        static void DrawBell(Graphics g, float x, float y, Brush brush)
+        static void DrawBell(Graphics g, float x, float y, Brush brush, float k = 1f)
         {
+            float ax = x + 2 * k, ay = y, aw = 10 * k, ah = 10 * k;
             using (var path = new GraphicsPath())
             {
-                path.AddArc(x + 2, y, 10, 10, 180, 180);
-                path.AddLine(x + 12, y + 5, x + 14, y + 11);
-                path.AddLine(x + 14, y + 11, x, y + 11);
-                path.AddLine(x, y + 11, x + 2, y + 5);
+                path.AddArc(ax, ay, aw, ah, 180, 180);
+                path.AddLine(x + 12 * k, y + 5 * k, x + 14 * k, y + 11 * k);
+                path.AddLine(x + 14 * k, y + 11 * k, x, y + 11 * k);
+                path.AddLine(x, y + 11 * k, x + 2 * k, y + 5 * k);
                 path.CloseFigure();
                 g.FillPath(brush, path);
             }
-            g.FillEllipse(brush, x + 5, y + 12, 4, 3);
+            g.FillEllipse(brush, x + 5 * k, y + 12 * k, 4 * k, 3 * k);
         }
 
         static void DrawMagnifier(Graphics g, float x, float y)
