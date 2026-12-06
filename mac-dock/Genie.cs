@@ -197,7 +197,10 @@ namespace MacDock
             if (!seen.Contains(p.X, p.Y) || p.Y >= seen.Top + 80) return false;
             int dpi = GetDpiForWindow(hwnd);
             double s = (dpi > 0 ? dpi : 96) / 96.0;
-            return p.Y < seen.Top + 44 * s && p.X >= seen.Right - 150 * s && p.X < seen.Right - 96 * s;
+            // The whole right-hand end of the title strip arms the stand-in, not only the 46 x 32 minimise button:
+            // the pointer has more time to hover before the click, so far more third-party minimises animate.
+            double zone = Math.Max(260 * s, seen.Width * 0.35);
+            return p.Y < seen.Top + 44 * s && p.X >= seen.Right - zone && p.X < seen.Right + 2;
         }
 
         // Windows hides a minimizing window before it tells anyone, so a click on the minimize button would leave a blank
@@ -250,6 +253,7 @@ namespace MacDock
             var o = overlay;
             if (o == null || o.Busy || o.Drawing || CloseKeys() || !SetCfg.GetBool("genie", true) || Fullscreen.Active || !IsAnimatable(hwnd)) return;
             Note(hwnd);
+            Calm(hwnd);
             o.Hover(hwnd);
         }
 
@@ -263,7 +267,7 @@ namespace MacDock
             {
                 if (!OnMinimizeButton(seen.Key, seen.Value, p)) continue;
                 if (GetAncestor(WindowFromPoint(p), 2) != seen.Key) continue; // another window covers it there
-                if (SetCfg.GetBool("genie", true) && !Fullscreen.Active && IsAnimatable(seen.Key)) o.Hover(seen.Key);
+                if (SetCfg.GetBool("genie", true) && !Fullscreen.Active && IsAnimatable(seen.Key)) { Calm(seen.Key); o.Hover(seen.Key); }
                 return;
             }
             if (!winHeld && !menuOpen && letGo == 0) o.Unhover();
@@ -274,7 +278,6 @@ namespace MacDock
         {
             var o = overlay;
             if (o == null) return;
-            Calm(hwnd);
             if (!IsAnimatable(hwnd)) return;
             Note(hwnd);
             o.Arm(hwnd);
@@ -307,6 +310,19 @@ namespace MacDock
             calmed.RemoveAll(w => !IsWindow(w));
             foreach (IntPtr w in new List<IntPtr>(seenAt.Keys)) if (!IsWindow(w)) seenAt.Remove(w);
             EnumWindows((w, p) => { Calm(w); if (calmed.Contains(w)) Note(w); return true; }, IntPtr.Zero);
+        }
+
+        // Puts a single window's own animation back once the effect has finished with it, so a later minimise that the
+        // stand-in did not see falls back to the Windows animation instead of vanishing.
+        internal static void CalmReset(IntPtr hwnd)
+        {
+            try
+            {
+                if (hwnd == IntPtr.Zero || !calmed.Remove(hwnd)) return;
+                int off = 0;
+                DwmSetWindowAttribute(hwnd, 3, ref off, 4);
+            }
+            catch { }
         }
 
         static void Uncalm()
@@ -388,7 +404,9 @@ namespace MacDock
                     // Win or the system menu held; the dock's own minimizes above). Any other minimize comes without warning:
                     // Windows has hidden the window before telling anyone, and showing it again to animate it would blink.
                     Rectangle seen;
-                    if (on && !Fullscreen.Active && overlay.Showing(hwnd) && overlay.Armed(hwnd, out seen))
+                    // Armed alone is enough: every foreground window is armed, and Reveal() puts the live thumbnail up at
+                    // the moment Windows hides the real one, so the effect no longer depends on the hover race.
+                    if (on && !Fullscreen.Active && overlay.Armed(hwnd, out seen))
                     {
                         overlay.Reveal();
                         if (Minimizing(hwnd, seen, unchecked(heard - (int)time))) return;
@@ -396,13 +414,14 @@ namespace MacDock
                     else if (on)
                     {
                         Program.Log("GENIE no warning, minimized without the effect");
+                        CalmReset(hwnd);
                         // No effect will come to take the stand-in down (it stays while the window is iconic, by design),
                         // so drop it here or its last frame stays over the whole screen.
                         overlay.Disarm();
                     }
                 }
                 SyncSystemAnimation(on);
-                if (ev == EVENT_SYSTEM_FOREGROUND) { if (on) { Ready(hwnd); CalmAll(); PointerMoved(); } else { if (calmed.Count > 0) Uncalm(); if (overlay != null) overlay.Disarm(); } return; }
+                if (ev == EVENT_SYSTEM_FOREGROUND) { if (on) { Ready(hwnd); PointerMoved(); } else { if (calmed.Count > 0) Uncalm(); if (overlay != null) overlay.Disarm(); } return; }
                 if (ev == EVENT_SYSTEM_MINIMIZEEND)
                 {
                     if (overlay != null) overlay.Restored(hwnd); // restored while still flying into the dock: stop
@@ -1043,22 +1062,32 @@ namespace MacDock
         public void Moved(IntPtr hwnd, Rectangle seen)
         {
             if (running || armed != hwnd) return;
+            bool was = hovering;
             Unhover();
             armedRect = seen;
             Place(Rectangle.Intersect(seen, screen), hwnd, false);
+            // A foreground/activation change right before the click sends one location event; the stand-in must stay
+            // on screen through it, or the minimise arrives with nothing to animate (the old no-warning path).
+            if (was && !IsIconic(hwnd)) { Cloak(false); hovering = true; }
         }
 
         public void Disarm() { if (!running) DropStand(); }
 
-        public void Gone(IntPtr hwnd) { if (!running && armed == hwnd) DropStand(); }
+        // A minimise hides the window (EVENT_OBJECT_HIDE) just before MINIMIZESTART arrives: keep the stand-in for
+        // that, it is the picture the effect plays from. A closed window is not iconic and is dropped as before.
+        public void Gone(IntPtr hwnd) { if (!running && armed == hwnd && !IsIconic(hwnd)) DropStand(); }
 
         // Ready for this window, and where it was seen, if its size still is what the thumbnail reports (not resized since).
         public bool Armed(IntPtr hwnd, out Rectangle seen)
         {
             seen = armedRect;
+            if (running || armed != hwnd || stand == IntPtr.Zero) return false;
             SZ size;
-            return !running && armed == hwnd && stand != IntPtr.Zero && DwmQueryThumbnailSourceSize(stand, out size) == 0
-                && size.cx == seen.Width && size.cy == seen.Height;
+            if (DwmQueryThumbnailSourceSize(stand, out size) != 0) return false;
+            // The thumbnail source includes the invisible resize borders (about 11 px each side), so the extended
+            // frame it was armed with is up to ~22 px smaller on every themed window. A real resize is far larger.
+            if (Math.Abs(size.cx - seen.Width) > 40 || Math.Abs(size.cy - seen.Height) > 40) return false;
+            return true;
         }
 
         public void Aim(Point icon) { target = icon; }
@@ -1522,7 +1551,8 @@ namespace MacDock
             {
                 Program.Log("GENIE forced end (" + why + ") in phase " + phase + " after " + since.ElapsedMilliseconds + " ms");
                 busySince = 0; stuckSince = 0; cancelAsked = false; ahead = false;
-     phase = 0;
+            running = false;
+            phase = 0;
                 try { watchdog.Stop(); } catch { }
                 if (layer != null && !layer.IsDisposed) ShowWindow(layer.Handle, 0);
                 try { DropStand(); } catch { }
@@ -1530,6 +1560,7 @@ namespace MacDock
                 try { gpu.Hide(); } catch { }
                 IntPtr w = source;
                 if (w != IntPtr.Zero) try { SetShown(w, true); } catch { }
+                Genie.CalmReset(w);
                 Action pending = zoomChange; zoomChange = null;
                 DockForm d = DockForm.Instance;
                 if (pending != null && d != null && d.IsHandleCreated) d.BeginInvoke(pending);
@@ -1603,7 +1634,8 @@ namespace MacDock
                 SetShown(source, true);
                 watchdog.Stop(); vsync.Sleep();
                 try { gpu.Hide(); } catch (Exception ex) { Program.Log(ex); }
-     phase = 0;
+            running = false;
+            phase = 0;
                 busySince = 0;
                 Snap z = snap; snap = null; if (z != null) z.Dispose();
                 return;
@@ -1626,8 +1658,10 @@ namespace MacDock
             }
             else if (running && frames == 0) Program.Log("GENIE ended before the first frame, phase " + phase + ", after " + since.ElapsedMilliseconds + " ms");
 
+            running = false;
             phase = 0;
             RestoreReal();
+            Genie.CalmReset(source);
             if (frames > 0)
                 Program.Log(string.Format("GENIE {0} {1} {2}x{3}: event lag {10} ms, stand-in {11} ms, copy {12} ms, first frame {4:0} ms, frames {5} in {6:0} ms, draw avg {7:0.0} max {8:0.0} ms (handing the bitmap to Windows {13:0.0}), gap max {9:0.0} ms",
                     minimizing ? "min" : "restore", fxStyle, rest.Width, rest.Height, firstMs, frames, lastEnd - firstMs, sumMs / frames, maxMs, gapMs, minimizing ? EventLag : 0, standMs, copyMs, presentMs / frames));
