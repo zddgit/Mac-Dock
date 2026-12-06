@@ -956,8 +956,10 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
         // its top edge (the top bar does the same at the top). Otherwise the reservation is dropped.
         void UpdateReservation()
         {
-            if (ShowDockOn && !AutoHideOn && IsHandleCreated) ReserveBottom();
-            else ReleaseBottom();
+            // Smart-hide floats the dock over the window like macOS: no bottom strip is reserved, so a maximised app
+            // already fills the screen and nothing has to be re-laid-out when the dock slides away.
+            if (!ShowDockOn || AutoHideOn || SetCfg.GetBool("smart-hide", true) || !IsHandleCreated) { ReleaseBottom(); return; }
+            ReserveBottom();
         }
 
         // The lowest y a bar panel or menu may reach on a screen: above the dock at its largest (magnified icons too),
@@ -972,12 +974,15 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             return Math.Min(bottom, baseline - reach - Px(Tokens.Space2));
         }
 
-        void ReserveBottom()
+        void ReserveBottom() { SetReserved(PillHeightConst + BottomMargin + 2); }
+
+        // One registered appbar whose height moves between 0 (dock hidden) and the pill strip: registering and removing
+        // the bar on every show/hide would leak a handle pair each time, a moved bar does not.
+        void SetReserved(int h)
         {
             try
             {
                 Rectangle screen = DockScreen.Bounds;
-                int h = PillHeightConst + BottomMargin + 2;
                 var data = new Win32.APPBARDATA();
                 data.cbSize = Marshal.SizeOf(typeof(Win32.APPBARDATA));
                 data.hWnd = Handle;
@@ -985,15 +990,19 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
                 {
                     data.uCallbackMessage = Win32.RegisterWindowMessage("MacDockDockBar");
                     Win32.SHAppBarMessage(0, ref data); // ABM_NEW
+                    dockReserved = true;
                 }
                 data.uEdge = 3; // bottom
                 data.rc = new Win32.RECT { Left = screen.Left, Top = screen.Bottom - h, Right = screen.Right, Bottom = screen.Bottom };
-                Win32.SHAppBarMessage(2, ref data); // ABM_QUERYPOS
-                data.rc.Top = data.rc.Bottom - h;
+                if (h > 0)
+                {
+                    Win32.SHAppBarMessage(2, ref data); // ABM_QUERYPOS
+                    data.rc.Top = data.rc.Bottom - h;
+                }
                 Win32.SHAppBarMessage(3, ref data); // ABM_SETPOS
-                dockReserved = true;
                 dockReservedHeight = h;
-                DockClamp.Top = screen.Bottom - h; DockClamp.Monitor = screen; DockClamp.Start(); // backstop for apps that ignore the work area
+                if (h > 0) { DockClamp.Top = screen.Bottom - h; DockClamp.Monitor = screen; DockClamp.Start(); }
+                else DockClamp.Top = 0;
             }
             catch { }
         }
@@ -1663,6 +1672,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             if (away && hideSpring.Value >= 0.999)
             {
                 Hide(); // fully out of sight: stop drawing and stop catching clicks
+                UpdateReservation(); // release the reserved strip so maximised windows fill the screen
             }
             if (busy)
             {
