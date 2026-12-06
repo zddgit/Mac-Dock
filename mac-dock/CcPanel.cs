@@ -391,15 +391,15 @@ namespace MacDock
             foreach (string each in CcLayout.Bar())
             {
                 string id = each;
-                right -= 18;
-                CcGlyphs.Draw(g, CcLayout.Info(id).Glyph, right + 9, 14, 0.7f, Color.FromArgb(240, 255, 255, 255));
+                right -= 26;
+                CcGlyphs.Draw(g, CcLayout.Info(id).Glyph, right + 13, 21.5f, 1.05f, Color.FromArgb(240, 255, 255, 255));
                 if (CcEditor.Active)
                 {
                     using (var b = new SolidBrush(Color.FromArgb(235, 110, 110, 116))) g.FillEllipse(b, right - 3, 2, 10, 10);
                     using (var p = new Pen(Color.White, 1.4f)) g.DrawLine(p, right - 0.5f, 7, right + 4.5f, 7);
                 }
                 Action remove = () => { if (BarLayout.Locked) return; CcLayout.RemoveFromBar(id); CcRefresh(); };
-                var rect = new RectangleF(right - 5, 0, 28, BarHeight);
+                var rect = new RectangleF(right - 7, 0, 41, BarHeight);
                 iconRects["cc:" + id] = rect;
                 hits.Add(new Hit { Rect = rect, RightClick = remove, Click = () =>
                 {
@@ -407,7 +407,7 @@ namespace MacDock
                     ClosePanel();
                     Panels.CcRun(id, p => { if (!IsDisposed) TogglePanel(p); });
                 } });
-                right -= 11;
+                right -= 16;
             }
         }
 
@@ -417,13 +417,13 @@ namespace MacDock
             CcHost = this;
             if (!CcEditor.Active) return;
             right -= 30;
-            using (var path = Layered.RoundedRect(new RectangleF(right, 4, 30, BaseHeight - 9), 6))
+            using (var path = Layered.RoundedRect(new RectangleF(right, 4, 40, BaseHeight - 9), 8))
             using (var fill = new SolidBrush(Color.FromArgb(CcEditor.SheetShown ? 60 : 24, 255, 255, 255)))
             using (var rim = new Pen(Color.FromArgb(150, 255, 255, 255), 1f))
             { g.FillPath(fill, path); g.DrawPath(rim, path); }
             using (var p = new Pen(Color.White, 1.5f) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round })
-            { g.DrawLine(p, right + 10, 13.5f, right + 20, 13.5f); g.DrawLine(p, right + 15, 8.5f, right + 15, 18.5f); }
-            AddHit("ccplus", right - 3, 36, CcEditor.ToggleSheet);
+            { g.DrawLine(p, right + 13, 21, right + 27, 21); g.DrawLine(p, right + 20, 13, right + 20, 28); }
+            AddHit("ccplus", right - 3, 46, CcEditor.ToggleSheet);
             right -= 8;
         }
     }

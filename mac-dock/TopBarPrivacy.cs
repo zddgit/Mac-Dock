@@ -41,14 +41,14 @@ namespace MacDock
             foreach (int kind in new[] { 1, 0 }) // laid out from the right: mic ends up left of camera
             {
                 if (!uses.Exists(u => u.Kind == kind)) continue;
-                right -= 8;
+                right -= 14;
                 using (var br = new SolidBrush(kind == 0 ? Color.FromArgb(255, 159, 10) : Color.FromArgb(48, 209, 88)))
-                    g.FillEllipse(br, right, 11, 8, 8);
-                right -= 4;
+                    g.FillEllipse(br, right, 16, 12, 12);
+                right -= 6;
             }
-            right += 4;
-            AddHit("privacy", right - 6, edge - right + 12, OpenPrivacyMenu);
-            right -= 12;
+            right += 6;
+            AddHit("privacy", right - 8, edge - right + 18, OpenPrivacyMenu);
+            right -= 18;
         }
 
         void HoverPrivacy(Point local)

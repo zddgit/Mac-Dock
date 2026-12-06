@@ -139,8 +139,8 @@ namespace MacDock
         {
             using (var pen = new Pen(Color.FromArgb(235, 255, 255, 255), 1.6f) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round })
             {
-                g.DrawArc(pen, x - 7, y - 6.5f, 14, 14, 140, 260);
-                g.DrawLine(pen, x, y + 0.5f, x + 3.2f, y - 2.7f);
+                g.DrawArc(pen, x - 10.5f, y - 9.7f, 21, 21, 140, 260);
+                g.DrawLine(pen, x, y + 0.7f, x + 4.8f, y - 4.1f);
             }
         }
 

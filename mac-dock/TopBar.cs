@@ -415,7 +415,7 @@ namespace MacDock
     sealed partial class TopBar : Form
     {
         // Padding (Settings > Menu bar): @bar-pad-x / @bar-pad-y are pixels added to the built-in layout; 0 = the default look.
-        public const int BaseHeight = 30; // the layout the items are drawn in, centred in the bar
+        public const int BaseHeight = 44; // the layout the items are drawn in, centred in the bar
         public const int MinPadX = -4, MaxPadX = 10, MinPadY = -2, MaxPadY = 7;
         static int ReadPad(string key, int lo, int hi) { int v; int.TryParse(SetCfg.Get(key), out v); return Math.Max(lo, Math.Min(hi, v)); }
         internal static int PadX = ReadPad("bar-pad-x", MinPadX, MaxPadX), PadY = ReadPad("bar-pad-y", MinPadY, MaxPadY);
@@ -454,10 +454,10 @@ namespace MacDock
         }
 
         readonly Timer timer = new Timer();
-        readonly Font regular = Typography.Text(9.25f, Weight.Medium);
-        readonly Font bold = Typography.Text(9.25f, Weight.Semibold);
-        readonly Font small = Typography.Text(8.5f, Weight.Medium);
-        readonly Font badgeFont = Typography.Text(6.5f, Weight.Semibold);
+        readonly Font regular = Typography.Text(12f, Weight.Medium);
+        readonly Font bold = Typography.Text(12f, Weight.Semibold);
+        readonly Font small = Typography.Text(10.5f, Weight.Medium);
+        readonly Font badgeFont = Typography.Text(8f, Weight.Semibold);
         readonly List<Hit> hits = new List<Hit>();
         readonly Dictionary<string, string> appNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         readonly RectangleF[] titleRects = new RectangleF[7];
@@ -905,7 +905,7 @@ namespace MacDock
             AddHit("clock", right - 6, dateW + 6, openDate);
             // The time has its own click: the world clock (or the calendar, as chosen in Settings).
             AddHit("worldclock", right + dateW, clockW - dateW + 6, () => { if (ClockCities.TimeOpens == "calendar") openDate(); else TogglePanel("worldclock"); });
-            right -= 12;
+            right -= 14;
             };
             blocks["profile"] = () =>
             {
@@ -916,12 +916,12 @@ namespace MacDock
             if (!avatarHooked) { avatarHooked = true; Avatars.Changed += () => { try { BeginInvoke((MethodInvoker)Redraw); } catch { } }; }
             Avatars.Draw(g, avatar);
             AddHit("profile", right - 5, 28, () => TogglePanel("profile"));
-            right -= 12;
+            right -= 14;
             };
             blocks["bell"] = () =>
             {
             // Notification bell with an unread badge.
-            right -= 15;
+            right -= 18;
             DrawBell(g, right, 8, white);
             if (Feed.Unread > 0)
             {
@@ -932,21 +932,21 @@ namespace MacDock
                 g.DrawStringAA(count, badgeFont, Brushes.White, new RectangleF(badge.X - 2, badge.Y, badge.Width + 4, badge.Height + 1), centered);
             }
             AddHit("bell", right - 6, 27, () => { ClosePanel(); if (BellClicked != null) BellClicked(); });
-            right -= 12;
+            right -= 14;
             };
             blocks["screenshot"] = () =>
             {
             if (ScreenCapture.BarShot)
             {
-                right -= 16;
-                using (var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 1.5f))
+                right -= 24;
+                using (var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 2.2f))
                 {
-                    g.DrawRectangle(pen, right, 11, 16, 11);
-                    g.DrawRectangle(pen, right + 5, 8, 6, 3);
+                    g.DrawRectangle(pen, right, 13, 19, 13);
+                    g.DrawRectangle(pen, right + 6, 10, 7, 4);
                     g.DrawEllipse(pen, right + 5, 13, 6, 6);
                 }
                 AddHit("screenshot", right - 6, 28, () => { ClosePanel(); ScreenCapture.Screenshot(); });
-                right -= 12;
+                right -= 14;
             }
             };
             blocks["record"] = () =>
@@ -954,24 +954,24 @@ namespace MacDock
             if (ScreenCapture.Recording) DrawRecordingItem(g, ref right);
             else if (ScreenCapture.BarRec)
             {
-                right -= 16;
-                using (var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 1.5f))
+                right -= 24;
+                using (var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 2.2f))
                 using (var red = new SolidBrush(Color.FromArgb(255, 69, 58)))
                 {
-                    g.DrawEllipse(pen, right, 7, 14, 14);
-                    g.FillEllipse(red, right + 3.5f, 10.5f, 7, 7);
+                    g.DrawEllipse(pen, right, 10, 22, 22);
+                    g.FillEllipse(red, right + 5.5f, 16, 11, 11);
                 }
-                AddHit("screenrecord", right - 6, 26, () => { ClosePanel(); ScreenCapture.ToggleRecord(); });
-                right -= 12;
+                AddHit("screenrecord", right - 8, 38, () => { ClosePanel(); ScreenCapture.ToggleRecord(); });
+                right -= 14;
             }
             };
             blocks["control"] = () =>
             {
             // Control Center.
-            right -= 16;
-            DrawControlCenter(g, right, 8);
-            AddHit("control", right - 6, 28, () => TogglePanel("control"));
-            right -= 12;
+            right -= 24;
+            DrawControlCenter(g, right, 11);
+            AddHit("control", right - 8, 41, () => TogglePanel("control"));
+            right -= 14;
             DrawCcPlus(g, ref right);
             };
             blocks["privacy"] = () => DrawPrivacy(g, ref right);
@@ -980,37 +980,37 @@ namespace MacDock
             blocks["search"] = () =>
             {
             // Search (opens Spotlight).
+            right -= 22;
+            DrawMagnifier(g, right, 12);
+            AddHit("search", right - 8, 38, () => { ClosePanel(); if (SearchClicked != null) SearchClicked(); });
             right -= 14;
-            DrawMagnifier(g, right, 8);
-            AddHit("search", right - 6, 26, () => { ClosePanel(); if (SearchClicked != null) SearchClicked(); });
-            right -= 12;
             };
             blocks["pcmanager"] = () =>
             {
             if (!PCManagerApp.Enabled) return;
-            right -= 15;
-            DrawPcGauge(g, right + 7.5f, BaseHeight / 2f);
-            AddHit("pcmanager", right - 5, 25, () => OpenPcMenu((int)(Cursor.Position.X - Left) - 12));
-            right -= 12;
+            right -= 23;
+            DrawPcGauge(g, right + 11.5f, BaseHeight / 2f);
+            AddHit("pcmanager", right - 7, 37, () => OpenPcMenu((int)(Cursor.Position.X - Left) - 12));
+            right -= 14;
             };
             blocks["siri"] = () =>
             {
             if (!SetCfg.GetBool("island-siri", true)) return;
-            right -= 15;
-            SiriOrb.Draw(g, right + 7.5f, BaseHeight / 2f, 15, 1.3, 0, 255);
-            AddHit("siri", right - 5, 25, () => { ClosePanel(); IslandForm.OpenSiri(); });
-            right -= 12;
+            right -= 23;
+            SiriOrb.Draw(g, right + 11.5f, BaseHeight / 2f, 23, 1.3, 0, 255);
+            AddHit("siri", right - 7, 37, () => { ClosePanel(); IslandForm.OpenSiri(); });
+            right -= 14;
             };
             blocks["dictation"] = () =>
             {
             if (!Dictation.On) return;
-            right -= 14;
+            right -= 22;
             if (Dictation.Listening)
                 using (var lit = new SolidBrush(Color.FromArgb(255, 175, 82, 222)))
-                    g.FillEllipse(lit, right - 4, BaseHeight / 2f - 11, 22, 22);
-            CcGlyphs.Draw(g, "dictation", right + 7, BaseHeight / 2f, 0.74f, Color.FromArgb(240, 255, 255, 255));
-            AddHit("dictation", right - 6, 26, () => { ClosePanel(); Dictation.FromTile(); });
-            right -= 12;
+                    g.FillEllipse(lit, right - 6, BaseHeight / 2f - 15.5f, 31, 31);
+            CcGlyphs.Draw(g, "dictation", right + 11, BaseHeight / 2f, 1.1f, Color.FromArgb(240, 255, 255, 255));
+            AddHit("dictation", right - 7, 31, () => { ClosePanel(); Dictation.FromTile(); });
+            right -= 14;
             };
             blocks["battery"] = () =>
             {
@@ -1018,7 +1018,7 @@ namespace MacDock
             {
                 string pct = SystemInfo.BatteryPercent + "%";
                 float edge = right;
-                right -= 26;
+                right -= 38;
                 DrawBattery(g, right);
                 if (BatteryPercentShown) // percentage to the left of the glyph, as on macOS
                 {
@@ -1026,31 +1026,31 @@ namespace MacDock
                     Typography.DrawTabular(g, pct, small, white, right, 0, BaseHeight - 1);
                 }
                 AddHit("battery", right - 6, edge - right + 12, () => TogglePanel("battery"));
-                right -= 12;
+                right -= 14;
             }
             };
             blocks["wifi"] = () =>
             {
             float edge = right;
-            right -= 18;
+            right -= 26;
             DrawNetwork(g, right);
-            if (vpnOn) { right -= 32; DrawVpn(g, right); }
+            if (vpnOn) { right -= 48; DrawVpn(g, right); }
             AddHit("wifi", right - 5, edge - right + 10, () => TogglePanel("wifi"));
             right -= 11;
             };
             blocks["sound"] = () =>
             {
-            right -= 18;
+            right -= 26;
             DrawVolume(g, right);
             AddHit("sound", right - 5, 28, () => TogglePanel("sound"));
             right -= 11;
             };
             blocks["bluetooth"] = () =>
             {
-            right -= 12;
-            DrawBluetooth(g, right);
-            AddHit("bluetooth", right - 6, 24, () => TogglePanel("bluetooth"));
             right -= 18;
+            DrawBluetooth(g, right);
+            AddHit("bluetooth", right - 8, 36, () => TogglePanel("bluetooth"));
+            right -= 26;
             };
             blocks["weather"] = () => DrawWeatherItem(g, ref right, white);
             // CPU, memory etc. are one item; network speed is its own, so it can be moved or removed separately.
@@ -1072,7 +1072,7 @@ namespace MacDock
                 sx += ws[pi];
             }
             AddHit(id, right - 6, total + 12, () => { if (id == "stats") TaskMgr.Open(0); else if (id == "netspeed") TaskMgr.Open(3); else Process.Start("taskmgr.exe"); });
-            right -= 12;
+            right -= 14;
             };
             blocks["netspeed"] = () =>
             {
@@ -1096,14 +1096,14 @@ namespace MacDock
             {
             // Chevron: opens Windows' own tray overflow (the hidden icons), up while it is open.
             if (TrayIcons.Arrow) {
-            right -= 12;
-            using (var pen = new Pen(Color.FromArgb(220, 255, 255, 255), 1.6f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
+            right -= 18;
+            using (var pen = new Pen(Color.FromArgb(220, 255, 255, 255), 1.9f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
             {
-                float cy = trayOpen ? 17 : 13, d = trayOpen ? -4 : 4;
-                g.DrawLines(pen, new[] { new PointF(right, cy), new PointF(right + 6, cy + d), new PointF(right + 12, cy) });
+                float cy = trayOpen ? 23 : 17, d = trayOpen ? -6 : 6;
+                g.DrawLines(pen, new[] { new PointF(right, cy), new PointF(right + 9, cy + d), new PointF(right + 18, cy) });
             }
-            AddHit("tray", right - 6, 24, ToggleTrayOverflow);
-            right -= 12;
+            AddHit("tray", right - 8, 36, ToggleTrayOverflow);
+            right -= 14;
             }
 
             // Windows tray icons the user picked (Settings > Menu bar & island). Clicks go to the original icon.
@@ -1120,20 +1120,20 @@ namespace MacDock
                     if (fold)
                     {
                         // Small handle: points left while folded (click to unfold), right while open.
-                        right -= 12;
+                        right -= 14;
                         using (var pen = new Pen(Color.FromArgb(220, 255, 255, 255), 1.6f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
                         {
                             // Rotates 180 degrees in step with the slide (points right when open, left when folded).
                             var gs = g.Save();
-                            g.TranslateTransform(right + 6, 15);
+                            g.TranslateTransform(right + 9, 22);
                             g.RotateTransform(180f * (1f - trayAnim));
-                            g.DrawLines(pen, new[] { new PointF(-3, -5), new PointF(3, 0), new PointF(-3, 5) });
+                            g.DrawLines(pen, new[] { new PointF(-4.5f, -7.5f), new PointF(4.5f, 0), new PointF(-4.5f, 7.5f) });
                             g.Restore(gs);
                         }
-                        AddHit("trayfold", right - 4, 20, () => { ClosePanel(); TrayIcons.Collapsed = !TrayIcons.Collapsed; StartTrayAnim(TrayIcons.Collapsed ? 0f : 1f); });
+                        AddHit("trayfold", right - 5, 26, () => { ClosePanel(); TrayIcons.Collapsed = !TrayIcons.Collapsed; StartTrayAnim(TrayIcons.Collapsed ? 0f : 1f); });
                         right -= 6;
                     }
-                    float full = shown.Count * 26, w = full * trayAnim;
+                    float full = shown.Count * 38, w = full * trayAnim;
                     if (w > 0.5f)
                     {
                         var st = g.Save();
@@ -1150,14 +1150,14 @@ namespace MacDock
                         for (int j = 0; j < shown.Count; j++)
                         {
                             TrayItem ti = shown[j];
-                            float ix = x0 - 16 - j * 26 - (full - w);
+                            float ix = x0 - 24 - j * 38 - (full - w);
                             var pi = g.InterpolationMode; var po = g.PixelOffsetMode;
                             g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = PixelOffsetMode.Half;
-                            if (fade != null) g.DrawImage(ti.Icon, new Rectangle((int)Math.Round(ix), 7, 16, 16), 0, 0, ti.Icon.Width, ti.Icon.Height, GraphicsUnit.Pixel, fade);
-                            else g.DrawImage(ti.Icon, new Rectangle((int)Math.Round(ix), 7, 16, 16), 0, 0, ti.Icon.Width, ti.Icon.Height, GraphicsUnit.Pixel);
+                            if (fade != null) g.DrawImage(ti.Icon, new Rectangle((int)Math.Round(ix), 10, 24, 24), 0, 0, ti.Icon.Width, ti.Icon.Height, GraphicsUnit.Pixel, fade);
+                            else g.DrawImage(ti.Icon, new Rectangle((int)Math.Round(ix), 10, 24, 24), 0, 0, ti.Icon.Width, ti.Icon.Height, GraphicsUnit.Pixel);
                             g.InterpolationMode = pi; g.PixelOffsetMode = po;
                             if (trayAnim > 0.99f)
-                                hits.Add(new Hit { Rect = new RectangleF(ix - 4, 0, 24, BarHeight), Click = () => { ClosePanel(); TrayIcons.Click(ti, false); }, RightClick = () => { ClosePanel(); TrayIcons.Click(ti, true); }, DoubleClick = () => { ClosePanel(); TrayIcons.Click(ti, 2); } });
+                                hits.Add(new Hit { Rect = new RectangleF(ix - 6, 0, 36, BarHeight), Click = () => { ClosePanel(); TrayIcons.Click(ti, false); }, RightClick = () => { ClosePanel(); TrayIcons.Click(ti, true); }, DoubleClick = () => { ClosePanel(); TrayIcons.Click(ti, 2); } });
                         }
                         if (fade != null) fade.Dispose();
                         g.Restore(st);
@@ -1236,13 +1236,13 @@ namespace MacDock
         static void DrawControlCenter(Graphics g, float x, float y)
         {
             Color c = Color.FromArgb(240, 255, 255, 255);
-            using (var pen = new Pen(c, 1.4f))
+            using (var pen = new Pen(c, 1.75f))
             using (var b = new SolidBrush(c))
             {
-                using (GraphicsPath top = Layered.RoundedRect(new RectangleF(x, y, 15, 6), 3)) g.DrawPath(pen, top);
-                g.FillEllipse(b, x + 9.5f, y + 1.5f, 3, 3);
-                using (GraphicsPath bottom = Layered.RoundedRect(new RectangleF(x, y + 8, 15, 6), 3)) g.DrawPath(pen, bottom);
-                g.FillEllipse(b, x + 2.5f, y + 9.5f, 3, 3);
+                using (GraphicsPath top = Layered.RoundedRect(new RectangleF(x, y, 23, 9), 4.5f)) g.DrawPath(pen, top);
+                g.FillEllipse(b, x + 14.3f, y + 2.3f, 4.5f, 4.5f);
+                using (GraphicsPath bottom = Layered.RoundedRect(new RectangleF(x, y + 13, 23, 9), 4.5f)) g.DrawPath(pen, bottom);
+                g.FillEllipse(b, x + 3.7f, y + 14.3f, 4.5f, 4.5f);
             }
         }
 
@@ -1270,10 +1270,10 @@ namespace MacDock
 
         static void DrawMagnifier(Graphics g, float x, float y)
         {
-            using (var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 1.6f) { EndCap = LineCap.Round })
+            using (var pen = new Pen(Color.FromArgb(240, 255, 255, 255), 2.4f) { EndCap = LineCap.Round })
             {
-                g.DrawEllipse(pen, x, y, 9, 9);
-                g.DrawLine(pen, x + 8, y + 8, x + 13, y + 13);
+                g.DrawEllipse(pen, x, y, 13, 13);
+                g.DrawLine(pen, x + 12, y + 12, x + 19, y + 19);
             }
         }
 

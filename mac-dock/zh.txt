@@ -2558,3 +2558,5 @@ World map	世界地图
 Your day is clear	今天天气晴朗
 Lock Screen in MacDock animates first; Win + L locks at once.	MacDock 中的锁屏会先播放动画；Win + L 则立即锁定。
 Clear sky	晴
+File	文件
+View	显示

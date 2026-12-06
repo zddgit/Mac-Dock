@@ -16,7 +16,7 @@ namespace MacDock
         static readonly Color Ink = Color.FromArgb(240, 255, 255, 255), InkFaint = Color.FromArgb(75, 255, 255, 255);
         static readonly Color StateGreen = Color.FromArgb(50, 215, 75), StateYellow = Color.FromArgb(255, 214, 10),
             StateRed = Color.FromArgb(255, 69, 58), StateOrange = Color.FromArgb(255, 159, 10);
-        const float MidY = 14.5f;
+        const float MidY = 21.5f;
 
         internal static bool BatteryPercentShown { get { return SetCfg.GetBool("battery-percent", true); } set { SetCfg.SetBool("battery-percent", value); } }
 
@@ -96,23 +96,23 @@ namespace MacDock
         {
             int pct = SystemInfo.BatteryPercent;
             Color state = SystemInfo.Charging ? StateGreen : SystemInfo.Saver ? StateYellow : pct <= 20 ? StateRed : Ink;
-            const float y = MidY - 6f;
+            const float y = MidY - 9f;
 
             using (var pen = new Pen(Color.FromArgb(140, 255, 255, 255), 1f))
-            using (GraphicsPath body = Layered.RoundedRect(new RectangleF(x, y, 22, 12), 3.5f))
+            using (GraphicsPath body = Layered.RoundedRect(new RectangleF(x, y, 32, 18), 5.2f))
             using (var fill = new SolidBrush(state))
             using (var tip = new SolidBrush(Color.FromArgb(150, 255, 255, 255)))
             {
                 g.DrawPath(pen, body);
-                float w = Math.Max(2f, 18f * pct / 100f);
-                using (GraphicsPath inner = Layered.RoundedRect(new RectangleF(x + 2, y + 2, w, 8), Math.Min(2f, w / 2)))
+                float w = Math.Max(3f, 27f * pct / 100f);
+                using (GraphicsPath inner = Layered.RoundedRect(new RectangleF(x + 3, y + 3, w, 12), Math.Min(3f, w / 2)))
                     g.FillPath(fill, inner);
-                g.FillPie(tip, x + 21.5f, y + 3.5f, 4, 5, -90, 180);
+                g.FillPie(tip, x + 31.5f, y + 5.5f, 6, 7, -90, 180);
 
                 if (!SystemInfo.Charging && !SystemInfo.OnAc) return;
                 using (var mark = new GraphicsPath(FillMode.Winding))
                 {
-                    float cx = x + 11, cy = MidY;
+                    float cx = x + 16, cy = MidY;
                     if (SystemInfo.Charging)
                         mark.AddPolygon(new[] { new PointF(cx + 1.8f, cy - 8), new PointF(cx - 4, cy + 1), new PointF(cx - .6f, cy + 1), new PointF(cx - 1.8f, cy + 8), new PointF(cx + 4, cy - 1), new PointF(cx + .6f, cy - 1) });
                     else
@@ -124,7 +124,7 @@ namespace MacDock
                         mark.AddRectangle(new RectangleF(cx - 1f, cy + 3, 2f, 4.5f));
                     }
                     // A bar-coloured gap keeps the mark readable on a fill of the same colour.
-                    using (var halo = new Pen(Color.FromArgb(255, 40, 48, 62), 2.6f) { LineJoin = LineJoin.Round }) g.DrawPath(halo, mark);
+                    using (var halo = new Pen(Color.FromArgb(255, 40, 48, 62), 3.2f) { LineJoin = LineJoin.Round }) g.DrawPath(halo, mark);
                     g.FillPath(fill, mark);
                 }
             }
@@ -138,23 +138,23 @@ namespace MacDock
             const float cy = MidY;
             if (muted) x += 2;
             using (var b = new SolidBrush(c))
-                g.FillPolygon(b, new[] { new PointF(x, cy - 2.5f), new PointF(x + 2.8f, cy - 2.5f), new PointF(x + 6.5f, cy - 6), new PointF(x + 6.5f, cy + 6), new PointF(x + 2.8f, cy + 2.5f), new PointF(x, cy + 2.5f) });
+                g.FillPolygon(b, new[] { new PointF(x, cy - 3.7f), new PointF(x + 4.2f, cy - 3.7f), new PointF(x + 9.7f, cy - 9), new PointF(x + 9.7f, cy + 9), new PointF(x + 4.2f, cy + 3.7f), new PointF(x, cy + 3.7f) });
             if (muted)
             {
                 using (var gap = new Pen(Color.FromArgb(255, 40, 48, 62), 3.6f))
                 using (var pen = new Pen(c, 1.6f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
                 {
-                    g.DrawLine(gap, x - 1, cy - 6, x + 10, cy + 6);
-                    g.DrawLine(pen, x - 1, cy - 6, x + 10, cy + 6);
+                    g.DrawLine(gap, x - 1, cy - 9, x + 15, cy + 9);
+                    g.DrawLine(pen, x - 1, cy - 9, x + 15, cy + 9);
                 }
                 return;
             }
             int waves = volumePercent <= 0 ? 0 : volumePercent <= 33 ? 1 : volumePercent <= 66 ? 2 : 3;
             for (int i = 0; i < 3; i++)
             {
-                float r = 3.2f + i * 3.1f;
+                float r = 4.8f + i * 4.7f;
                 using (var pen = new Pen(i < waves ? Ink : InkFaint, 1.5f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
-                    g.DrawArc(pen, x + 7 - r, cy - r, r * 2, r * 2, -44, 88);
+                    g.DrawArc(pen, x + 10.5f - r, cy - r, r * 2, r * 2, -44, 88);
             }
         }
 
@@ -162,7 +162,7 @@ namespace MacDock
         static void DrawBluetooth(Graphics g, float x)
         {
             string glyph = BtState == 0 ? "bluetooth-off" : BtState == 2 ? "bluetooth-connected" : "bluetooth";
-            CcGlyphs.Draw(g, glyph, x + 6, MidY, 0.68f, Ink);
+            CcGlyphs.Draw(g, glyph, x + 9, MidY, 1f, Ink);
         }
 
         // 18 px wide: Wi-Fi arcs by signal, a wired-network screen, or the airplane in airplane mode.
@@ -173,37 +173,37 @@ namespace MacDock
             {
                 using (var pen = new Pen(Ink, 1.6f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
                 {
-                    g.DrawRectangle(pen, x + 3, MidY - 5.5f, 12, 8);
-                    g.DrawLine(pen, x + 9, MidY + 2.5f, x + 9, MidY + 5.5f);
-                    g.DrawLine(pen, x + 5, MidY + 5.5f, x + 13, MidY + 5.5f);
+                    g.DrawRectangle(pen, x + 4.5f, MidY - 8.3f, 18, 12);
+                    g.DrawLine(pen, x + 13.5f, MidY + 3.7f, x + 13.5f, MidY + 8.3f);
+                    g.DrawLine(pen, x + 7.5f, MidY + 8.3f, x + 19.5f, MidY + 8.3f);
                 }
                 return;
             }
             bool off = SystemInfo.Net == NetKind.None;
             int bars = off ? 0 : wifiBars;
-            float cx = x + 9, bottom = MidY + 6;
+            float cx = x + 13.5f, bottom = MidY + 9f;
             using (var dot = new SolidBrush(off ? InkFaint : Ink))
-                g.FillPie(dot, cx - 4.4f, bottom - 4.4f, 8.8f, 8.8f, 225, 90);
+                g.FillPie(dot, cx - 6.5f, bottom - 6.5f, 13, 13, 225, 90);
             for (int i = 1; i < 3; i++)
             {
-                float r = 4.4f + i * 3.5f;
-                using (var pen = new Pen(i < bars ? Ink : InkFaint, 2.1f))
+                float r = 6.6f + i * 5.3f;
+                using (var pen = new Pen(i < bars ? Ink : InkFaint, 3.1f))
                     g.DrawArc(pen, cx - r, bottom - r, r * 2, r * 2, 225, 90);
             }
             if (off)
                 using (var pen = new Pen(Ink, 1.5f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
-                    g.DrawLine(pen, cx - 6, MidY - 6, cx + 6, MidY + 6);
+                    g.DrawLine(pen, cx - 9, MidY - 9, cx + 9, MidY + 9);
         }
 
         // Blue "VPN" capsule, 25 px wide, shown beside the network icon while a VPN adapter is up.
         void DrawVpn(Graphics g, float x)
         {
-            using (GraphicsPath pill = Layered.RoundedRect(new RectangleF(x, MidY - 6.5f, 25, 13), 4))
+            using (GraphicsPath pill = Layered.RoundedRect(new RectangleF(x, MidY - 9.5f, 37, 19), 6))
             using (var blue = new SolidBrush(Color.FromArgb(10, 132, 255)))
             using (var centre = new StringFormat(StringFormat.GenericTypographic) { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
             {
                 g.FillPath(blue, pill);
-                g.DrawStringAA("VPN", badgeFont, Brushes.White, new RectangleF(x - 2, MidY - 6.5f, 29, 13.5f), centre);
+                g.DrawStringAA("VPN", badgeFont, Brushes.White, new RectangleF(x - 2, MidY - 9.5f, 43, 19.5f), centre);
             }
         }
     }

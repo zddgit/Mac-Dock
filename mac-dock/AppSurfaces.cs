@@ -89,13 +89,13 @@ namespace MacDock
         void DrawAppItem(Graphics g, string id, ref float right)
         {
             if (!AppSurfaces.Shown(id)) return;
-            right -= 16;
+            right -= 24;
             SmoothingMode before = g.SmoothingMode;
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            CcGlyphs.Draw(g, id.Substring(4) == "notes" ? "quicknote" : id.Substring(4), right + 8, BaseHeight / 2f, 0.72f, Color.White);
+            CcGlyphs.Draw(g, id.Substring(4) == "notes" ? "quicknote" : id.Substring(4), right + 12, BaseHeight / 2f, 1.08f, Color.White);
             g.SmoothingMode = before;
-            AddHit(id, right - 5, 26, () => { ClosePanel(); AppSurfaces.Open(id); });
-            right -= 11;
+            AddHit(id, right - 7, 38, () => { ClosePanel(); AppSurfaces.Open(id); });
+            right -= 16;
         }
     }
 
