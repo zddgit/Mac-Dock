@@ -557,10 +557,23 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             HideWindows();
         }
 
-        // Explorer can bring the taskbar back (e.g. after a restart), so this is called on every refresh.
-        public static void EnsureHidden()
+        // Called on every animation step, so this only reads the windows' state: writing a style to a window of
+        // explorer.exe waits for explorer's UI thread to answer WM_STYLECHANGING, which stalled the dock for seconds
+        // whenever explorer was busy (an 8 s freeze at startup, 157k page faults). The writes happen only when the
+        // taskbar really came back, and the check itself runs four times a second.
+        public static void EnsureHidden() { EnsureHidden(false); }
+
+        // After a display change or an explorer restart the taskbar must be ghosted at once, not up to 400 ms later.
+        public static void EnsureHiddenNow() { EnsureHidden(true); }
+
+        static int hiddenCheckedAt;
+        static void EnsureHidden(bool force)
         {
-            if (hidden) HideWindows();
+            if (!hidden) return;
+            int now = Environment.TickCount;
+            if (!force && unchecked(now - hiddenCheckedAt) < 400) return;
+            hiddenCheckedAt = now;
+            HideWindows();
         }
 
         // Explorer restarted (TaskbarCreated): the new taskbar forgot auto-hide. Put it back without re-reading the state,
@@ -622,6 +635,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
 
         [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int index);
         [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int index, int value);
+        [DllImport("user32.dll")] static extern bool GetLayeredWindowAttributes(IntPtr h, out uint key, out byte alpha, out uint flags);
         [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr h, uint key, byte alpha, uint flags);
         [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int cmd);
 
@@ -632,9 +646,13 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             foreach (IntPtr h in TrayWindows())
             {
                 int ex = GetWindowLong(h, GWL_EXSTYLE);
-                SetWindowLong(h, GWL_EXSTYLE, ex | WS_EX_LAYERED | WS_EX_TRANSPARENT);
+                bool layered = (ex & (WS_EX_LAYERED | WS_EX_TRANSPARENT)) == (WS_EX_LAYERED | WS_EX_TRANSPARENT);
+                uint key, flags = 0; byte alpha = 255;
+                // Already invisible and click-through: nothing to write, which is the case on almost every call.
+                if (layered && GetLayeredWindowAttributes(h, out key, out alpha, out flags) && (flags & LWA_ALPHA) != 0 && alpha == 0 && NativeMethods.IsWindowVisible(h)) continue;
+                if (!layered) SetWindowLong(h, GWL_EXSTYLE, ex | WS_EX_LAYERED | WS_EX_TRANSPARENT);
                 SetLayeredWindowAttributes(h, 0, 0, LWA_ALPHA);
-                ShowWindow(h, SW_SHOWNA);
+                if (!NativeMethods.IsWindowVisible(h)) ShowWindow(h, SW_SHOWNA);
             }
         }
 
@@ -2060,7 +2078,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
         // After sleep, unlock or a display change: re-place the dock, hide the taskbar again and redraw.
         internal void Reassert()
         {
-            if (hideTaskbar) TaskbarControl.EnsureHidden();
+            if (hideTaskbar) TaskbarControl.EnsureHiddenNow();
             Genie.Abort(); // an effect in flight was laid out for the old display
             UpdateReservation(); // moves the reserved strip to the display that is main now
             if (!ShowDockOn || Fullscreen.Active) return; // a hidden dock stays hidden through sleep, unlock and display changes
