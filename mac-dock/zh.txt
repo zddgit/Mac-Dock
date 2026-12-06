@@ -2563,3 +2563,5 @@ View	显示
 Language	语言
 English	英语
 Auto follows the Windows display language.	自动跟随 Windows 显示语言。
+Hide the Dock while an app is in front	有应用在前台时隐藏程序坞
+The Dock slides away while an app is in front; point at the bottom edge to bring it back.	有应用在前台时程序坞会滑出隐藏；将鼠标移到屏幕最底部即可唤出。

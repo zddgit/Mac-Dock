@@ -3485,6 +3485,10 @@ namespace MacDock
                 case "wallpaper-location": WallpaperLocationPage(); break;
 
                 case "dock":
+                    Head("Show and hide");
+                    c = NewCard();
+                    Toggle(c, "Hide the Dock while an app is in front", SetCfg.GetBool("smart-hide", true), v => SetCfg.SetBool("smart-hide", v));
+                    Note("The Dock slides away while an app is in front; point at the bottom edge to bring it back.");
                     Head("Size and magnification");
                     {
                         var prev = new SetDockPreview();

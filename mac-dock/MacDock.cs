@@ -1507,7 +1507,8 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
 
             if (++fullscreenTick % 5 == 0) Fullscreen.Update(); // ~4 times a second is plenty
             if (fullscreenTick % 5 == 0) hideForApp = HideForFrontApp();
-            bool autoAway = !ShowDockOn || ((AutoHideOn || hideForApp) && AutoHideAway()); // auto-hide polls the cursor; off, it costs nothing
+            bool smartHide = SetCfg.GetBool("smart-hide", true); // hide while any normal app is in front (macOS-like)
+            bool autoAway = !ShowDockOn || ((AutoHideOn || hideForApp || smartHide) && AutoHideAway());
             bool away = Fullscreen.Active || autoAway;
 
             if (!Visible)
