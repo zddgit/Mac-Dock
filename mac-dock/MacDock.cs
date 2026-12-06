@@ -952,6 +952,11 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
 
         // "Show Dock" and "Auto-hide dock" are kept in dock.txt (@show-dock, @auto-hide-dock).
         internal static bool ShowDockOn = true, AutoHideOn;
+        // The tray flyout opens with Win+B: the taskbar takes the keyboard focus, which looks exactly like "no app in
+        // front", so the dock slid up out of nowhere under the flyout and the flyout then closed on the next mouse move.
+        static int trayQuiet;
+        internal static void TrayQuiet(int ms) { trayQuiet = Environment.TickCount + Math.Max(500, ms); }
+        static bool TrayQuietNow { get { return trayQuiet != 0 && unchecked(Environment.TickCount - trayQuiet) < 0; } }
         bool dockReserved;
         int dockReservedHeight;
 
@@ -1566,7 +1571,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             if (fullscreenTick % 5 == 0) hideForApp = HideForFrontApp();
             bool smartHide = SetCfg.GetBool("smart-hide", true); // hide while any normal app is in front (macOS-like)
             bool autoAway = !ShowDockOn || ((AutoHideOn || hideForApp || smartHide) && AutoHideAway());
-            bool away = Fullscreen.Active || autoAway;
+            bool away = Fullscreen.Active || autoAway || (TrayQuietNow && !Visible); // the tray took the focus, not the desktop
 
             if (!Visible)
             {

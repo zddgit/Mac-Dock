@@ -164,6 +164,9 @@ namespace MacDock
         {
             AutomationElement fly = OverflowElement();
             if (fly != null && Buttons(fly).Count > 0) return fly;
+            // Win+B gives the focus to the taskbar; without this the dock would read that as "no app in front",
+            // slide up under the flyout and take the flyout down with it.
+            DockForm.TrayQuiet(4000);
             WinB();
             int t0 = Environment.TickCount;
             while (!IsTaskbar(Win32.GetForegroundWindow()))
@@ -228,10 +231,15 @@ namespace MacDock
             {
                 lock (busy)
                 {
+                    // A second click within half a second is a double click on the chevron, not two toggles: opening
+                    // and closing it again in that rhythm was half of the flicker.
+                    if (lastToggle != 0 && unchecked(Environment.TickCount - lastToggle) < 500) { Log("native tray: debounced"); return; }
+                    lastToggle = Environment.TickCount;
                     try
                     {
                         IntPtr open = VisibleOverflow();
                         if (open != IntPtr.Zero) { WinUtil.Focus(open); Thread.Sleep(80); Press(0x1B); Log("native tray: closed"); return; }
+                        DockForm.TrayQuiet(4000); // the dock must stay hidden while the taskbar holds the focus
                         WinB();
                         int t0 = Environment.TickCount;
                         while (!IsTaskbar(Win32.GetForegroundWindow()))
@@ -241,16 +249,13 @@ namespace MacDock
                         }
                         Thread.Sleep(Math.Max(0, 250 - (Environment.TickCount - t0)));
                         Press(0x20);
+                        // Under the button, moved once: the flyout used to close on the next mouse move not because of the
+                        // move but because the dock slid up behind it (Win+B had given the taskbar the focus). TrayQuiet
+                        // keeps the dock away, so one placement here is safe again.
                         int until = Environment.TickCount + 1200;
-                        bool placed = false;
                         while (Environment.TickCount < until)
                         {
-                            IntPtr h = VisibleOverflow();
-                            if (h != IntPtr.Zero)
-                            {
-                                KeepUnder(h, anchor);
-                                if (!placed) { placed = true; Log("native tray: opened"); }
-                            }
+                            IntPtr v = VisibleOverflow(); if (v != IntPtr.Zero) { KeepUnder(v, anchor); Log("native tray: opened"); break; } // once: no repeated SetWindowPos
                             Thread.Sleep(10);
                         }
                     }
@@ -259,6 +264,7 @@ namespace MacDock
             });
         }
 
+        static int lastToggle; // see the debounce in ToggleOverflow
         static void KeepUnder(IntPtr h, Point anchor)
         {
             RECT r; if (!GetWindowRect(h, out r)) return;
