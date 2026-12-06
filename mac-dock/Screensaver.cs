@@ -114,6 +114,7 @@ namespace MacDock
                 child = Process.Start(new ProcessStartInfo(Application.ExecutablePath, Arg + extra + VideoPlace()) { UseShellExecute = false });
                 if (child != null) AllowSetForegroundWindow(child.Id);
                 Program.Log("SAVER start" + extra);
+                MemGuard.DropOptional(); // the dock is idle behind the saver: give its pictures back for the duration
             }
             catch (Exception ex) { Program.Log(ex); }
         }

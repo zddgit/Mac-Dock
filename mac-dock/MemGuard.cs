@@ -47,8 +47,16 @@ namespace MacDock
             catch { }
         }
 
+        // The screensaver (its own process) is covering every display: the dock is idle, so give the room back now.
+        public static void DropOptional()
+        {
+            var dock = DockForm.Instance;
+            if (dock != null && dock.IsHandleCreated && dock.InvokeRequired) { try { dock.BeginInvoke(new Action(() => Release(Private, false))); } catch { } return; }
+            Release(Private, false);
+        }
+
         // UI thread: every cache below belongs to it.
-        static void Release(long was)
+        static void Release(long was, bool log = true)
         {
             try
             {
@@ -59,7 +67,7 @@ namespace MacDock
                 CcShadow.Release();
                 MemTrim.Now(true);
                 releasedAt = Environment.TickCount;
-                if (quiet == 0)
+                if (log && quiet == 0)
                 {
                     quiet = 1;
                     Program.Log("MEM over budget " + Budget + " MB: dropped the optional pictures, " + was + " MB -> " + Private + " MB");
