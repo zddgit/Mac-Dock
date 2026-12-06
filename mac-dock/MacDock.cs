@@ -232,7 +232,8 @@ try { Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.AboveNorm
 Typography.Configure(AppPaths.Config); Program.T("typo");
 
  T("pre-dock"); var dock = new DockForm(); T("dock-ctor"); try { dock.Show(); Application.DoEvents(); } catch (Exception exs) { Log(exs); } T("dock-shown");
-                dock.VisibleChanged += (s0, e0) => { if (dock.Visible) Log("READY dock visible " + (int)(DateTime.Now - Process.GetCurrentProcess().StartTime).TotalMilliseconds + " ms after process start"); };
+                bool readyLogged = false;
+                dock.VisibleChanged += (s0, e0) => { if (dock.Visible && !readyLogged) { readyLogged = true; Log("READY dock visible " + (int)(DateTime.Now - Process.GetCurrentProcess().StartTime).TotalMilliseconds + " ms after process start"); } }; // once: the smart-hide shows and hides it all day
                 var quitEvt = new System.Threading.EventWaitHandle(false, System.Threading.EventResetMode.AutoReset, "MacDockQuitEvent");
                 new System.Threading.Thread(() =>
                 {
@@ -299,7 +300,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
                             Fullscreen.Update();
                             if (Fullscreen.Active) return; // a fullscreen app owns the display: leave dock, bar and island hidden
                             if (IslandEntry.IsOpen || IslandSheet.IsOpen || ScreenCapture.Selecting) return; // re-raising would flash over the typing box or the screenshot picker
-                            if (!dock.Visible) { dock.Show(); dock.Reassert(); }
+                            if (!dock.Visible && !dock.Away) { dock.Show(); dock.Reassert(); } // not one that slid away on purpose
                             else if (!PopAnim.Busy) DockForm.KeepOnTop(dock);
                             if (!bar.Visible && bar.StaysVisible) bar.Show();
                             if (PopAnim.Busy) return; // re-ordering windows mid-animation delays a frame; the next tick does it
@@ -897,6 +898,9 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
 
         // Slides down out of sight while a fullscreen app is in front (0 = shown, 1 = hidden).
         Spring hideSpring = new Spring(0);
+        // True while the dock is hidden because it slid away (smart-hide, auto-hide, a fullscreen app or the Show Dock switch):
+        // the 2 s watchdog must not bring it back, or it would show/hide twice a second.
+        internal bool Away;
         int fullscreenTick;
         bool hideForApp;
         string[] hideApps = new string[0]; DateTime hideAppsRead = DateTime.MinValue;
@@ -1551,6 +1555,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
                 if (vsync.Active) { vsync.Sleep(); animTimer.Interval = 50; if (!animTimer.Enabled) animTimer.Start(); }
                 if (!away)
                 {
+                    Away = false;
                     Show();       // fullscreen ended: reappear, sliding up from below
                     UpdateReservation(); // a hidden window can't hold the reserved strip, so take it again now
                     wasBusy = false;
@@ -1697,6 +1702,7 @@ Typography.Configure(AppPaths.Config); Program.T("typo");
             if (busy || hoverChanged) Redraw();
             if (away && hideSpring.Value >= 0.999)
             {
+                Away = true;
                 Hide(); // fully out of sight: stop drawing and stop catching clicks
                 UpdateReservation(); // release the reserved strip so maximised windows fill the screen
             }
