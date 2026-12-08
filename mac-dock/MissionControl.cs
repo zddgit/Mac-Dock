@@ -155,7 +155,7 @@ namespace MacDock
             else current = new MissionControl(Page.Apps);
             PopAnim.Touch(); current.tTrig = tt; current.perf = PanelPerf.Begin("search open"); current.Show(); long q1 = System.Diagnostics.Stopwatch.GetTimestamp();
             WinUtil.Focus(current.Handle); long q2 = System.Diagnostics.Stopwatch.GetTimestamp();
-            current.Activate(); long q3 = System.Diagnostics.Stopwatch.GetTimestamp();
+            current.Activate(); current.FocusIme(); long q3 = System.Diagnostics.Stopwatch.GetTimestamp();
             RaiseChrome(); long q4 = System.Diagnostics.Stopwatch.GetTimestamp(); double qf = System.Diagnostics.Stopwatch.Frequency / 1000.0;
             current.Kick(); // first frame on the next refresh, not on the next 16 ms timer tick
             current.stepLog = string.Format(" T[show {0:0} focus {1:0} activate {2:0} chrome {3:0}]", (q1 - tt) / qf, (q2 - q1) / qf, (q3 - q2) / qf, (q4 - q3) / qf);
@@ -189,7 +189,15 @@ namespace MacDock
         protected override void OnActivated(EventArgs e)
         {
             base.OnActivated(e);
+            FocusIme();
             if (!closing) BeginInvoke(new Action(RaiseChrome)); // activating a topmost window lifts it over the other topmost ones
+        }
+
+        // A click on the overview itself takes focus from the sink; hand it straight back so the IME stays alive.
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            if (ActiveControl == null) FocusIme();
         }
 
         // Opens Spotlight (if it is not open yet) with this already typed.
@@ -230,6 +238,12 @@ namespace MacDock
             // Topmost, so no other window can cover it (e.g. after a menu popup closes and focus moves on); its blur
             // sits in the same layer, just below it. The dock and bars are raised back above it by RaiseChrome.
             TopMost = true;
+            ImeMode = ImeMode.On;
+            imeSink = new ImeSink();
+            imeSink.Committed += TypeImeText;
+            imeSink.KeyPressed += ImeKey;
+            imeSink.SetInk(Theme.Light ? Color.White : Color.Black);
+            Controls.Add(imeSink);
 
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
@@ -1074,6 +1088,7 @@ namespace MacDock
         // One UpdateLayeredWindow per frame. While animating, the frame is drawn scaled (anchored bottom-centre, where the
         // dock is) into a scratch surface; at rest it goes straight out.
         Rectangle caretRect, caretBox; float caretCx; Bitmap caretPatch;
+        ImeSink imeSink;
         static float CaretPulse() { double t = (Environment.TickCount & 0x7fffffff) % 900 / 900.0; return (float)(0.22 + 0.78 * (0.5 - 0.5 * Math.Cos(2 * Math.PI * t))); }
         static void DrawCaretMark(Graphics g, Rectangle box, float cx)
         {
@@ -1086,6 +1101,7 @@ namespace MacDock
         // Repaints just the caret over the saved pill pixels and presents only that rectangle.
         void PulseCaret()
         {
+            ImeCaret(); // keep the 1 px IME target (and its candidate window) on the drawn caret
             if (hold || dirty || InTransition || closing || prog < 1 || page != Page.Apps || openFolder != null || surface == null || caretPatch == null || caretRect.IsEmpty) return;
             try
             {
@@ -2340,6 +2356,64 @@ namespace MacDock
             openFolder = null; // search covers every app, in or out of folders
             search += e.KeyChar;
             RefreshSearch();
+        }
+
+        // Committed IME text (Chinese, Japanese, Korean) arrives here rather than through KeyPress.
+        void TypeImeText(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            EndTransition();
+            if (renameTile != null)
+            {
+                foreach (char c in text) TypeAppRename(c);
+                return;
+            }
+            if (renaming)
+            {
+                string add = "";
+                foreach (char c in text) if (!char.IsControl(c)) add += c;
+                if (add.Length > 0)
+                {
+                    renameBuffer += add;
+                    if (renameBuffer.Length > 40) renameBuffer = renameBuffer.Substring(0, 40);
+                    dirty = true;
+                }
+                return;
+            }
+            if (page != Page.Apps) SwitchPage(Page.Apps);
+            openFolder = null;
+            search += text;
+            RefreshSearch();
+        }
+
+        Point ImeCaret()
+        {
+            Rectangle box = caretBox.IsEmpty ? PillRect : caretBox;
+            float x = caretBox.IsEmpty ? box.Left + Px(20) : caretCx;
+            Point p = new Point((int)Math.Round(x), box.Top + box.Height / 2);
+            if (imeSink != null && imeSink.IsHandleCreated) imeSink.SetBounds(p.X, p.Y, 1, 1);
+            return p;
+        }
+
+        void FocusIme()
+        {
+            if (imeSink != null && !imeSink.IsDisposed) imeSink.Focus();
+        }
+
+        bool ImeKey(Keys key)
+        {
+            Keys k = key & Keys.KeyCode;
+            if (k == Keys.Back) { Backspace(); return true; }
+            Message m = Message.Create(Handle, 0x0100, (IntPtr)key, IntPtr.Zero);
+            return ProcessCmdKey(ref m, key);
+        }
+
+        void Backspace()
+        {
+            EndTransition();
+            if (renameTile != null) { TypeAppRename('\b'); return; }
+            if (renaming) { renameBuffer = DropLast(renameBuffer); dirty = true; return; }
+            if (search.Length > 0) { search = DropLast(search); RefreshSearch(); }
         }
 
         // Backspace removes a whole character: half of an emoji's surrogate pair would draw as a box.

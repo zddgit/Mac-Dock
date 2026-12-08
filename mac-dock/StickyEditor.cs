@@ -129,6 +129,30 @@ namespace MacDock
             if (!char.IsControl(c)) Insert(c.ToString(), true);
         }
 
+        // A whole IME commit at once, so surrogate pairs and multi-character candidates stay intact.
+        public void TypeText(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            Sync();
+            string clean = "";
+            foreach (char c in text) if (!char.IsControl(c)) clean += c;
+            if (clean.Length > 0) Insert(clean, true);
+        }
+
+        // Where the text caret is in the editor's 520 x 560 view units, for the IME candidate window.
+        public PointF CaretViewPoint
+        {
+            get
+            {
+                Sync();
+                RichLayout l = Lay;
+                if (l.Rows.Count == 0) return new PointF(Area.Left, Area.Top);
+                int row = Math.Max(0, Math.Min(l.Rows.Count - 1, l.RowOf(caret)));
+                RichLayout.Row r = l.Rows[row];
+                return new PointF(Area.Left + l.XOf(r, caret), Area.Top + r.Y + r.H - scroll);
+            }
+        }
+
         void Erase(int dir, bool word)
         {
             if (From != To) { Insert("", false); return; }

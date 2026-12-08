@@ -427,6 +427,7 @@ namespace MacDock
 
         protected override void WndProc(ref Message m)
         {
+            if (ImeInput.Handle(this, ref m, TypeImeText, ImeCaret)) return;
             if (m.Msg == 0x020E) // WM_MOUSEHWHEEL
             {
                 long l = m.LParam.ToInt64();

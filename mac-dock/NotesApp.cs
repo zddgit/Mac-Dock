@@ -85,6 +85,7 @@ namespace MacDock
         bool selecting;
         OverlayScrollbar listBar;
         readonly TextBox search = new TextBox { BorderStyle = BorderStyle.None };
+        ImeSink imeSink;
         VsyncDriver glide;
         readonly System.Windows.Forms.Timer tick = new System.Windows.Forms.Timer { Interval = 265 };
 
@@ -98,6 +99,12 @@ namespace MacDock
         NotesApp() : base(Target)
         {
             Text = "Notes";
+            ImeMode = ImeMode.On;
+            imeSink = new ImeSink();
+            imeSink.Committed += TypeImeText;
+            imeSink.KeyPressed += ImeKey;
+            imeSink.SetInk(Theme.Light ? Color.White : Color.FromArgb(30, 30, 30));
+            Controls.Add(imeSink);
             AutoScaleMode = AutoScaleMode.None;
             MinimumSize = new Size(P(852), P(460));
             Size = new Size(P(964), P(620));
@@ -247,6 +254,7 @@ namespace MacDock
             Reload(); Select("n:" + n.Id);
             fresh = n.Id; listScroll = 0;
             ActiveControl = null;
+            FocusIme(); // a brand-new note must be typable right away, Chinese included
         }
 
         void Delete()
@@ -354,6 +362,7 @@ namespace MacDock
                 ActiveControl = null;
                 if (e.Button == MouseButtons.Left && h.Click != null) Arm(h.R, h.Click);
                 else if (e.Button == MouseButtons.Right && h.Menu != null) h.Menu();
+                if (e.Button == MouseButtons.Left) FocusIme(); // keep typing (and the IME) alive after a toolbar or list click
                 return;
             }
             if (editor != null && e.Button == MouseButtons.Left && PageArea.Contains(e.Location))
@@ -361,6 +370,8 @@ namespace MacDock
                 ActiveControl = null;
                 selecting = true;
                 editor.Down(Logical(e.Location), e.Clicks, (ModifierKeys & Keys.Shift) != 0);
+                ImeCaret();
+                FocusIme();
                 Invalidate();
             }
         }
@@ -376,6 +387,8 @@ namespace MacDock
         }
 
         protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); selecting = false; if (editor != null) editor.Up(); }
+        protected override void OnActivated(EventArgs e) { base.OnActivated(e); FocusIme(); }
+        protected override void OnGotFocus(EventArgs e) { base.OnGotFocus(e); if (ActiveControl == null) FocusIme(); }
         protected override void OnMouseLeave(EventArgs e) { base.OnMouseLeave(e); if (hover != "") { hover = ""; Invalidate(); } }
 
         protected override void OnMouseWheel(MouseEventArgs e)
@@ -395,7 +408,7 @@ namespace MacDock
             if (keys == (Keys.Control | Keys.N)) { NewNote(); return true; }
             if (keys == (Keys.Control | Keys.F)) { search.Focus(); search.SelectAll(); return true; }
             if (keys == (Keys.Control | Keys.W)) { Close(); return true; }
-            if (search.Focused) { if (keys == Keys.Escape) { search.Text = ""; ActiveControl = null; return true; } return base.ProcessCmdKey(ref msg, keys); }
+            if (search.Focused) { if (keys == Keys.Escape) { search.Text = ""; ActiveControl = null; FocusIme(); return true; } return base.ProcessCmdKey(ref msg, keys); }
             if (editor != null && editor.Key(keys)) { Invalidate(PageArea); return true; }
             return base.ProcessCmdKey(ref msg, keys);
         }
@@ -405,6 +418,58 @@ namespace MacDock
             base.OnKeyPress(e);
             if (search.Focused || editor == null) return;
             editor.Type(e.KeyChar); e.Handled = true; Invalidate(PageArea);
+        }
+
+        // Committed IME text (Chinese, Japanese, Korean) arrives here rather than through KeyPress.
+        void TypeImeText(string text)
+        {
+            if (string.IsNullOrEmpty(text) || search.Focused || editor == null) return;
+            editor.TypeText(text);
+            ImeCaret(); // the candidate window follows the caret after each commit
+            Invalidate(PageArea);
+        }
+
+        Point ImeCaret()
+        {
+            Point p;
+            if (editor == null) p = new Point(PageArea.Left + P(40), PageArea.Top + P(40));
+            else
+            {
+                PointF v = editor.CaretViewPoint;
+                float k = S * textZoom;
+                int x = (int)Math.Round(v.X * k), y = (int)Math.Round(v.Y * k);
+                p = new Point(Math.Max(0, Math.Min(ClientSize.Width - 1, x)), Math.Max(0, Math.Min(ClientSize.Height - 1, y)));
+            }
+            if (imeSink != null && imeSink.IsHandleCreated) imeSink.SetBounds(p.X, p.Y, 1, 1);
+            return p;
+        }
+
+        void FocusIme()
+        {
+            if (imeSink != null && !imeSink.IsDisposed && !search.Focused) imeSink.Focus();
+        }
+
+        bool ImeKey(Keys key)
+        {
+            if (search.Focused || editor == null) return false;
+            Keys k = key & Keys.KeyCode;
+            bool ctrl = (key & Keys.Control) != 0;
+            if (ctrl && k == Keys.N) { NewNote(); return true; }
+            if (ctrl && k == Keys.F) { search.Focus(); search.SelectAll(); return true; }
+            if (ctrl && k == Keys.W) { Close(); return true; }
+            bool edit = k == Keys.Back || k == Keys.Delete || k == Keys.Left || k == Keys.Right || k == Keys.Up || k == Keys.Down || k == Keys.Home || k == Keys.End || k == Keys.Return
+                || (ctrl && (k == Keys.B || k == Keys.I || k == Keys.U || k == Keys.X || k == Keys.C || k == Keys.V || k == Keys.A || k == Keys.Z || k == Keys.Y || k == Keys.L || k == Keys.E || k == Keys.R || k == Keys.D7 || k == Keys.D9 || k == Keys.D8 || k == Keys.Oemplus || k == Keys.OemMinus));
+            if (!edit) return false;
+            editor.Key(key);
+            Invalidate(PageArea);
+            ImeCaret();
+            return true;
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (ImeInput.Handle(this, ref m, TypeImeText, ImeCaret)) return;
+            base.WndProc(ref m);
         }
 
         // ---------- painting ----------
