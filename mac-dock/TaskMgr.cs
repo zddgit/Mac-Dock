@@ -499,6 +499,7 @@ namespace MacDock
             HideCaret(search.Handle); // Windows brings its own back after some edits
             Point p;
             if (search.SelectionLength > 0 || !GetCaretPos(out p)) { caretBar.Visible = false; return; }
+            if (SearchCaret.Composing(search) && caretTarget >= 0) p.X = caretTarget; // the IME moved the thread caret, not the insertion point
             if (p.X != caretTarget) { caretTarget = p.X; caretStill.Restart(); }
             caretX = caretX < 0 || Motion.Scale <= 0 ? p.X : caretX + (p.X - caretX) * (float)(1 - Math.Pow(0.55, Math.Min(0.05, caretStep.Elapsed.TotalSeconds) / 0.0156));
             caretStep.Restart();

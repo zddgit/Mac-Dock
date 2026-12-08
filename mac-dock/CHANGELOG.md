@@ -7,6 +7,7 @@
 - **Share in Notes**: a Share button and right-click item to copy, mail, share through Windows, export (Markdown, text, PDF) or print a note or the selected text.
 - **Lock Menu Bar Items**: right-click the menu bar (or Settings > Menu Bar) to stop status items being dragged, reordered or removed.
 ### Fixed
+- The insertion bar in the Reminders "new reminder" box (and in Activity Monitor's search) no longer slides back to the start of the text while an IME composes: it followed the thread caret, which Windows moves to the window's top-left so the IME has somewhere to draw its own string.
 - The Launchpad search and the Notes editor accept Chinese, Japanese and Korean IME text: a real 1 px text box owns the IME and forwards the committed text to the hand-drawn fields (a bare form never gets an IME context).
 - A pinned folder no longer turns into a tinted MacDock logo when Windows can't deliver its icon (busy or missing drive): the Dock draws a folder and keeps retrying until the real icon is back.
 - Uninstall questions are now macOS-style glass alerts with the app's icon and readable buttons (the old buttons were blank in Dark Mode).

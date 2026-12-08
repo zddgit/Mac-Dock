@@ -12,6 +12,21 @@ namespace MacDock
     {
         [DllImport("user32.dll")] static extern bool HideCaret(IntPtr h);
         [DllImport("user32.dll")] static extern bool GetCaretPos(out Point p);
+        [DllImport("imm32.dll")] static extern IntPtr ImmGetContext(IntPtr h);
+        [DllImport("imm32.dll")] static extern bool ImmReleaseContext(IntPtr h, IntPtr c);
+        [DllImport("imm32.dll", CharSet = CharSet.Unicode)] static extern int ImmGetCompositionStringW(IntPtr himc, int index, byte[] buf, int len);
+        const int GCS_COMPSTR = 0x0008;
+
+        // True while an IME is composing inside this control. A thread owns one caret, and Windows moves it
+        // to the top-left of the window while a composition is open so the IME has somewhere to draw; the bar
+        // then chased that 0 and slid back to the start of the word (only ever seen with Chinese input).
+        internal static bool Composing(Control c)
+        {
+            IntPtr himc = ImmGetContext(c.Handle);
+            if (himc == IntPtr.Zero) return false;
+            try { return ImmGetCompositionStringW(himc, GCS_COMPSTR, null, 0) > 0; }
+            finally { ImmReleaseContext(c.Handle, himc); }
+        }
 
         readonly TextBox box;
         readonly Panel bar = new Panel { Visible = false };
@@ -52,6 +67,7 @@ namespace MacDock
             HideCaret(box.Handle); // Windows brings its own back after some edits
             Point p;
             if (box.SelectionLength > 0 || !GetCaretPos(out p)) { bar.Visible = false; return; }
+            if (Composing(box) && target >= 0) p.X = target; // stay put: the caret the IME moved is not ours to follow
             if (box.TextLength == 0 && !box.Multiline && box.TextAlign == HorizontalAlignment.Left) p.X = 1; // clearing by code can leave the system caret where the text ended
             if (p.X != target) { target = p.X; still.Restart(); }
             x = Glide(x, p.X, step.Elapsed.TotalSeconds);
