@@ -205,7 +205,7 @@ namespace MacDock
         {
             if (!IsOpen) Toggle(true);
             if (current == null || current.IsDisposed || current.closing || string.IsNullOrEmpty(text)) return;
-            current.search = text; current.RefreshSearch();
+            current.search = Half(text); current.RefreshSearch();
         }
 
         public static void Dismiss()
@@ -2354,7 +2354,7 @@ namespace MacDock
             // Typing anywhere starts an app search.
             if (page != Page.Apps) SwitchPage(Page.Apps);
             openFolder = null; // search covers every app, in or out of folders
-            search += e.KeyChar;
+            search += Half(e.KeyChar.ToString());
             RefreshSearch();
         }
 
@@ -2382,7 +2382,7 @@ namespace MacDock
             }
             if (page != Page.Apps) SwitchPage(Page.Apps);
             openFolder = null;
-            search += text;
+            search += Half(text);
             RefreshSearch();
         }
 
@@ -2414,6 +2414,26 @@ namespace MacDock
             if (renameTile != null) { TypeAppRename('\b'); return; }
             if (renaming) { renameBuffer = DropLast(renameBuffer); dirty = true; return; }
             if (search.Length > 0) { search = DropLast(search); RefreshSearch(); }
+        }
+
+        // A Chinese IME left in full-width (全角) mode commits "ｃｈｒｏｍｅ": every letter is a U+FFxx glyph, so it draws twice as
+        // wide and never matches the ASCII app and file names. Fold the full-width forms back to plain characters.
+        static string Half(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            bool wide = false;
+            for (int i = 0; i < s.Length && !wide; i++)
+                if (s[i] == '\u3000' || (s[i] >= '\uFF01' && s[i] <= '\uFF5E')) wide = true;
+            if (!wide) return s;
+            var sb = new System.Text.StringBuilder(s.Length);
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c == '\u3000') c = ' ';
+                else if (c >= '\uFF01' && c <= '\uFF5E') c = (char)(c - 0xFEE0);
+                sb.Append(c);
+            }
+            return sb.ToString();
         }
 
         // Backspace removes a whole character: half of an emoji's surrogate pair would draw as a box.
